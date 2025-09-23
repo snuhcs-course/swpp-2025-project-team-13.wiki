@@ -37,14 +37,12 @@ then the app displays a list of dishes that my friends have previously tried and
 
 
 ## Story 4 & User Acceptance Criteria   
-As a restaurant owner,
-I want to advertise new menus to well defined potential and past customer groups,
-so that sales will increase. 
+As a restaurant owner, I want to advertise new menus to well defined potential and past customer groups, so that sales will increase. 
 
-Scenario: Restaurants should be able to make commercials
-Given that a restaurant information such as menus, locations are uploaded,
-When a restaurant owner requests menus and target groups for advertisement,
-Then an ad should appear in menu search results.
+Scenario: Restaurants should be able to make commercials  
+Given that a restaurant information such as menus, locations are uploaded,  
+When a restaurant owner requests menus and target groups for advertisement,  
+Then an ad should appear in menu search results.  
 
 
 ## Story 5 & User Acceptance Criteria    
