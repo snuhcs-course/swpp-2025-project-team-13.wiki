@@ -1,4 +1,4 @@
-- As a <role>, I can/want to <capability>, so that <receive benefit>
+- As a role, I can/want to capability, so that receive benefit
 - think about success scenario
 - INVEST  
 
