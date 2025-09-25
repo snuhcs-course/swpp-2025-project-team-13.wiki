@@ -1,7 +1,3 @@
-- As a role, I can/want to capability, so that receive benefit
-- think about success scenario
-- INVEST  
-
 ## Story 1 & User Acceptance Criteria    
 As an office worker who struggles to decide on a lunch menu
 I want to get three lunch menu options recommended by the app based on my location and past meal history
