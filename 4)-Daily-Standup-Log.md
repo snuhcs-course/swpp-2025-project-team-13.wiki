@@ -1,385 +1,541 @@
-# Iteration 1
+# 4) Daily Standup Log
 
-## 2025-09-23 (21:00 - 21:10)
+<details open>
+<summary><strong>2025-10-04 (21:00 - 21:10)</strong></summary>
 
-### Yejin Wi (v)
-
-- ✅ **Yesterday:** N/A — project planning just started
-- 🔧 **Today:** Start brainstorming wireframe ideas
-- ⚠️ **Blockers:** None
-
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** N/A — project just started
-- 🔧 **Today:** Defined user story for our service
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee (v)
-
-- ✅ **Yesterday:** N/A — project just started
-- 🔧 **Today:** Add user stories and user acceptance criteria
-- ⚠️ **Blockers:** None
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** N/A — project just started
-- 🔧 **Today:** Add user stories and user acceptance criteria for restaurant owner
-- ⚠️ **Blockers:** None
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** N/A — project just started
-- 🔧 **Today:** Add user story & user acceptance criteria #3 (menu selection w/ friends)
-- ⚠️ **Blockers:** None
-
-## 2025-09-24 (21:00 - 21:10)
-
-### Yejin Wi (v)
-
-- ✅ **Yesterday:** Brainstorming wireframe ideas
-- 🔧 **Today:** N/A
-- ⚠️ **Blockers:** None
-
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** Defined user story for our service
-- 🔧 **Today:** Brainstorming service concepts
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee (v)
-
-- ✅ **Yesterday:** Added initial user stories and acceptance criteria
-- 🔧 **Today:** Designing wireframes based on predefined user stories
-- ⚠️ **Blockers:** None
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Added user stories and user acceptance criteria draft
-- 🔧 **Today:** Create the initial wireframe draft based on updated user stories
-- ⚠️ **Blockers:** None
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** User story & user acceptance criteria
-- 🔧 **Today:** Brainstorming for wireframe layout
-- ⚠️ **Blockers:** None
-
-## 2025-09-25 (21:00 - 21:10)
-
-### Yejin Wi (v)
-
-- ✅ **Yesterday:** Busy, couldn’t work on tasks
-- 🔧 **Today:** Refine wireframe layout and improve flow
-- ⚠️ **Blockers:** None
-
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** Brainstorming service concepts
-- 🔧 **Today:** Brainstorming wireframe ideas & Discuss about the wireframe with teammates
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee (v)
-
-- ✅ **Yesterday:** Drafted wireframe structure based on user stories
-- 🔧 **Today:** Wireframe and flowchart design through tablet sketching
-- ⚠️ **Blockers:** None
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Created the first version of the wireframe
-- 🔧 **Today:** Refine and improve the wireframe layout and flow
-- ⚠️ **Blockers:** requirements are rather unclear. which features to include?
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** None (busy)
-- 🔧 **Today:** Wireframe visualization using figma
-- ⚠️ **Blockers:** Device limitation (no tablet)
-
-## 2025-09-26 (21:00 - 21:10)
-
-### Yejin Wi (v)
-
-- ✅ **Yesterday:** Worked partly on improving wireframe
-- 🔧 **Today:** Organize team schedule and timeline
-- ⚠️ **Blockers:** Some requirements not finalized
-
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** Brainstorming wireframe ideas & Discuss about the wireframe with
-- 🔧 **Today:** Define class model for our service
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee (v)
-
-- ✅ **Yesterday:** Sketched wireframe and flowchart on tablet
-- 🔧 **Today:** Detailing features from the wireframe design
-- ⚠️ **Blockers:** None
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Refined wireframe and improved design consistency
-- 🔧 **Today:** Refine requirements and specifications to include project history
-- ⚠️ **Blockers:** None
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** Wireframe visualization
-- 🔧 **Today:** Brainstorming detailed features, focusing on social aspect
-- ⚠️ **Blockers:** None
-
-## 2025-09-27 (21:00 - 21:10)
-
-### Yejin Wi (v)
-
-- ✅ **Yesterday:** Organize team schedule and timeline
-- 🔧 **Today:** Finalize and share project schedule
-- ⚠️ **Blockers:** None
-
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** Define class model for our service
-- 🔧 **Today:** Scaffold codebase with few libraries
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee (v)
-
-- ✅ **Yesterday:** Outlined detailed features from wireframe (core functions)
-- 🔧 **Today:** Expand on detailed features, refine interactions and flows
-- ⚠️ **Blockers:** None
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Too busy, couldn’t refine requirements page
-- 🔧 **Today:** Refine requirements and specifications to include project history
-- ⚠️ **Blockers:** None
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** Brainstorming detailed features
-- 🔧 **Today:** Basic UI design based on features. Redesigned notion log page.
-- ⚠️ **Blockers:** None
-
-## 2025-09-28 (21:00 - 21:10)
-
-### Yejin Wi
+<details>
+<summary>👤 Yejin Wi</summary>
 
 - ✅ **Yesterday:**
 - 🔧 **Today:**
 - ⚠️ **Blockers:**
+</details>
 
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** Scaffold codebase with few libraries
-- 🔧 **Today:** Scaffold codebase with few libraries (Ongoing)
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Refine requirements and specifications to include project history
-- 🔧 **Today:** Brainstorm possible features for the menu recommendation service.
-- ⚠️ **Blockers:** None
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** Basic UI design based on features
-- 🔧 **Today:** Brainstorming additional features for recommendation service
-- ⚠️ **Blockers:** None
-
-## 2025-09-29 (21:00 - 21:10)
-
-### Yejin Wi
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** Scaffold codebase with few libraries (Ongoing)
-- 🔧 **Today:** None
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Brainstorm possible features for the menu recommendation service.
-- 🔧 **Today:** Tried implementing crawler from Naver Maps.
-- ⚠️ **Blockers:** None
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** Brainstorming additional features
-- 🔧 **Today:** Continued brainstorming additional features
-- ⚠️ **Blockers:** None
-
-## 2025-09-30 (21:00 - 21:10)
-
-### Yejin Wi
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** None
-- 🔧 **Today:** Brainstorm team project topic
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Tried implementing crawler from Naver Maps.
-- 🔧 **Today:** Discussed feasability of AI-generated demo photos if real data is hard to obtain. Review feature plan summary.
-- ⚠️ **Blockers:** None
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** Brainstorming additional features
-- 🔧 **Today:** Setup dev. environment and reviewing topic feasibility
-- ⚠️ **Blockers:** None
-
-## 2025-10-01 (21:00 - 21:10)
-
-### Yejin Wi
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** Brainstorm team project topic
-- 🔧 **Today:** None
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Discussed feasability of AI-generated demo photos if real data is hard to obtain. Review feature plan summary.
-- 🔧 **Today:** Take a look at the source code created by Jaejoon Lee. Setup development environment to run the source code.
-- ⚠️ **Blockers:** None
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** Setup dev. environment
-- 🔧 **Today:** Designing home screen layout, code analysis on boilerplate version
-- ⚠️ **Blockers:** None
-
-## 2025-10-02 (21:00 - 21:10)
-
-### Yejin Wi
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### JaeJoon Lee
-
-- ✅ **Yesterday:** None
-- 🔧 **Today:** None
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Take a look at the source code created by Jaejoon Lee. Setup development environment to run the source code.
-- 🔧 **Today:** Document how to run source code in README. Implement login functionality, if possible.
-- ⚠️ **Blockers:** No detailed knowledge of React Native or Django ⇒ will take the time to study tutorials. Also, basic tab structure and home page should be created by others before login makes sense.
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** Designed home screen layout
-- 🔧 **Today:** Finished designing home screen layout
-- ⚠️ **Blockers:** Not enough time for dev. due to lectures
-
-## 2025-10-03 (21:00 - 21:10)
-
-### Yejin Wi
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### JaeJoon Lee (v)
-
-- ✅ **Yesterday:** None
-- 🔧 **Today:** Feedback team git branching strategy
-- ⚠️ **Blockers:** None
-
-### Chanhoe Lee
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### WooHyuk Jang (v)
-
-- ✅ **Yesterday:** Document how to run source code in README. Couldn’t implement login functionality, because of little code understanding.
-- 🔧 **Today:** Implement login/logout feature.
-- ⚠️ **Blockers:** None
-
-### Jeongkeun Choi (v)
-
-- ✅ **Yesterday:** Designed home screen layout
-- 🔧 **Today:** Implementing home screen (recommendation) features
-- ⚠️ **Blockers:** None
-
-## 2025-10-04 (21:00 - 21:10)
-
-### Yejin Wi
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-### JaeJoon Lee (v)
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
 
 - ✅ **Yesterday:** Feedback team git branching strategy
 - 🔧 **Today:** None
 - ⚠️ **Blockers:** None
+</details>
 
-### Chanhoe Lee
+<details>
+<summary>👤 Chanhoe Lee</summary>
 
 - ✅ **Yesterday:**
 - 🔧 **Today:**
 - ⚠️ **Blockers:**
+</details>
 
-### WooHyuk Jang (v)
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
 
 - ✅ **Yesterday:** Finished implementing login and logout using username and password.
 - 🔧 **Today:** Implement register function.
 - ⚠️ **Blockers:** None
+</details>
 
-### Jeongkeun Choi (v)
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
 
 - ✅ **Yesterday:** Finished implementing home screen (recommendation)
 - 🔧 **Today:** Troubleshooting team issues
 - ⚠️ **Blockers:** None
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-10-03 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Feedback team git branching strategy
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Document how to run source code in README. Couldn’t implement login functionality, because of little code understanding.
+- 🔧 **Today:** Implement login/logout feature.
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Designed home screen layout
+- 🔧 **Today:** Implementing home screen (recommendation) features
+- ⚠️ **Blockers:** None
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-10-02 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Take a look at the source code created by Jaejoon Lee. Setup development environment to run the source code.
+- 🔧 **Today:** Document how to run source code in README. Implement login functionality, if possible.
+- ⚠️ **Blockers:** No detailed knowledge of React Native or Django ⇒ will take the time to study tutorials. Also, basic tab structure and home page should be created by others before login makes sense.
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Designed home screen layout
+- 🔧 **Today:** Finished designing home screen layout
+- ⚠️ **Blockers:** Not enough time for dev. due to lectures
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-10-01 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Brainstorm team project topic
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Discussed feasability of AI-generated demo photos if real data is hard to obtain. Review feature plan summary.
+- 🔧 **Today:** Take a look at the source code created by Jaejoon Lee. Setup development environment to run the source code.
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Setup dev. environment
+- 🔧 **Today:** Designing home screen layout, code analysis on boilerplate version
+- ⚠️ **Blockers:** None
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-09-30 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Brainstorm team project topic
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Tried implementing crawler from Naver Maps.
+- 🔧 **Today:** Discussed feasability of AI-generated demo photos if real data is hard to obtain. Review feature plan summary.
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Brainstorming additional features
+- 🔧 **Today:** Setup dev. environment and reviewing topic feasibility
+- ⚠️ **Blockers:** None
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-09-29 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Scaffold codebase with few libraries (Ongoing)
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Brainstorm possible features for the menu recommendation service.
+- 🔧 **Today:** Tried implementing crawler from Naver Maps.
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Brainstorming additional features
+- 🔧 **Today:** Continued brainstorming additional features
+- ⚠️ **Blockers:** None
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-09-28 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Scaffold codebase with few libraries
+- 🔧 **Today:** Scaffold codebase with few libraries (Ongoing)
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee</summary>
+
+- ✅ **Yesterday:**
+- 🔧 **Today:**
+- ⚠️ **Blockers:**
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Refine requirements and specifications to include project history
+- 🔧 **Today:** Brainstorm possible features for the menu recommendation service.
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Basic UI design based on features
+- 🔧 **Today:** Brainstorming additional features for recommendation service
+- ⚠️ **Blockers:** None
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-09-27 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Organize team schedule and timeline
+- 🔧 **Today:** Finalize and share project schedule
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Define class model for our service
+- 🔧 **Today:** Scaffold codebase with few libraries
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Outlined detailed features from wireframe (core functions)
+- 🔧 **Today:** Expand on detailed features, refine interactions and flows
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Too busy, couldn’t refine requirements page
+- 🔧 **Today:** Refine requirements and specifications to include project history
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Brainstorming detailed features
+- 🔧 **Today:** Basic UI design based on features. Redesigned notion log page.
+- ⚠️ **Blockers:** None
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-09-26 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Worked partly on improving wireframe
+- 🔧 **Today:** Organize team schedule and timeline
+- ⚠️ **Blockers:** Some requirements not finalized
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Brainstorming wireframe ideas & Discuss about the wireframe with
+- 🔧 **Today:** Define class model for our service
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Sketched wireframe and flowchart on tablet
+- 🔧 **Today:** Detailing features from the wireframe design
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Refined wireframe and improved design consistency
+- 🔧 **Today:** Refine requirements and specifications to include project history
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Wireframe visualization
+- 🔧 **Today:** Brainstorming detailed features, focusing on social aspect
+- ⚠️ **Blockers:** None
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-09-25 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Busy, couldn’t work on tasks
+- 🔧 **Today:** Refine wireframe layout and improve flow
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Brainstorming service concepts
+- 🔧 **Today:** Brainstorming wireframe ideas & Discuss about the wireframe with teammates
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Drafted wireframe structure based on user stories
+- 🔧 **Today:** Wireframe and flowchart design through tablet sketching
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Created the first version of the wireframe
+- 🔧 **Today:** Refine and improve the wireframe layout and flow
+- ⚠️ **Blockers:** requirements are rather unclear. which features to include?
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** None (busy)
+- 🔧 **Today:** Wireframe visualization using figma
+- ⚠️ **Blockers:** Device limitation (no tablet)
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-09-24 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Brainstorming wireframe ideas
+- 🔧 **Today:** N/A
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Defined user story for our service
+- 🔧 **Today:** Brainstorming service concepts
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Added initial user stories and acceptance criteria
+- 🔧 **Today:** Designing wireframes based on predefined user stories
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Added user stories and user acceptance criteria draft
+- 🔧 **Today:** Create the initial wireframe draft based on updated user stories
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** User story & user acceptance criteria
+- 🔧 **Today:** Brainstorming for wireframe layout
+- ⚠️ **Blockers:** None
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-09-23 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** N/A — project planning just started
+- 🔧 **Today:** Start brainstorming wireframe ideas
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** N/A — project just started
+- 🔧 **Today:** Defined user story for our service
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** N/A — project just started
+- 🔧 **Today:** Add user stories and user acceptance criteria
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** N/A — project just started
+- 🔧 **Today:** Add user stories and user acceptance criteria for restaurant owner
+- ⚠️ **Blockers:** None
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** N/A — project just started
+- 🔧 **Today:** Add user story & user acceptance criteria #3 (menu selection w/ friends)
+- ⚠️ **Blockers:** None
+</details>
+
+</details>
