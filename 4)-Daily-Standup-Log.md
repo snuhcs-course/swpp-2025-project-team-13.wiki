@@ -1,23 +1,3 @@
-# Log
-
----
-
-<aside>
-💡
-
-스크롤 압박 이슈로 토글로 정리했습니다.
-
-대신 개인 로그 작성 여부는 확인하기 불편할 수도 있어서…
-
-- Jeongkeun Choi → 미작성
-- Jeongkeun Choi (v) → 작성
-
-이런 식으로 구분하면 어떨까 싶습니다.
-
-</aside>
-
----
-
 # Iteration 1
 
 <details>
@@ -627,53 +607,3 @@
 
 </aside>
 
-# Iteration X
-
-## 2025-MM-DD (21:00 - 21:10)
-
-</details>
-<details>
-<summary>👤 Yejin Wi</summary>
-
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-</details>
-<details>
-<summary>👤 JaeJoon Lee</summary>
-
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-</details>
-<details>
-<summary>👤 Chanhoe Lee</summary>
-
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-</details>
-<details>
-<summary>👤 WooHyuk Jang</summary>
-
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-
-</details>
-<details>
-<summary>👤 Jeongkeun Choi</summary>
-
-
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
-</details>
-</details>
