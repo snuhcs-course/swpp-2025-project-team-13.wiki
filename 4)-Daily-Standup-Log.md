@@ -598,12 +598,3 @@
 - 🔧 **Today:** Troubleshooting team issues
 - ⚠️ **Blockers:** None
 
----
-
-<aside>
-💡
-
-아래는 템플릿입니다. 필요하실 경우 복붙해서 써주세요!
-
-</aside>
-
