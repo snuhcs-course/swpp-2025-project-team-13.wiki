@@ -255,12 +255,12 @@
 
 
 <details>
-<summary>👤 Yejin Wi</summary>
+<summary>👤 Yejin Wi (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Finalize and share project schedule
+- 🔧 **Today:** Researched crawling methods for data collection from map sources
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -273,12 +273,12 @@
 
 </details>
 <details>
-<summary>👤 Chanhoe Lee</summary>
+<summary>👤 Chanhoe Lee (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Outlined detailed features from wireframe (core functions)
+- 🔧 **Today:** Researched additional feature implementation possibilities
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -305,12 +305,12 @@
 
 
 <details>
-<summary>👤 Yejin Wi</summary>
+<summary>👤 Yejin Wi (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Researched crawling methods
+- 🔧 **Today:** Having team meeting and finalized demo plan
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -323,12 +323,12 @@
 
 </details>
 <details>
-<summary>👤 Chanhoe Lee</summary>
+<summary>👤 Chanhoe Lee (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Researched additional feature implementation possibilities
+- 🔧 **Today:** Researched tech stack for feature implementation and data collection methods (crawling techniques)
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -355,12 +355,12 @@
 
 
 <details>
-<summary>👤 Yejin Wi</summary>
+<summary>👤 Yejin Wi (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Having team meeting and finalized demo plan
+- 🔧 **Today:** Updated project schedule and checked team progress. Discussed crawling methods.
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -373,12 +373,12 @@
 
 </details>
 <details>
-<summary>👤 Chanhoe Lee</summary>
+<summary>👤 Chanhoe Lee (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Researched tech stack and data collection methods
+- 🔧 **Today:** Researched crawling methods and API calls for Naver, Google, and Kakao
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -405,12 +405,12 @@
 
 
 <details>
-<summary>👤 Yejin Wi</summary>
+<summary>👤 Yejin Wi (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Updated project schedule and checked team progress.
+- 🔧 **Today:** Researched design document structure and writing methods.
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -423,12 +423,12 @@
 
 </details>
 <details>
-<summary>👤 Chanhoe Lee</summary>
+<summary>👤 Chanhoe Lee (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Researched crawling methods and API integration
+- 🔧 **Today:** Discussed and assigned development roles with team members for demo
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -455,16 +455,16 @@
 
 
 <details>
-<summary>👤 Yejin Wi</summary>
+<summary>👤 Yejin Wi (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Researched design document structure and writing methods.
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
-<summary>👤 JaeJoon Lee</summary>
+<summary>👤 JaeJoon Lee (v)</summary>
 
 
 - ✅ **Yesterday:** None
@@ -473,12 +473,12 @@
 
 </details>
 <details>
-<summary>👤 Chanhoe Lee</summary>
+<summary>👤 Chanhoe Lee (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Assigned development roles with team
+- 🔧 **Today:** Started designing profile tab
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -505,12 +505,12 @@
 
 
 <details>
-<summary>👤 Yejin Wi</summary>
+<summary>👤 Yejin Wi (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Wrote design document and updated team schedule
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -523,12 +523,12 @@
 
 </details>
 <details>
-<summary>👤 Chanhoe Lee</summary>
+<summary>👤 Chanhoe Lee (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Started designing profile tab
+- 🔧 **Today:** Finished profile tab design
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -555,12 +555,12 @@
 
 
 <details>
-<summary>👤 Yejin Wi</summary>
+<summary>👤 Yejin Wi (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Wrote design document and updated team schedule
+- 🔧 **Today:** Finished system design section and merged team code with feedback
+- ⚠️ **Blockers:** None
 
 </details>
 <details>
@@ -573,12 +573,12 @@
 
 </details>
 <details>
-<summary>👤 Chanhoe Lee</summary>
+<summary>👤 Chanhoe Lee (v)</summary>
 
 
-- ✅ **Yesterday:**
-- 🔧 **Today:**
-- ⚠️ **Blockers:**
+- ✅ **Yesterday:** Finished profile tab design
+- 🔧 **Today:** Created PR to develop branch
+- ⚠️ **Blockers:** React Native environment setup issues preventing proper execution
 
 </details>
 <details>
@@ -598,3 +598,5 @@
 - 🔧 **Today:** Troubleshooting team issues
 - ⚠️ **Blockers:** None
 
+</details>
+</details>
