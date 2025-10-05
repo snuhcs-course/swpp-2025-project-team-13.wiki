@@ -16,6 +16,7 @@
   5.2.4 [Record & Photo](#524-record--photo)  
   5.2.5 [Feed](#525-feed)  
  5.3 [User Acceptance Test](#53-user-acceptance-test)  
+ 5.4 [User Stories and Acceptance Criteria](#54-user-stories-and-acceptance-criteria)  
 6. [Non-functional Requirements](#6-non-functional-requirements)  
 7. [User Interface Requirements](#7-user-interface-requirements)  
  7.1 [Workflow](#71-workflow)  
@@ -163,6 +164,56 @@ As a user, I can share restaurants I enjoyed with friends.
 
 ### 5.3 User Acceptance Test
 *(To be conducted after implementation)*  
+
+---
+
+### 5.4 User Stories and Acceptance Criteria
+
+#### Story 1: Quick Lunch Recommendation
+_As an office worker who struggles to decide on a lunch menu,_  
+I want to get three lunch menu options recommended by the app based on my location and past meal history,  
+so that I can reduce decision-making time and make a quick, reasonable choice.  
+
+**Acceptance Criteria:**  
+- Given it is lunchtime and the user has lunch history from the past week  
+- When the user presses “Today’s Lunch Recommendation”  
+- Then the system shows three options excluding recently eaten meals, considering weather and dietary balance  
+
+---
+
+#### Story 2: Filtering by Restaurant Category
+_As a customer who manages their diet,_  
+I want to filter restaurants by categories such as “Salad Shop” or “Healthy Food,”  
+so that I can quickly discover suitable restaurants for my diet.  
+
+**Acceptance Criteria:**  
+- Given a mixed list of restaurant results  
+- When the user applies a “Salad” filter  
+- Then only matching restaurants remain visible  
+
+---
+
+#### Story 3: Friend-Based Recommendations
+_As a user choosing a menu with friends,_  
+I want to view my friends’ food history and reviews  
+so that I can get menu recommendations based on their choices and ratings.  
+
+**Acceptance Criteria:**  
+- Given that the user has connected friends with meal histories  
+- When browsing recommendations  
+- Then the app highlights dishes friends have tried with positive ratings  
+
+---
+
+#### Story 4: Traveler Context-Aware Recommendations
+_As a traveler visiting a new area,_  
+I want personalized restaurant recommendations based on my current location and food preferences  
+so that I can easily find a good place to eat without confusion.  
+
+**Acceptance Criteria:**  
+- Given that the traveler has enabled location access  
+- When they request recommendations  
+- Then the system displays nearby restaurants matching their profile and shows summarized reviews  
 
 ---
 
