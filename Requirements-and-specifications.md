@@ -1,3 +1,26 @@
+# Project: Foodigram
+
+---
+
+## Table of Contents
+1. [Document Revision History](#1-document-revision-history)  
+2. [Project Abstract](#2-project-abstract)  
+3. [Customer](#3-customer)  
+4. [Competitive Landscape](#4-competitive-landscape)  
+5. [Functional Requirements](#5-functional-requirements)  
+
+---
+
+## 1. Document Revision History
+
+| Version | Date | Description |
+|----------|------|--------------|
+| 1.0 | 2025-10-05 | Initial draft created for Foodigram project |
+| 1.1 | 2025-10-06 | Updated Project Abstract and Functional Requirements |
+| 1.2 | 2025-10-07 | Added User Stories and Acceptance Criteria |
+
+---
+
 ## 2. Project Abstract
 
 Choosing what to eat and where to dine is a recurring challenge in everyday life. While there are many restaurant and review platforms available, most fail to understand the personal context of the user — their unique taste preferences, eating history, and health balance.  
@@ -22,9 +45,28 @@ Our main customers include:
 
 ---
 
-## 4. Requirements and Specifications
+## 4. Competitive Landscape
 
-### 4.1 Functional Requirements
+While many restaurant recommendation apps (e.g., MangoPlate, Naver Map, and Kakao Map) provide lists or ratings, they generally rely on aggregated reviews rather than personal data.  
+Foodigram differentiates itself by focusing on **AI-driven personalization** — analyzing the user’s own food history, preferences, and context.  
+
+Unlike conventional services that suggest popular places, Foodigram tailors its recommendations for **each individual**.  
+Its core strength lies in the integration of:
+- **AI-based food photo analysis**
+- **Contextual awareness (time, weather, location)**
+- **Social discovery through friends’ meal records**
+
+This combination provides a recommendation experience that feels personal, adaptive, and data-driven, rather than generic.
+
+---
+
+## 5. Functional Requirements
+
+### 5.1 Overview
+
+Foodigram aims to deliver a seamless, context-aware recommendation experience through its core functionalities.
+
+### 5.2 Functional Requirements List
 
 1. The system provides **personalized restaurant and menu recommendations** based on user location, meal history, and contextual factors such as weather and time.  
 2. The system allows users to **filter restaurants by category** (e.g., salad, Korean, dessert) to match dietary preferences.  
@@ -34,7 +76,7 @@ Our main customers include:
 
 ---
 
-### 4.2 Non-Functional Requirements
+### 5.3 Non-Functional Requirements
 
 - **Performance:** The recommendation results should be generated within 3 seconds on average.  
 - **Scalability:** The backend must support up to 1000 concurrent users through AWS EC2 and load balancing.  
@@ -44,9 +86,9 @@ Our main customers include:
 
 ---
 
-### 4.3 User Stories and Acceptance Criteria
+### 5.4 User Stories and Acceptance Criteria
 
-**Story 1: Quick Lunch Recommendation**  
+#### Story 1: Quick Lunch Recommendation
 _As an office worker who struggles to decide on a lunch menu,_  
 I want to get three lunch menu options recommended by the app based on my location and past meal history,  
 so that I can reduce decision-making time and make a quick, reasonable choice.  
@@ -58,7 +100,7 @@ so that I can reduce decision-making time and make a quick, reasonable choice.
 
 ---
 
-**Story 2: Filtering by Restaurant Category**  
+#### Story 2: Filtering by Restaurant Category
 _As a customer who manages their diet,_  
 I want to filter restaurants by categories such as “Salad Shop” or “Healthy Food,”  
 so that I can quickly discover suitable restaurants for my diet.  
@@ -70,7 +112,7 @@ so that I can quickly discover suitable restaurants for my diet.
 
 ---
 
-**Story 3: Friend-Based Recommendations**  
+#### Story 3: Friend-Based Recommendations
 _As a user choosing a menu with friends,_  
 I want to view my friends’ food history and reviews  
 so that I can get menu recommendations based on their choices and ratings.  
@@ -82,7 +124,7 @@ so that I can get menu recommendations based on their choices and ratings.
 
 ---
 
-**Story 4: Traveler Context-Aware Recommendations**  
+#### Story 4: Traveler Context-Aware Recommendations
 _As a traveler visiting a new area,_  
 I want personalized restaurant recommendations based on my current location and food preferences  
 so that I can easily find a good place to eat without confusion.  
