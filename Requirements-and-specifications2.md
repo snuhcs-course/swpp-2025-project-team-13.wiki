@@ -29,9 +29,9 @@
 
 | Version | Date | Description |
 |----------|------|--------------|
-| 1.0 | 2025-10-05 | Initial draft created for Foodigram project |
-| 1.1 | 2025-10-06 | Added Project Abstract and Functional Requirements |
-| 1.2 | 2025-10-07 | Completed Use Cases, UI, and Class Diagram |
+| 1.0 | 2025-10-02 | Initial draft created for Foodigram project |
+| 1.1 | 2025-10-04 | Added Project Abstract and Functional Requirements |
+| 1.2 | 2025-10-05 | Completed Use Cases, UI, and Class Diagram |
 
 ---
 
@@ -227,7 +227,7 @@ so that I can easily find a good place to eat without confusion.
 | **Usability** | Main functions accessible within 3 taps. |
 | **Security** | HTTPS communication, JWT authentication, encrypted DB storage. |
 | **Maintainability** | Modular code architecture by domain (auth, feed, recommendation). |
-| **Portability** | Compatible with both Android and iOS. |
+| **Portability** | Compatible with Android. |
 
 ---
 
