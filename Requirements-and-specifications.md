@@ -15,9 +15,9 @@
 
 | Version | Date | Description |
 |----------|------|--------------|
-| 1.0 | 2025-10-05 | Initial draft created for Foodigram project |
-| 1.1 | 2025-10-06 | Updated Project Abstract and Functional Requirements |
-| 1.2 | 2025-10-07 | Added User Stories and Acceptance Criteria |
+| 1.0 | 2025-10-02 | Initial draft created for Foodigram project |
+| 1.1 | 2025-10-04 | Updated Project Abstract and Functional Requirements |
+| 1.2 | 2025-10-05 | Added User Stories and Acceptance Criteria |
 
 ---
 
