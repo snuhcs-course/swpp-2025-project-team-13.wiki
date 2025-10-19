@@ -18,12 +18,10 @@
  6.1 [Use Cases](#61-use-cases)  
  6.2 [User Stories](#62-user-stories)  
   6.2.1 [Authentication](#621-authentication)  
-  6.2.2 [User](#622-user)  
-  6.2.3 [Restaurant & Recommendation](#623-restaurant--recommendation)  
-  6.2.4 [Record & Photo](#624-record--photo)  
-  6.2.5 [Feed](#625-feed)  
+  6.2.2 [Personalization](#622-personalization)  
+  6.2.3 [Restaurant Discovery & Recommendation](#623-restaurant-discovery-and-recommendation)  
+  6.2.4 [Food Record & AI-Based Analysis](#624-food-record-and-ai-based-analysis)  
  6.3 [User Acceptance Test](#63-user-acceptance-test)  
- 6.4 [User Stories and Acceptance Criteria](#64-user-stories-and-acceptance-criteria)  
 7. [Non-functional Requirements](#7-non-functional-requirements)  
 8. [User Interface Requirements](#8-user-interface-requirements)  
  8.1 [Workflow](#81-workflow)  
@@ -149,7 +147,8 @@ Our main customers include:
 
 ## 5. Competitive Landscape
 
-While many restaurant recommendation apps (e.g., MangoPlate, Naver Map, and Kakao Map) provide a list of venues, they generally rely on aggregated reviews by other people rather than the user.  
+While many restaurant recommendation apps (e.g., MangoPlate, Naver Map, and Kakao Map) provide a list of venues,  
+they generally rely on aggregated reviews by other people rather than the user.  
 Foodigram differentiates itself by focusing on **AI-driven personalization** — analyzing the user's own food history, preferences, and context.  
 
 Unlike conventional services that suggest popular places, Foodigram tailors its recommendations for **each individual**.  
@@ -188,120 +187,74 @@ This combination provides a recommendation experience that feels personal, adapt
 
 #### 6.2.1 Authentication
 
-##### Register and Login  
-As a new user, I can register and log in using my email and password, so that I can access Foodigram.  
+- _As a new user,_  
+  - I can register and log in using my email and password to access Foodigram.  
+- _As a returning user,_  
+  - I am automatically logged in for convenience but can log out anytime to protect my privacy.  
+  - If I decide to leave the service, I can delete my account, which permanently removes all my data from the system.  
 
-##### Onboarding Preferences
-As a new user, I can set my taste preferences (spicy/sweet/salty levels), allergies, and disliked ingredients during onboarding, so that I receive personalized recommendations from the start.
+**Acceptance Criteria:**
+- When a new user provides valid email and password, the system creates a new account and grants access to the main interface.  
+- When a registered user enters valid credentials, the system authenticates them and loads their personalized environment.  
+- When the user revisits the app after logging in once, the system automatically authenticates them unless they have explicitly logged out.  
+- Upon selecting “Log Out,” the user is redirected to the login screen, and local session data is securely cleared.  
+- When “Delete Account” is confirmed, all personal data, credentials, and stored records are permanently erased from the database, with a confirmation prompt shown before deletion.  
+- Authentication errors (invalid credentials, duplicate email, network failure) are handled gracefully with clear feedback messages.  
 
-##### Automatic Login  
-As a returning user, I can be automatically logged in, so that I don't have to re-enter credentials each time.  
+#### 6.2.2 Personalization
 
-##### Logging Out  
-As a privacy-conscious user, I can log out to ensure my account security.  
+- _As a new user,_  
+  - I can specify my taste preferences (e.g., spicy/sweet/salty levels), allergens, and disliked ingredients during onboarding so that I receive personalized restaurant and menu recommendations from the beginning.  
+- _As a returning user,_  
+  - I can update my profile photo, taste preferences, and allergy settings anytime to ensure my recommendations remain aligned with my latest habits and health needs.  
 
-##### Unregister  
-As a leaving user, I can delete my account, so that all my data is permanently removed.  
+**Acceptance Criteria:**
+- After successful registration, the user is guided to an onboarding screen where they can select or skip:  
+  - taste intensity levels (spicy/sweet/salty),  
+  - allergens (e.g., soy, nuts, sesame),  
+  - disliked ingredients (e.g., coriander, onions).  
+- When preferences are set, the recommendation engine immediately integrates them into the user’s profile for subsequent suggestions.  
+- Users can revisit and edit these preferences in their Profile Settings at any time.  
+- Updating profile details (photo, preferences, allergies) reflects instantly in their data model and recommendation results.  
+- If the user skips onboarding, default neutral preferences are applied until the user manually updates them later.  
+- All changes are saved persistently to the cloud database and retrieved on next login.  
 
----
+#### 6.2.3 Restaurant Discovery and Recommendation
 
-#### 6.2.2 User
+- _As a user,_
+  - I can receive personalized restaurant and menu recommendations based on my taste profile, location, time, and weather, helping me find suitable meals with minimal effort.  
+  - I can apply filters such as “Korean,” “Japanese,” or “Healthy” to refine my search results, and also exclude restaurants or menus containing allergens like “Soy” or “Sesame.”  
+  - When I turn on the application, the system presents various meal options according to the context, and the provided options can be renewed by refresh button.  
+  - If I’m traveling or visiting a new area, the app automatically adjusts recommendations based on my current location, showing nearby restaurants with summarized reviews for quick decision-making.
 
-##### Customize Profile  
-As a user, I can edit my profile photo, preferences, and allergies, so that I can personalize my experience.  
+**Acceptance Criteria:**
+- The recommendation engine references the user’s profile (preferences, allergies, and past meal history) when generating results.
+- When the user toggles refresh button, a new list of recommendation is provided.
+- When category filters (e.g., “Japanese”) are applied, only matching restaurants remain visible.  
+- When allergen filters are selected, all menus containing or likely containing those allergens are excluded.  
+- When location access is granted, nearby restaurant recommendations update dynamically.  
+- For travelers, each recommendation includes summarized reviews, distance, and average rating.  
 
-##### Search Users & Follow  
-As a social user, I can search other users and follow them to view their food records.  
+#### 6.2.4 Food Record and AI-Based Analysis
 
-##### Accept or Reject Follow Requests  
-As a user, I can control who follows me by accepting or rejecting requests.  
+- _As a user who wants to track my eating history,_  
+  - I can import existing food photos from my device’s gallery so that the app can automatically analyze them using TensorFlow Lite-based AI recognition.  
+  - The system detects the type of food, associates it with relevant tags (e.g., “Pasta,” “Seafood,” “Spicy”), and updates my taste profile accordingly.  
+  - I can also manually edit or correct tags if the AI misclassifies an image.  
+  - All of my meal records are stored chronologically, allowing me to review, search, and compare my eating patterns over time.  
 
----
-
-#### 6.2.3 Restaurant & Recommendation
-
-##### Get Personalized Recommendations  
-As a user, I can receive personalized restaurant suggestions based on my taste and context.  
-
-##### Filter by Category  
-As a user, I can apply filters such as "Healthy" or "Dessert" to refine results.  
-
-##### Friend-Based Recommendations  
-As a user, I can view restaurants my friends liked to discover new spots.  
-
-##### Context-Aware Recommendations  
-As a user, I can get recommendations that adapt to time, weather, and location.  
-
----
-
-#### 6.2.4 Record & Photo
-
-##### Import Gallery Photos
-As a user, I can import existing food photos from my device gallery, so that the AI can analyze my eating history without manual uploads.
-
-##### AI Food Analysis
-As a user, the system automatically analyzes imported photos using TensorFlow Lite to extract food types and build my taste profile.
-
-##### Automatic AI Tagging  
-As a user, I can have my photos auto-tagged by the AI system.  
-
-##### View Past Records  
-As a user, I can review all my previous meals chronologically.  
+**Acceptance Criteria:**
+- When the user selects “Import from Gallery,” the app can access photos with permission and process multiple images concurrently.  
+- The AI engine analyzes each photo to detect food category and related ingredients.  
+- Automatically generated tags are stored with the corresponding photo record.  
+- Users can manually modify or delete incorrect tags, and the updated information feeds back into the taste-learning model.  
+- When viewing past records, meals are displayed in chronological order, with thumbnail previews, date/time, and recognized tags visible.  
+- AI processing must occur locally via TensorFlow Lite, ensuring low latency and privacy.  
 
 ---
 
 ### 6.3 User Acceptance Test
 *(To be conducted after implementation)*  
-
----
-
-### 6.4 User Stories and Acceptance Criteria
-
-#### Story 1: Quick Lunch Recommendation
-_As an office worker who struggles to decide on a lunch menu,_  
-I want to get three lunch menu options recommended by the app based on my location and past meal history,  
-so that I can reduce decision-making time and make a quick, reasonable choice.  
-
-**Acceptance Criteria:**  
-- Given it is lunchtime and the user has lunch history from the past week  
-- When the user presses "Today's Lunch Recommendation"  
-- Then the system shows three options excluding recently eaten meals, considering weather and dietary balance  
-
----
-
-#### Story 2: Filtering by Restaurant Category
-_As a customer who manages their diet,_  
-I want to filter restaurants by categories such as "Salad Shop" or "Healthy Food,"  
-so that I can quickly discover suitable restaurants for my diet.  
-
-**Acceptance Criteria:**  
-- Given a mixed list of restaurant results  
-- When the user applies a "Salad" filter  
-- Then only matching restaurants remain visible  
-
----
-
-#### Story 3: Filtering by Allergen
-_As a user allergic to certain food allergens,_  
-I want to filter out menus such as "Eggs", "Soy", or "Sesame"
-so that I can readily reach out for information on edible menus.
-
-**Acceptance Criteria:**  
-- Given that the user has selected allergens  
-- When browsing recommendations  
-- Then the app excludes menus possibly containing designated allergens
-
----
-
-#### Story 4: Traveler Context-Aware Recommendations
-_As a traveler visiting a new area,_  
-I want personalized restaurant recommendations based on my current location and food preferences  
-so that I can easily find a good place to eat without confusion.  
-
-**Acceptance Criteria:**  
-- Given that the traveler has enabled location access  
-- When they request recommendations  
-- Then the system displays nearby restaurants matching their profile and shows summarized reviews  
 
 ---
 
