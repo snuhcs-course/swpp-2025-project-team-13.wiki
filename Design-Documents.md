@@ -6,18 +6,23 @@
   - [2.1 System Architecture](#21-system-architecture)
     - [2.1.1 High-Level Architecture](#211-high-level-architecture)
   - [2.2 Class Diagrams and Data Models](#22-class-diagrams-and-data-models)
-    - [2.2.1 Android Class Diagram](#221-frontend-class-diagram)
+    - [2.2.1 Frontend Class Diagram](#221-frontend-class-diagram)
     - [2.2.2 Backend Class Diagram](#222-backend-class-diagram)
     - [2.2.3 DB Model](#223-db-model)
-  - [2.3 Implementation Details(TBD)]
-    - [2.3.1 Frontend(TBD)]
-    - [2.3.2 Backend(TBD)]
-    - [2.3.3 AI(TBD)]
-- [3. Testing Plan(TBD)]
-  - [3.1 Unit and Integration Testing(TBD)]
-    - [3.1.1 Frontend Testing Plan(TBD)]
-    - [3.1.2 Backend Testing Plan(TBD)]
-  - [3.2 Acceptance Testing(TBD)]
+  - [2.3 Implementation Details](#23-implementation-details)
+    - [2.3.1 Frontend Implementation](#231-frontend-implementation)
+    - [2.3.2 Backend Implementation](#232-backend-implementation)
+    - [2.3.3 AI Implementation](#233-ai-implementation)
+  - [2.4 Development Workflow](#24-development-workflow)
+  - [2.5 API Architecture](#25-api-architecture)
+- [3. Testing Plan](#3-testing-plan)
+  - [3.1 Unit and Integration Testing](#31-unit-and-integration-testing)
+    - [3.1.1 Frontend Testing Plan](#311-frontend-testing-plan)
+    - [3.1.2 Backend Testing Plan](#312-backend-testing-plan)
+  - [3.2 Acceptance Testing](#32-acceptance-testing)
+- [4. Deployment Strategy](#4-deployment-strategy)
+- [5. Security Considerations](#5-security-considerations)
+- [6. Future Enhancements](#6-future-enhancements)
 
 
 # 1. Document Revision History
@@ -113,183 +118,440 @@ Our database architecture is designed to support a personalized food recommendat
 - **External Integration**: `source` field in Restaurant table tracks external data sources (e.g., Naver Place IDs) for data synchronization
 
 * * *
-## 2.3. Implementation Details
-(TBD)
+## 2.3 Implementation Details
 
-### 3. Testing
+### 2.3.1 Frontend Implementation
 
-### 3.1 Unit & Integration Testing
+#### Technology Stack
+- **Framework**: React Native with Expo (~51.0.8)
+- **Language**: TypeScript (~5.3.3)
+- **State Management**: MobX State Tree (5.3.0)
+- **Navigation**: React Navigation v6
+- **UI Components**: Custom component library with theme system
+- **HTTP Client**: Apisauce (3.0.1) — wrapper around Axios
+- **Image Processing**: TensorFlow.js (4.22.0) + TensorFlow Lite for on-device AI
 
-#### 3.1.1 Frontend Testing Plan (React Native + MST)
+#### Key Features Implementation
 
-- **Scope**
-  - Stores: recommendation logic, filters, pagination, error handling
-  - UI: list rendering, empty/error states, navigation, permission prompts
-  - Services: REST calls, retry/backoff, token refresh
+**Onboarding System**
+- 4-step preference collection funnel (taste levels, allergies, dislikes, favorite cuisines)
+- Progress indicator with skip option
+- Local validation before API submission
+- Automatic profile creation upon completion
 
-- **Tooling**
-  - Jest + React Native Testing Library (unit/UI)
-  - MSW (mock REST)
-  - Detox (optional E2E on Android emulator)
+**Gallery Integration**
+- Permission handling using `expo-media-library`
+- On-device food image classification using TensorFlow Lite MobileNet model
+- Batch processing with progress feedback
+- AWS S3 integration for image storage
+- Background processing to avoid UI blocking
 
-- **Dependencies**
-```bash
-# Unit/UI
-npm i -D jest @testing-library/react-native @testing-library/jest-native \
-         msw whatwg-fetch ts-jest @types/jest
-# E2E (optional)
-npm i -D detox mocha
+**Restaurant Scrap System**
+- Toggle-based scrap functionality
+- Optimistic UI updates with rollback on error
+- Local cache for quick access
+- Sync with backend on network availability
 
-  ### Project Scripts (`package.json`)
+**Recommendation UI**
+- Swipeable card interface
+- Real-time preference filtering
+- Lazy loading for performance
+- Pull-to-refresh for new recommendations
 
+---
+
+### 2.3.2 Backend Implementation
+
+#### Technology Stack
+- **Framework**: Django 5.2+ with Django REST Framework
+- **Database**: SQLite (development)
+- **Vector Database**: ChromaDB for semantic search
+- **Embeddings**: SentenceTransformers (`jhgan/ko-sbert-sts`) for Korean text
+- **Package Management**: UV for dependency management
+- **API**: RESTful with session-based authentication
+
+#### Key Modules
+
+**Recommendation System** (`recommendation_system/`)
+- **Document Templates**: Converts restaurant/menu data into Korean text for embedding
+- **Embedding Service**: Generates 768-dimensional vectors using ko-sbert-sts model
+- **Hybrid Scoring**: Combines text similarity, popularity, distance, price, and penalties
+- **MMR Reranking**: Ensures diversity in recommendations using Maximal Marginal Relevance
+- **Caching Layer**: `EmbeddingCache` table for performance optimization
+
+**User Management** (`users/`)
+- Custom User model extending `AbstractUser`
+- `UserPreference` for onboarding data
+- `UserGalleryImage` for food photo analysis
+- `UserScrap` for bookmarked restaurants
+- Service layer pattern for business logic
+
+**Restaurant & Menu** (`restaurant/`, `menu/`)
+- `MenuCandidate` staging table for scraped data
+- Menu normalization and embedding generation
+- `RestaurantMenu` junction table for many-to-many relationships
+- Management commands for data import
+
+#### API Endpoints
+
+**Authentication**
+- `POST /api/v1/auth/login/` — User login
+- `POST /api/v1/auth/logout/` — User logout
+- `POST /api/v1/auth/register/` — User registration
+
+**Onboarding**
+- `GET /api/v1/onboarding/` — Retrieve user preferences
+- `POST /api/v1/onboarding/` — Save/update preferences
+
+**Gallery**
+- `GET /api/v1/photos/` — List user's food photos
+- `POST /api/v1/photos/` — Upload food photo
+
+**Scrap**
+- `GET /api/v1/scraps/` — List user's scraps
+- `POST /api/v1/scraps/` — Add scrap
+- `POST /api/v1/scraps/toggle/` — Toggle scrap status
+- `DELETE /api/v1/scraps/{id}/` — Remove scrap
+
+**Recommendation**
+- `POST /api/v1/recommendation/recommend/menu/` — Get menu recommendations
+- `POST /api/v1/recommendation/recommend/place/` — Get restaurant recommendations
+- `GET /api/v1/recommendation/health/` — Health check
+
+---
+
+### 2.3.3 AI Implementation
+
+#### On-Device Image Classification (Frontend)
+- **Model**: MobileNetV2 via TensorFlow.js
+- **Purpose**: Filter food images from gallery
+- **Processing**: Client-side to preserve privacy
+- **Performance**: ~2 seconds per image
+
+#### Semantic Search (Backend)
+- **Model**: `jhgan/ko-sbert-sts` (Korean Sentence-BERT)
+- **Vector Dimension**: 768
+- **Database**: ChromaDB with HNSW indexing
+- **Query Speed**: < 500ms for similarity search
+
+#### Recommendation Algorithm
+
+**Final Score calculation**
+```text
+Final Score = w1 * TextSimilarity 
+            + w2 * PopularityScore 
+            + w3 * DistanceScore 
+            + w4 * PriceScore 
+            + w5 * PenaltyScore 
+            + w6 * FreshnessScore
+```
+
+Where:
+- **TextSimilarity**: Cosine similarity from ChromaDB (0–1)
+- **PopularityScore**: Normalized (rating * log(reviews + 1))
+- **DistanceScore**: Inverse distance with max threshold
+- **PriceScore**: Match with user budget range
+- **PenaltyScore**: Allergy/dislike filtering (0 or −∞)
+- **FreshnessScore**: Image availability + review count
+
+---
+
+## 2.4 Development Workflow
+
+### Version Control Strategy
+- **Main Branch**: `main` — production-ready code
+- **Development Branch**: `develop` — integration branch
+- **Feature Branches**: `feature/*` — individual features
+- **Hotfix Branches**: `hotfix/*` — urgent fixes
+
+### Branch Workflow
+1. Create feature branch from `develop`
+2. Implement and test feature
+3. Submit Pull Request to `develop`
+4. Code review by at least one team member
+5. Merge after approval
+6. Delete feature branch
+
+### Commit Convention
+**Format**: `<type>: <subject>`
+
+**Types**
+- `feat`: New feature
+- `fix`: Bug fix
+- `docs`: Documentation
+- `chore`: Maintenance
+- `refactor`: Code refactoring
+- `test`: Testing
+
+### Code Review Process
+1. Self-review before submitting PR
+2. Peer review within 24 hours
+3. Run linter and type checker
+4. Test critical paths
+5. Resolve all comments before merge
+
+### CI/CD Pipeline
+- Automatic linting on PR
+- Type checking with TypeScript/Pyright
+- Unit test execution
+- Build verification
+
+---
+
+## 2.5 API Architecture
+
+### REST API Design Principles
+- Resource-based URLs
+- HTTP methods for CRUD operations
+- JSON request/response format
+- Consistent error response structure
+
+### Authentication
+- Session-based authentication
+- CSRF token protection for state-changing operations
+- Cookie-based session management
+
+### Request/Response Format
+
+**Success Response**
 ```json
 {
-  "scripts": {
-    "test": "jest --coverage",
-    "test:watch": "jest --watch",
-    "test:e2e:build": "detox build -c android.emu.debug",
-    "test:e2e": "detox test -c android.emu.debug -w 1"
-  },
-  "jest": {
-    "preset": "react-native",
-    "setupFilesAfterEnv": [
-      "@testing-library/jest-native/extend-expect",
-      "<rootDir>/tests/setupTests.ts"
-    ]
-  }
+  "success": true,
+  "data": { },
+  "message": "Operation successful"
 }
 ```
 
-### MSW Setup (`tests/setupTests.ts`)
-
-```ts
-import 'whatwg-fetch';
-import { server } from './msw/server';
-
-beforeAll(() => server.listen());
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+**Error Response**
+```json
+{
+  "success": false,
+  "error": "Error message",
+  "code": "ERROR_CODE"
+}
 ```
 
-### Run
+### API Versioning
+- URL-based versioning: `/api/v1/`
+- Backward compatibility maintained for one version
 
-```bash
-npm test
-# (optional E2E)
-npm run test:e2e:build && npm run test:e2e
-```
+### Rate Limiting
+- 100 requests per minute per user
+- 1000 requests per day per user
+- Exponential backoff for exceeded limits
 
-### Result (example)
-
-- Passed **42** unit/UI tests, **4** E2E scenarios on **Pixel 7a (API 35)**
-- Screenshot: `rn_test_summary.png`
+### CORS Configuration
+- **Allowed origins**: Frontend domains
+- **Credentials**: `true` (for cookies)
+- **Allowed methods**: `GET, POST, PUT, PATCH, DELETE`
+- **Allowed headers**: `Content-Type, X-CSRFToken`
 
 ---
 
-## 3.1.2 Backend Testing Plan (Django + DRF)
+## 3. Testing Plan
 
-### Scope
-- Services: `RecommendationService`, `FeedService`, `LocationService`, `AIService`
-- API: auth/permissions, validation, pagination, error responses
-- ORM: indexing, N+1 guard, transactions
+### 3.1 Unit and Integration Testing
 
-### Tooling
-- `pytest`, `pytest-django`, `pytest-cov`, `factory_boy`, `freezegun`, `responses` (HTTP mocks), `moto` (S3)
+#### 3.1.1 Frontend Testing Plan
 
-### Project Structure
-```
-/foodigram-api
-  |-- manage.py
-  |-- foodigram/
-  |-- apps/
-  |   |-- recommendation/
-  |   |   |-- services.py
-  |   |   |-- views.py
-  |   |   |-- tests/
-  |   |       |-- test_services.py
-  |   |       |-- test_views.py
-  |   |-- users/
-  |-- tests/
-      |-- conftest.py
-```
+**Testing Framework**
+- Jest for unit testing
+- React Native Testing Library for component testing
+- Maestro for E2E testing
 
-### Run
+**Test Coverage Goals**
+- Unit tests: > 70%
+- Integration tests: > 50%
+- E2E tests: Critical user flows
 
-```bash
-pytest --ds=foodigram.settings --cov=apps --cov-report=term-missing
-```
+**Test Cases**
 
-### Result (example)
+**Onboarding Flow**
+- ✓ Step navigation (forward/backward)
+- ✓ Data validation (taste levels 0–10)
+- ✓ Skip functionality
+- ✓ API submission success/failure
+- ✓ Error handling and retry
 
-- **128** tests passed · Coverage **82%**
-- Coverage report: `backend_coverage.txt`
+**Gallery Integration**
+- ✓ Permission request flow
+- ✓ Image filtering (food vs non-food)
+- ✓ Batch upload progress
+- ✓ Upload failure recovery
+- ✓ Image display in profile
 
----
+**Scrap Functionality**
+- ✓ Toggle scrap on/off
+- ✓ Optimistic UI updates
+- ✓ Sync with backend
+- ✓ Conflict resolution
 
-## 3.2 Acceptance Testing
-
-### Quick Recommendation
-- **Given** the user has recent history and location permission,  
-- **When** the user taps **“Today’s Recommendation”**,  
-- **Then** the app shows **three** options excluding recently consumed items, considering weather and dietary balance.
-
-### Filter by Restaurant Category
-- **Given** a mixed restaurant list,  
-- **When** the user applies the **“Salad/Healthy”** filter,  
-- **Then** only matching restaurants remain visible.
-
-### Friend-Based Recommendations
-- **Given** connected friends with positive ratings,  
-- **When** browsing recommendations,  
-- **Then** items liked by friends are highlighted with badges.
-
-### Upload Food Photo with AI Tagging
-- **Given** gallery permission and a selected photo,  
-- **When** the user uploads it,  
-- **Then** the image is stored (S3 mock) and **AI tags** appear on the record detail.
-
-### UAT Result (example)
-- **4/4** scenarios passed on Android Emulator (API 35)  
-- Document: `UAT_Foodigram_Iteration2.pdf` · Screenshots: `uat_flow_1~4.png`
+**Recommendation UI**
+- ✓ Card rendering
+- ✓ Swipe gestures
+- ✓ Refresh functionality
+- ✓ Filter application
 
 ---
 
-## 3.3 Test Data & Mocks
-- **OpenAI/Embeddings**: fixed JSON fixtures for image tags and similarity vectors  
-- **Maps/Naver Place**: canned responses (near/far/closed, rate-limit error)  
-- **S3**: presigned URL flow with **moto**  
-- **Time/Weather**: `freezegun` for time freeze, weather fixtures per scenario
+#### 3.1.2 Backend Testing Plan
+
+**Testing Framework**
+- Django `TestCase` for unit tests
+- DRF `APITestCase` for API tests
+- `pytest` for advanced testing
+
+**Test Coverage Goals**
+- Models: > 80%
+- Views/API: > 70%
+- Services: > 80%
+
+**Test Cases**
+
+**Authentication**
+- ✓ User registration
+- ✓ Login/logout
+- ✓ Session management
+- ✓ Permission checks
+
+**Onboarding API**
+- ✓ Preference creation
+- ✓ Preference update
+- ✓ Data validation
+- ✓ Missing fields handling
+
+**Recommendation System**
+- ✓ Vector embedding generation
+- ✓ Similarity search accuracy
+- ✓ Hybrid scoring calculation
+- ✓ MMR reranking diversity
+- ✓ Cache hit/miss behavior
+
+**Scrap API**
+- ✓ Create scrap
+- ✓ Delete scrap
+- ✓ Toggle functionality
+- ✓ Duplicate prevention
+
+**Restaurant Data Import**
+- ✓ JSON parsing
+- ✓ `MenuCandidate` creation
+- ✓ Menu normalization
+- ✓ Embedding generation
 
 ---
 
-## 3.4 CI Pipeline (GitHub Actions)
+### 3.2 Acceptance Testing
 
-```yaml
-jobs:
-  frontend-tests:
-    steps:
-      - run: npm ci
-      - run: npm test -- --ci
-  backend-tests:
-    steps:
-      - run: pip install -r requirements-dev.txt
-      - run: pytest --cov
-  uat-smoke:
-    steps:
-      - run: echo "start Android emulator (API 35)"
-      - run: npm run test:e2e
-  gate:
-    steps:
-      - run: echo "verify coverage ≥ FE 60% / BE 70% & all jobs green"
-```
+#### Test Scenarios
 
-### Exit Criteria (Iteration-2)
-- FE coverage ≥ **60%**, BE coverage ≥ **70%**  
-- UAT smoke **100% pass**  
-- Recommendation API p95 **< 400 ms** (external APIs mocked)
+**Scenario 1: New User Onboarding**
+1. User opens app for first time
+2. Completes 4-step onboarding
+3. Grants gallery permission
+4. System analyzes food photos
+5. User receives first recommendations
 
+**Expected**: Recommendations match stated preferences
 
+**Scenario 2: Restaurant Discovery**
+1. User views recommendation list
+2. Taps on restaurant card
+3. Views restaurant details
+4. Scraps restaurant for later
+5. Checks scrap in profile tab
 
+**Expected**: Scrap appears in profile, can be removed
+
+**Scenario 3: Preference Update**
+1. User navigates to profile
+2. Edits taste preferences
+3. Changes allergies list
+4. Saves changes
+5. Returns to recommendation tab
+
+**Expected**: New recommendations reflect updated preferences
+
+**Scenario 4: Gallery Sync**
+1. User takes food photos
+2. Grants gallery access
+3. App processes new images
+4. Food images appear in profile
+5. Recommendations improve over time
+
+**Expected**: AI correctly identifies food, recommendations become more accurate
+
+#### Acceptance Criteria
+- All critical paths complete without errors
+- Response time < 3 seconds for recommendations
+- Image processing < 2 seconds per photo
+- UI remains responsive during background tasks
+- Data persists across app restarts
+
+---
+
+## 4. Deployment Strategy
+
+### Development Environment
+- Local SQLite database
+- Django development server
+- Expo development client
+- AWS S3 (dev bucket)
+
+### Production Environment (Future)
+- PostgreSQL database
+- Gunicorn + Nginx
+- Expo Application Services (EAS)
+- AWS S3 (production bucket)
+- CloudFront CDN
+
+### Monitoring
+- Backend: Django logging + error tracking
+- Frontend: Error boundary + crash reporting
+- Performance: Response time monitoring
+- Usage: Analytics for user behavior
+
+---
+
+## 5. Security Considerations
+
+### Authentication & Authorization
+- Password hashing with Django’s PBKDF2
+- CSRF protection for state-changing operations
+- Session expiration after 2 weeks
+- HttpOnly cookies to prevent XSS
+
+### Data Protection
+- Gallery images processed locally first
+- Only embeddings sent to server
+- User data encrypted at rest (production)
+- HTTPS for all API communication
+
+### Input Validation
+- Server-side validation for all inputs
+- SQL injection prevention via ORM
+- XSS prevention via template escaping
+- Rate limiting to prevent abuse
+
+---
+
+## 6. Future Enhancements
+
+### Planned Features
+- Social feed with friend activities
+- Real-time location-based recommendations
+- AR menu visualization
+- Multi-language support beyond Korean
+- Voice-based queries
+- Collaborative filtering recommendations
+
+### Technical Improvements
+- PostgreSQL migration for production
+- Redis caching layer
+- Elasticsearch for full-text search
+- Kubernetes deployment
+- CI/CD pipeline automation
+- A/B testing framework
 
 
 
