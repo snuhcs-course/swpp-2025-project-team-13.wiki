@@ -45,13 +45,13 @@
 
 ## 2. Project Abstract
 
-Choosing what to eat and where to dine is a recurring challenge in everyday life. While there are many restaurant and review platforms available, most fail to understand the personal context of the user — their unique taste preferences, eating history, and health balance.  
+Choosing what to eat and where to dine is a recurring challenge in everyday life. While there are many restaurant and review platforms available, most fail to understand the personal context of the user — their unique taste preferences and eating history.  
 
-**Foodigram** addresses this gap by offering a personalized, context-aware restaurant and menu recommendation service powered by AI. The system analyzes food photos imported from the user's gallery to understand their past meals and extract individual taste profiles. Based on this analysis, the app provides recommendations tailored to each user's preferences, considering contextual factors such as location, time, and weather.  
+**Foodigram** addresses this gap by offering a personalized, context-aware restaurant and menu recommendation service powered by AI. The system analyzes food photos imported from the user's gallery to understand their past meals to augment individual taste profiles. Based on this analysis, the app provides recommendations tailored to each user's preferences, considering contextual factors such as location, time, and weather.
 
-Users can navigate easily through three intuitive tabs — Recommendation, Social, and Profile — making food discovery faster and more enjoyable. Foodigram also integrates social features that allow users to share their food records, view friends' dining histories, and receive recommendations inspired by their friends' tastes.  
+Users can navigate easily through two main tabs — Recommendation and Profile — making food discovery faster and more enjoyable. The former focuses on providing personalized restaurant and menu recommendation, while the latter serves to manage the food history - both the gallery image and images liked/bookmarked by user.
 
-By combining AI analysis, contextual understanding, and social connectivity, Foodigram transforms the process of choosing a meal into a smart, personalized, and engaging experience — promoting both convenience and healthier dietary habits.  
+By combining AI analysis for contextual understanding, Foodigram transforms the process of choosing a meal into a smart, personalized, and engaging experience — promoting both convenience and healthier dietary habits.  
 
 ---
 
@@ -88,7 +88,7 @@ By combining AI analysis, contextual understanding, and social connectivity, Foo
 ### 3.2 Data Model
 
 #### 3.2.1 Core Entities
-- **User Management**: User, Profile, UserPreference, Follow, UserGalleryImage, UserScrap
+- **User Management**: User, Profile, UserPreference, UserGalleryImage, UserScrap
 - **Restaurant & Menu**: Restaurant, Menu, MenuCandidate, RestaurantMenu
 - **Recommendation**: RecommendationResult, RecommendationRanking, EmbeddingCache
 
@@ -113,7 +113,6 @@ Our database architecture is designed to support a personalized food recommendat
 - **User**: Extends Django's AbstractUser with additional fields (nickname, email uniqueness)
 - **Profile**: Stores user bio and general preferences as JSON
 - **UserPreference**: Captures taste preferences (spicy/sweet/salty levels), allergies, disliked ingredients, and favorite cuisines for personalized recommendations
-- **Follow**: Implements a follow system with request/accept flow for privacy control
 - **UserGalleryImage**: Stores AI-analyzed food images from user's gallery with embeddings for similarity search
 - **UserScrap**: Manages user bookmarks/saves for restaurants
 
@@ -142,7 +141,7 @@ Foodigram is designed for anyone who faces the daily challenge of deciding what 
 Our main customers include:  
 
 - **People who want personalized restaurant and menu recommendations** that reflect their taste and eating habits.  
-- **Users who enjoy capturing and sharing their meals** through photos on social platforms.  
+- **Users who are aware of allergen information** when searching for new cuisine.  
 - **Individuals who seek to maintain healthier diets** while still enjoying diverse dining experiences.  
 - **Travelers exploring new areas** who want location-based, context-aware restaurant suggestions.  
 
@@ -150,14 +149,13 @@ Our main customers include:
 
 ## 5. Competitive Landscape
 
-While many restaurant recommendation apps (e.g., MangoPlate, Naver Map, and Kakao Map) provide lists or ratings, they generally rely on aggregated reviews rather than personal data.  
+While many restaurant recommendation apps (e.g., MangoPlate, Naver Map, and Kakao Map) provide a list of venues, they generally rely on aggregated reviews by other people rather than the user.  
 Foodigram differentiates itself by focusing on **AI-driven personalization** — analyzing the user's own food history, preferences, and context.  
 
 Unlike conventional services that suggest popular places, Foodigram tailors its recommendations for **each individual**.  
 Its core strength lies in the integration of:
 - **AI-based food photo analysis**
 - **Contextual awareness (time, weather, location)**
-- **Social discovery through friends' meal records**
 
 **Technical Differentiation:**
 - Self-hosted recommendation engine using ChromaDB and Korean language models (jhgan/ko-sbert-sts)
@@ -178,11 +176,11 @@ This combination provides a recommendation experience that feels personal, adapt
 
 | Goal | Actor | Pre-conditions | Main Scenario | Extensions (Failure) | Variations |
 |------|--------|----------------|----------------|----------------------|-------------|
-| Get restaurant recommendations | Registered user | Logged in, location enabled | 1. User clicks "Today's Recommendation"<br>2. System analyzes history and context<br>3. AI generates top 3 menu options | 3a. No data available → fallback message | 1. User refreshes to get new set |
-| Filter restaurants by category | Registered user | On restaurant list page | 1. User selects "Healthy" filter<br>2. System updates list | 2a. No results match filter | — |
-| View friend's record | Registered user | Logged in, friend connected | 1. User opens friend profile<br>2. System retrieves records | 2a. No records found | — |
-| Upload food photo | Registered user | Logged in, gallery access granted | 1. User uploads photo<br>2. AI auto-tags<br>3. Record saved | 2a. Upload fails → retry | 1. User edits tags manually |
-| Import gallery photos | Registered user | Gallery permission granted | 1. User selects photos to import<br>2. System analyzes with TensorFlow<br>3. Embeddings generated | 2a. Analysis fails → skip photo | 1. Batch import multiple photos |
+| Get restaurant recommendations | Registered user | Logged in, location enabled | 1. System analyzes history and context<br>2. AI generates top n menu options<br>3. User surfs through recommended menus | 1a. No data available → fallback message | 3a. User refreshes to get a new list |
+| Filter restaurants by category | Registered user | On recommendation page | 1. User selects preferred cuisine filter<br>2. System updates list | 2a. No results match filter | — |
+| Filter restaurants by allergen | Registered user | On recommendation page | 1. User selects allergen<br>2. System updates list | 2a. No results match filter | — |
+| Upload food photo | Registered user | Logged in, gallery access granted | 1. User uploads photo<br>2. AI auto-tags<br>3. Record saved | 1a. Upload fails → retry | 2a. User edits tags manually |
+| Import gallery photos | Registered user | Gallery permission granted | 1. User selects photos to import<br>2. System analyzes with TensorFlow<br>3. Embeddings generated | 2a. Analysis fails → skip photo | 1a. Batch import multiple photos |
 
 ---
 
@@ -238,9 +236,6 @@ As a user, I can get recommendations that adapt to time, weather, and location.
 
 #### 6.2.4 Record & Photo
 
-##### Upload Food Photo  
-As a user, I can upload food photos to record my dining history.  
-
 ##### Import Gallery Photos
 As a user, I can import existing food photos from my device gallery, so that the AI can analyze my eating history without manual uploads.
 
@@ -252,19 +247,6 @@ As a user, I can have my photos auto-tagged by the AI system.
 
 ##### View Past Records  
 As a user, I can review all my previous meals chronologically.  
-
----
-
-#### 6.2.5 Feed
-
-##### View Friends' Feeds  
-As a user, I can view posts from my friends' recent meals.  
-
-##### Like or Comment  
-As a user, I can interact with others' posts to share opinions or appreciation.  
-
-##### Share Restaurant Recommendations  
-As a user, I can share restaurants I enjoyed with friends.  
 
 ---
 
@@ -299,15 +281,15 @@ so that I can quickly discover suitable restaurants for my diet.
 
 ---
 
-#### Story 3: Friend-Based Recommendations
-_As a user choosing a menu with friends,_  
-I want to view my friends' food history and reviews  
-so that I can get menu recommendations based on their choices and ratings.  
+#### Story 3: Filtering by Allergen
+_As a user allergic to certain food allergens,_  
+I want to filter out menus such as "Eggs", "Soy", or "Sesame"
+so that I can readily reach out for information on edible menus.
 
 **Acceptance Criteria:**  
-- Given that the user has connected friends with meal histories  
+- Given that the user has selected allergens  
 - When browsing recommendations  
-- Then the app highlights dishes friends have tried with positive ratings  
+- Then the app excludes menus possibly containing designated allergens
 
 ---
 
@@ -331,7 +313,7 @@ so that I can easily find a good place to eat without confusion.
 | **AI Performance** | Food photo analysis completed within 2 seconds per image using on-device TensorFlow Lite. Vector similarity search returns results within 500ms using ChromaDB. |
 | **Scalability** | Backend supports 1000+ concurrent users via AWS EC2 and load balancing. |
 | **Reliability** | Service uptime maintained above 99%. |
-| **Usability** | Main functions accessible within 3 taps. |
+| **Usability** | Main functions accessible within 2 taps. |
 | **Security** | HTTPS communication, JWT authentication, encrypted DB storage. |
 | **Data Privacy** | Gallery photos processed locally on device. Only embeddings and metadata sent to server. |
 | **Maintainability** | Modular code architecture by domain (auth, feed, recommendation). |
@@ -346,16 +328,15 @@ so that I can easily find a good place to eat without confusion.
 
 ### 8.1 Workflow
 
-Foodigram uses a **3-tab bottom navigation** after login:  
+Foodigram uses a **2-tab bottom navigation** after login:  
 1. **Recommendation Tab** – personalized restaurant suggestions  
-2. **Social Tab** – friends' food records and posts  
-3. **Profile Tab** – user's preferences, bookmarks, and history  
+2. **Profile Tab** – user's preferences, bookmarks, and history  
 
 #### Workflow Steps
 1. Launch app → Login or Register  
-2. Onboarding: Set taste preferences and allergies (new users only)
+2. Onboarding: Set taste preferences and allergens (new users only)
 3. Main screen with bottom toolbar appears  
-4. Navigate between tabs for discovery, social, and personal management  
+4. Navigate between tabs for discovery and personal management  
 5. Access restaurant or record detail pages from any tab  
 6. Settings and logout accessible from Profile tab  
 
@@ -374,7 +355,7 @@ Foodigram uses a **3-tab bottom navigation** after login:
 
 #### Onboarding (New Users)
 - Step 1: Taste preferences (spicy/sweet/salty levels 0-10)
-- Step 2: Select allergies from predefined list
+- Step 2: Select allergens from predefined list
 - Step 3: Select disliked ingredients
 - Step 4: Choose favorite cuisines
 - Progress bar showing 4 steps
@@ -385,11 +366,6 @@ Foodigram uses a **3-tab bottom navigation** after login:
 - Main: 3 recommended restaurants (image + reason)  
 - Buttons: "Filter," "Regenerate"  
 - Gesture: swipe to skip, tap for details  
-
-#### Social Tab  
-- Feed view of friends' posts (photo, caption, restaurant)  
-- Actions: Like ❤️, Comment 💬, Share 🔁  
-- Filter toggle: "Friends only" / "All public"  
 
 #### Profile Tab  
 - Profile picture, username, short bio  
@@ -432,11 +408,6 @@ The Foodigram data model connects users, restaurants, social relations, and reco
   - `disliked_ingredients`: JSON array (e.g. `["cilantro", "mushroom"]`)
   - `favorite_cuisines`: JSON array (e.g. `["korean", "italian"]`)
 - **Relations:** One-to-one with User
-
-#### **Follow**
-- Represents user relationships with status (`requested`, `accepted`).  
-- **Constraints:** Cannot follow yourself, unique follower-following pairs
-- **Relations:** Bidirectional link with `User`, joinable with `Record` for feed view.  
 
 #### **UserGalleryImage**
 - Stores imported gallery photos with AI analysis
