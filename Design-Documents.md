@@ -118,5 +118,31 @@ Our database architecture is designed to support a personalized food recommendat
 
 ### 3. Testing
 
+## 3. Testing
+
+### 3.1 Unit & Integration Testing
+
+#### 3.1.1 Frontend Testing Plan (React Native + MST)
+
+- **Scope**
+  - Stores: recommendation logic, filters, pagination, error handling
+  - UI: list rendering, empty/error states, navigation, permission prompts
+  - Services: REST calls, retry/backoff, token refresh
+
+- **Tooling**
+  - Jest + React Native Testing Library (unit/UI)
+  - MSW (mock REST)
+  - Detox (optional E2E on Android emulator)
+
+- **Dependencies**
+```bash
+# Unit/UI
+npm i -D jest @testing-library/react-native @testing-library/jest-native \
+         msw whatwg-fetch ts-jest @types/jest
+# E2E (optional)
+npm i -D detox mocha
+
+
+
 
 
