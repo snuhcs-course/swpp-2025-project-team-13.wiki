@@ -70,7 +70,7 @@ FeedService aggregates personalized feeds and trending restaurant data.
 
 RecommendationService generates tailored food and restaurant recommendations by analyzing user preferences, profiles, and contextual data.
 
-The Model layer defines database entities including User, Profile, Follow, Bookmark, Record, Photo, Restaurant, and Recommendation.
+The Model layer defines database entities including User, Profile, Bookmark, Record, Photo, Restaurant, and Recommendation.
 Each model encapsulates relevant fields and behaviors (e.g., User.set_password(), Restaurant.calculate_distance(), Photo.analyze_with_ai()), with clear relational mappings to ensure efficient ORM queries via PostgreSQL.
 
 This layered structure — View → Service → Model — promotes clean separation of concerns, making the system easy to extend and maintain. AI integration, location-based features, and personalized recommendation pipelines are all managed cohesively within this architecture.
@@ -86,14 +86,13 @@ This layered structure — View → Service → Model — promotes clean separat
 
 ### Database Schema Overview
 
-Our database architecture is designed to support a personalized food recommendation system with social features. The schema consists of four main domains:
+Our database architecture is designed to support a personalized food recommendation system based on user-provided preference information and food image records. The schema consists of four main domains:
 
 #### 1. User Management Domain
 - **User**: Extends Django's AbstractUser with additional fields (nickname, email uniqueness)
 - **Profile**: Stores user bio and general preferences as JSON
 - **UserPreference**: Captures taste preferences (spicy/sweet/salty levels), allergies, disliked ingredients, and favorite cuisines for personalized recommendations
-- **Follow**: Implements a follow system with request/accept flow for privacy control
-- **UserGalleryImage**: Stores AI-analyzed food images from user's gallery with embeddings for similarity search
+- **UserGalleryImage**: Stores AI-analyzed food images from the user's gallery with embeddings for similarity search
 - **UserScrap**: Manages user bookmarks/saves for restaurants
 
 #### 2. Restaurant & Menu Domain
