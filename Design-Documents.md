@@ -76,9 +76,41 @@ This layered structure — View → Service → Model — promotes clean separat
 
 ![alt](https://github.com/user-attachments/assets/7ea026d5-45b2-4abe-8203-71da088e439b)
 
-### 2.2.3 DB Model
-#### E-R Diagram
-(TBD)
+## 2.2.3 DB Model
+
+### E-R Diagram
+
+![Untitled](https://github.com/user-attachments/assets/247d90a1-dce4-4270-8f37-1782f549a089)
+
+
+### Database Schema Overview
+
+Our database architecture is designed to support a personalized food recommendation system with social features. The schema consists of four main domains:
+
+#### 1. User Management Domain
+- **User**: Extends Django's AbstractUser with additional fields (nickname, email uniqueness)
+- **Profile**: Stores user bio and general preferences as JSON
+- **UserPreference**: Captures taste preferences (spicy/sweet/salty levels), allergies, disliked ingredients, and favorite cuisines for personalized recommendations
+- **Follow**: Implements a follow system with request/accept flow for privacy control
+- **UserGalleryImage**: Stores AI-analyzed food images from user's gallery with embeddings for similarity search
+- **UserScrap**: Manages user bookmarks/saves for restaurants
+
+#### 2. Restaurant & Menu Domain
+- **Restaurant**: Core restaurant information with geolocation data (latitude/longitude) and external source tracking
+- **Menu**: Normalized menu items with vector embeddings for semantic search and recommendation
+- **MenuCandidate**: Staging table for scraped menu data before merging into the main Menu table
+- **RestaurantMenu**: Junction table managing many-to-many relationships between restaurants and menus
+
+#### 3. Recommendation Domain
+- **RecommendationResult**: Logs recommendation queries and results for analytics and caching
+- **RecommendationRanking**: Detailed ranking information for each recommendation
+- **EmbeddingCache**: Optimizes performance by caching computed vector embeddings for users, menus, images, and restaurants
+
+#### 4. Key Design Decisions
+- **Vector Embeddings**: JSON fields store high-dimensional vectors for semantic similarity search using ChromaDB and Korean sentence transformers
+- **Flexible Schema**: JSON fields for preferences, embeddings, and recommendation contexts allow for easy iteration without schema migrations
+- **Performance Optimization**: Strategic indexes on frequently queried fields (user_id, created_at, name) and unique constraints to prevent data duplication
+- **External Integration**: `source` field in Restaurant table tracks external data sources (e.g., Naver Place IDs) for data synchronization
 
 * * *
 ## 2.3. Implementation Details
