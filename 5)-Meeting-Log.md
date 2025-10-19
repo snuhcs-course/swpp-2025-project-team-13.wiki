@@ -460,3 +460,262 @@ Created by: 위예진
 - 10/14 이론 수업 때 한 것 submission 어디?
 
 </details>
+
+
+# 1016회의 (One-File Wiki)
+
+- **날짜:** 2025-10-16
+- **분류:** 기획
+
+## 빠른 이동
+| 바로가기 | 바로가기 |
+|---|---|
+| **[▶ 온보딩 퍼널](#온보딩-퍼널)**<br/><sub>이동</sub> | **[▶ 갤러리 연동](#갤러리-연동)**<br/><sub>이동</sub> |
+| **[▶ 음식점 스크랩](#음식점-스크랩)**<br/><sub>이동</sub> | **[▶ 메뉴 분류 & 벡터 검색](#메뉴-분류--벡터-검색)**<br/><sub>이동</sub> |
+| **[▶ 추천순 정렬](#추천순-정렬)**<br/><sub>이동</sub> |   |
+
+---
+
+## MVP
+> 유저 컨텍스트 → 메뉴 추천(LLM) → 쿼리해서 음식점
+
+1. 단일 메뉴 추천
+2. 누르면 음식점 목록 노출
+3. 음식점 스크랩
+4. 유저 갤러리에서 음식 사진 분류
+5. 온보딩 취향 입력 퍼널
+
+---
+
+## Tasks 요약
+| Task | App | 진행 상태 | 담당자 |
+|---|---|---:|---|
+| [온보딩 퍼널](#온보딩-퍼널) | user | 진행 중 | 위예진 |
+| [갤러리 연동](#갤러리-연동) | user | 진행 중 | 장우혁 |
+| [음식점 스크랩](#음식점-스크랩) | user | 진행 중 | 이찬회 |
+| [메뉴 분류 & 벡터 검색](#메뉴-분류--벡터-검색) | menu · recommendation · restaurant | 진행 중 | 이재준 |
+| [추천순 정렬](#추천순-정렬) | menu · recommendation · restaurant · user | 진행 중 | 최정근 |
+
+> 아래 섹션에 각 Task의 상세 내용을 **한 파일**에 모두 포함했습니다. GitHub Wiki든 README든 그대로 붙여 넣으면 내부 앵커로 이동합니다.
+
+---
+## 온보딩 퍼널
+
+[⬆ 맨 위로](#1016회의-one-file-wiki)
+
+# 온보딩 퍼널
+
+담당자: 위예진
+앱: user
+진행 상태: 진행 중
+
+## Objective
+
+- 회원가입 구현
+- 유저 메뉴 추천을 위한 취향 정보 수집
+
+## Todo
+
+- [x]  **UI 구현 - 회원가입, 취향 선택 온보딩 UI**
+- [x]  **유저가 선택한 취향 적재하는 API 구현 (UserPreference 테이블)**
+- [x]  **프로필 탭에서 취향 수정 기능**
+
+## Problems
+
+- 좋아하는 걸 고르라고 해야할까 절대 안 먹는 걸 고르라고 해야할까?
+
+---
+
+## 갤러리 연동
+
+[⬆ 맨 위로](#1016회의-one-file-wiki)
+
+# 갤러리 연동
+
+담당자: 장우혁
+앱: user
+진행 상태: 진행 중
+
+## Objective
+
+- 유저 메뉴 추천을 위한 갤러리 이미지 수집
+
+## Todo
+
+- [x]  **갤러리 권한 연동 및 이미지 수집**
+- [x]  **이미지 중 음식 사진 분류 (AI)**
+- [x]  **이미지를 s3 에 적재하고 url 형태로 DB에 저장하는 API 구현 (UserGalleryImage 테이블)**
+- [x]  Profile 탭에 이미지 반영
+
+## Problems
+
+- 이거 RAG 인풋으로 어떻게 가공할지?
+
+---
+
+## 음식점 스크랩
+
+[⬆ 맨 위로](#1016회의-one-file-wiki)
+
+# 음식점 스크랩
+
+담당자: 이찬회
+앱: user
+진행 상태: 진행 중
+
+## Objective
+
+- 음식점 스크랩으로 유저 메뉴 추천을 위한 맥락 수집
+
+## Todo
+
+- [x]  **UI 구현 - 프로필탭 내 스크랩 목록**
+- [x]  **음식점 스크랩 API 구현 (UserScrap 테이블)**
+- [x]  **UI 구현 - 음식점 상세 페이지 스크랩 버튼**
+
+## Problems
+
+- 이거 RAG 인풋으로 어떻게 가공할지?
+
+---
+
+## 메뉴 분류 & 벡터 검색
+
+[⬆ 맨 위로](#1016회의-one-file-wiki)
+
+# 메뉴 분류 & 벡터 검색
+
+담당자: 이재준
+앱: menu, recommendation, restaurant
+진행 상태: 진행 중
+
+## Objective
+
+- 추천을 위한 메뉴 분류 및 유사한 메뉴 벡터 검색
+
+## Todo
+
+- [ ]  크롤링한 음식점의 메뉴를 DB에 적재 (**Menu, MenuCandidate, Restaurant, RestaurantMenu)**
+- [ ]  **메뉴 추천 API 구현 (벡터 검색, RecommendationResult 테이블)**
+
+## Problems
+
+- 메뉴 50개 카테고리 태그 정리 vs 메뉴 클러스터링 vs 그냥 임베딩 후 검색
+- 메뉴 분류 및 DB 적재
+    - 크롤링 → MenuCandidate 적재 → 벡터화 → 클러스터링 → Menu 테이블 업데이트 → RestaurantMenu 매핑
+    - Problems
+        - 근데 만약 파스타 같은 걸 한 클러스터로 묶었는데, 파스타 전문점이어서 여러종류의 파스타가 있으면 어떻게 할지? (유사도 임계값 조절 문제)
+        - “인기메뉴 특수부위 삼총사 세트”…. 같은 이름은 어떻게 클러스터링?
+    - 
+        1. 그냥 저 크롤링 결과를 싹다 벡터 임베딩 해버린다, 메뉴는 별도로 클러스터링해둔다
+        2. 유저의 인풋을 이용해서 유사도 검색 때린다
+        3. 결과를 보여주고, 메뉴를 눌러서 들어가면 가게 추천 &
+    - 
+- 메뉴 카테고리 & 유저 컨텍스트 임베딩
+- RAG
+- 프롬프트 (output: 메뉴 추천 & 추천한 이유)
+
+---
+
+## 추천순 정렬
+
+[⬆ 맨 위로](#1016회의-one-file-wiki)
+
+# 추천순 정렬
+
+담당자: 최정근
+앱: menu, recommendation, restaurant, user
+진행 상태: 진행 중
+
+## Objective
+
+- 벡터 검색 결과로 나온 메뉴를 정렬하는 추천순 알고리즘 구현
+
+## Todo
+
+- [x]  추천순 정렬 알고리즘 구현
+- [x]  추천 메뉴 목록을 반환하는 API 구현 (**RecommendationResult, RecommendationRanking 테이블)**
+
+## Problems
+
+-
+
+---
+## 원본 회의 노트
+<details>
+<summary>펼치기</summary>
+
+# 1016회의
+
+날짜: 2025년 10월 16일
+분류: 개발, 기획
+Created by: 이재준 / 학생 / 컴퓨터공학부 ­
+
+## MVP
+
+> **유저 컨텍스트 → 메뉴 추천(LLM) → 쿼리해서 음식점**
+> 
+1. 단일 메뉴 추천
+2. 누르면 음식점 목록 나옴
+3. 음식점 스크랩
+4. 유저 갤러리에서 음식 사진 분류
+5. 온보딩 취향 입력 퍼널
+
+[Task](Task%2028f73a3c45ad804f9be0d58fd7fb9a0f.csv)
+
+## DB Schema (앱별 구성)
+
+---
+
+### 🧑‍💻 user 앱
+
+| Table | Columns | 설명 |
+| --- | --- | --- |
+| **User** | `id (PK)`, `email`, `nickname`, `created_at` | 기본 유저 정보 |
+| **UserPreference** | `id (PK)`, `user_id (FK→User)`, `spicy_level`, `sweet_level`, `salty_level`, `allergies (JSON)`, `disliked_ingredients (JSON)`, `favorite_cuisines (JSON)`, `created_at` | 온보딩 취향 입력 결과 저장 |
+| **UserGalleryImage** | `id (PK)`, `user_id (FK→User)`, `image_url`, `ai_label`, `category_tag`, `embedding (vector)`, `created_at` | 갤러리에서 가져온 음식 사진의 AI 분류 결과 저장 |
+| **UserScrap** | `id (PK)`, `user_id (FK→User)`, `restaurant_id (FK→restaurant.Restaurant)`, `created_at` | 유저의 음식점 스크랩 기록 |
+
+---
+
+### 🍜 menu 앱
+
+| Table | Columns | 설명 |
+| --- | --- | --- |
+| **Menu** | `id (PK)`, `name`, `category`, `description`, `image_url`, `embedding (vector)` `tag_name` | 50개 메뉴 카테고리 및 임베딩 저장 |
+| **MenuCandidate** | `id (PK)`, `restaurant_id (FK→Restaurant)`, `name`, `price`, `image_url`, `embedding (vector)`, `created_at` | 크롤링된 원시 메뉴 데이터 저장 |
+
+---
+
+### 🏠 restaurant 앱
+
+| Table | Columns | 설명 |
+| --- | --- | --- |
+| **Restaurant** | `id (PK)`, `name`, `address`, `latitude`, `longitude`, `phone`, `image_url`, `source`, `created_at`  | 크롤링한 음식점 기본정보 |
+| **RestaurantMenu** | `id (PK)`, `restaurant_id (FK→Restaurant)`, `menu_id (FK→menu.Menu)` | 메뉴-음식점 매핑 |
+
+---
+
+### 💡 recommendation 앱
+
+| Table | Columns | 설명 |
+| --- | --- | --- |
+| **RecommendationResult** | `id (PK)`, `user_id (FK→user.User)`, `query_text`, `input_context (JSON)`, `recommended_menu_ids (JSON)`, `scores (JSON)`, `created_at` | 벡터 유사도 검색 결과를 저장. `recommended_menu_ids`는 메뉴 ID 리스트, `scores`는 유사도 점수 배열 |
+| **RecommendationRanking** | `id (PK)`, `recommendation_id (FK→RecommendationResult)`, `menu_id (FK→menu.Menu)`, `rank` | 추천 알고리즘이 정렬 후 반환한 결과 저장 (추후 AB 테스트나 모델 비교용) |
+| **EmbeddingCache** | `id (PK)`, `entity_type (ENUM: 'user', 'menu', 'image', 'restaurant')`, `entity_id`, `embedding (vector)` | 유저·메뉴·이미지 임베딩 캐시 (RAG 검색용) |
+
+## 하지 않을 것하지 않을 것
+
+- 검색
+- 서울시 전체 or 전국구 정보
+- 좋아요
+
+## TBD
+
+- 그냥 LLM 쿼리 날리는 수준이라 어떻게 고도화할지 고민 필요함
+    - (정근) 사용할 때마다 카테고리를 LLM이 세분화하여 추가
+    - (재준) 하다보니 기술적 도전이 좀 있긴한듯? 벡터 검색과 추천 자체가
+- (재준) 텍스트로 유저한테 설명하라고 하고 LLM에 같이 넣어줘도 좋을 듯
+- (재준) 온디바이스?
+
+</details>
