@@ -534,6 +534,8 @@ The Foodigram data model connects users, restaurants, social relations, and reco
 ---
 
 ### 9.4 Diagram
-*(Attach the actual class diagram image once uploaded to the repository)*  
+
+<img width="2959" height="1533" alt="class_diagram" src="https://github.com/user-attachments/assets/a38d0892-b6bc-4282-acd7-0dbcc2407aa6" />
+
 
 ---
