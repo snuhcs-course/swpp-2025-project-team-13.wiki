@@ -1,4 +1,7 @@
-# Iteration 1
+
+<details>
+<summary><strong>Iteration 1</strong></summary>
+
 
 <details>
 <summary><strong>2025-09-23 (21:00 - 21:10)</strong></summary>
@@ -550,7 +553,7 @@
 
 </details>
 </details>
-<details open>
+<details>
 <summary><strong>2025-10-04 (21:00 - 21:10)</strong></summary>
 
 
@@ -598,5 +601,765 @@
 - 🔧 **Today:** Troubleshooting team issues
 - ⚠️ **Blockers:** None
 
+---
+
 </details>
 </details>
+</details>
+
+<details>
+<summary><strong>Iteration 2</strong></summary>
+
+
+<details>
+<summary><strong>2025-10-05 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Finished system design section and merged team code with feedback
+- 🔧 **Today:** Checked It.1’s feedback
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Reviewed Iteration 1 submission
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Reviewed Iteration 1 feedback and results
+- 🔧 **Today:** Planning Iteration 2 schedule and task assignments as PM
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** None (Went home for Chuseok)
+- 🔧 **Today:** Review Iteration 1 - add suggestions and feedback
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Troubleshooting team issues
+- 🔧 **Today:** Reviewing It.1 submission
+- ⚠️ **Blockers:** Backend error while running in android device
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-06 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Checked It.1’s feedback & Reviewing It.1’s submission
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** National holiday
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Reviewed Iteration 1 submission
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Planning Iteration 2 schedule
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** National holiday
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Iteration 1 feedback
+- 🔧 **Today:** None (holiday)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Reviewing It.1 submission
+- 🔧 **Today:** Updating home page (frontend)
+- ⚠️ **Blockers:** Backend error while running in android device (resolved)
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-07 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** National holiday
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Discussing feature priorities and MVP scope with team
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** None (holiday)
+- 🔧 **Today:** None (holiday)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Updating home page
+- 🔧 **Today:** Reviewing bug in updated home page
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-08 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** National holiday
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Discussing MVP features
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** National holiday
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** None (holiday)
+- 🔧 **Today:** None (holiday)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Reviewing bug in updated home page
+- 🔧 **Today:** Busy (holiday issues)
+- ⚠️ **Blockers:** National holiday
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-09 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Reviewed TA’s feedback on Iteration 1 and checked error detials.
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Reviewing TA feedback and planning database schema improvements
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** None (holiday)
+- 🔧 **Today:** None (holiday)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** National holiday
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-10 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Reviewed TA’s feedback on It.1 and checked error details.
+- 🔧 **Today:** Planned database structure and discussed errors
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Database schema planning
+- 🔧 **Today:** Finalized DB structure (UserScrap, UserPreference tables)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Fix environment issues (npm, yarn, expo)
+- ⚠️ **Blockers:** npm packages clashing with yarn - trapped in dependency conflict
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Debugging swipe errors
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-11 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Planned database structure and discussed errors
+- 🔧 **Today:** Busy
+- ⚠️ **Blockers:** Assignment issues from other subjects
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Finalized database structure
+- 🔧 **Today:** Started implementing scrap functionality (Profile tab design)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Fixed environment issues (npm, yarn, expo)
+- 🔧 **Today:** Try expo imagepicker - to get user food images from album
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Debugging swipe errors
+- 🔧 **Today:** Debugging swipe errors(continued)
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-12 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Discussed and planned recommendation logic
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Started scrap functionality design
+- 🔧 **Today:** Discussing recommendation logic and coordinating team progress
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Try expo imagepicker → found out medialibrary
+- 🔧 **Today:** Feature brainstorming - reviewing main features of project
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Debugging swipe errors
+- 🔧 **Today:** Feature brainstorming; review on project topic
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-13 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Discussing recommendation algorithm
+- 🔧 **Today:** Discussed and planned recommendation logic (Continued)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Team coordination and recommendation logic discussion
+- 🔧 **Today:** Implementing scrap backend API (UserScrap CRUD)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Feature brainstorming - reviewing main features of project
+- 🔧 **Today:** research on where to find map data
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Feature brainstorming
+- 🔧 **Today:** Critical review on recommendation logic
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-14 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Discussing recommendation algorithm
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** Was sick
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Researched data source for our service
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Implementing scrap backend API
+- 🔧 **Today:** Continued scrap API development and frontend integration
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Feature brainstorming - where to find map data
+- 🔧 **Today:** None (busy today)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Review on recommendation logic
+- 🔧 **Today:** Frontend advancement(preparation) for recommendation logic
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-15 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Brainstormed onboarding system and designed user preference model (taste, allergy, cuisine)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Researched data source for our service
+- 🔧 **Today:** Researched web crawling for restaurant data
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Scrap API and frontend integration
+- 🔧 **Today:** Implementing scrap UI in Profile tab
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Work on album sync functionality
+- ⚠️ **Blockers:** possible change in frontend implementation?
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Frontend advancement for recommendation logic
+- 🔧 **Today:** Frontend advancement for recommendation logic(continued)
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-16 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Planned onboarding system and designed UserPreference model
+- 🔧 **Today:** Implemented UserPreference model and related API endpoints on backend
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Researched web crawling for restaurant data
+- 🔧 **Today:** Researched web crawling for restaurant data
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Implementing scrap UI
+- 🔧 **Today:** Team meeting for MVP feature finalization and progress check
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Finished implementing album sync feature
+- 🔧 **Today:** if time allows, implement image upload feature
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Frontend advancement
+- 🔧 **Today:** Busy; many lectures
+- ⚠️ **Blockers:** Busy due to courseworks
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-17 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Added backend UserPreference model and API endpoints
+- 🔧 **Today:** Created 4-step onboarding flow
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Researched web crawling for restaurant data
+- 🔧 **Today:** Started implementing restaurants & menu vector DB & recommendation API
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** MVP progress check and coordination
+- 🔧 **Today:** Implementing restaurant detail modal with scrap button
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Implement image upload feature to backend and AWS S3
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Web scraping from Naver maps
+- ⚠️ **Blockers:** robots.txt blocking scraping
+
+</details>
+</details>
+<details>
+<summary><strong>2025-10-18 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Created 4-step onboarding flow
+- 🔧 **Today:** Created Preference model for profile editing
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Started implementing restaurants & menu vector DB & recommendation API
+- 🔧 **Today:** Implementing restaurants & menu vector DB & recommendation API
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Restaurant detail modal implementation
+- 🔧 **Today:** Integration testing and coordinating final merges
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Finished implementing AWS S3
+- 🔧 **Today:** Started implementing AI food non-food classifier
+- ⚠️ **Blockers:** CNN model accuracy is low
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Web scraping from Naver maps
+- 🔧 **Today:** Web scraping from other APIs(Naver, Kakao, Google, OSM)
+- ⚠️ **Blockers:** Image for individual food menu not available
+
+</details>
+</details>
+<details open>
+<summary><strong>2025-10-19 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Created Preference model for profile editing
+- 🔧 **Today:** Integrated onboarding logic, added settings button on profile screen, updated Django Admin for preference management
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Implementing restaurants & menu vector DB & recommendation API
+- 🔧 **Today:** Finished implementing restaurants & menu vector DB & recommendation API
+- ⚠️ **Blockers:** Require more contexts for recommendations
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Integration testing and merge coordination
+- 🔧 **Today:** Final documentation, README updates, and Iteration 2 submission
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Started implementing AI food non-food classifier
+- 🔧 **Today:** Finish Implementing AI food non-food classifier system
+- ⚠️ **Blockers:** AI model accuracy is still low
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Web scraping from various APIs
+- 🔧 **Today:** Menu extraction using conventional NLP techs and Langchain
+- ⚠️ **Blockers:** Bottleneck on OpenAI API calls
+
+</details>
+</details>
+</details>
+
