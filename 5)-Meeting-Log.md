@@ -598,8 +598,8 @@ Created by: 이재준
 - 추천을 위한 메뉴 분류 및 유사한 메뉴 벡터 검색
 
 ### Todo
-- [ ] **크롤링한 음식점의 메뉴를 DB에 적재 (Menu, MenuCandidate, Restaurant, RestaurantMenu)**
-- [ ] **메뉴 추천 API 구현 (벡터 검색, RecommendationResult 테이블)**
+- [x] **크롤링한 음식점의 메뉴를 DB에 적재 (Menu, MenuCandidate, Restaurant, RestaurantMenu)**
+- [x] **메뉴 추천 API 구현 (벡터 검색, RecommendationResult 테이블)**
 
 ### Problems
 - 메뉴 50개 카테고리 태그 정리 vs 메뉴 클러스터링 vs 그냥 임베딩 후 검색
