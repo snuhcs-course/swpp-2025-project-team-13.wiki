@@ -393,6 +393,7 @@ Where:
 - ✓ Filter application
 
 **Testing Result**
+
 <img width="833" height="601" alt="image" src="https://github.com/user-attachments/assets/72d64c4e-289d-46de-8945-5906bbcbc881" />
 
 ---
@@ -443,7 +444,8 @@ Where:
 - ✓ Embedding generation
 
 **Testing Result**
-<img width="838" height="762" alt="KakaoTalk_Photo_2025-11-02-23-03-57" src="https://github.com/user-attachments/assets/f9703cef-f0e5-4c08-b604-33005f142b66" />
+
+<img width="617" height="737" alt="KakaoTalk_Photo_2025-11-02-23-09-11" src="https://github.com/user-attachments/assets/29c9c626-008a-4d24-8f7d-0a1512417cba" />
 
 ---
 
