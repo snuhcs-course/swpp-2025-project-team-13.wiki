@@ -1363,3 +1363,551 @@
 </details>
 </details>
 
+<details>
+<summary><strong>Iteration 3</strong></summary>
+
+<details>
+<summary><strong>2025-10-20 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** finished Iteration 2  
+- 🔧 **Today:** Iteration 2 review  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** Distributed iteration 3 work load to team members  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Finished implementing profile scrap feature  
+- 🔧 **Today:** Iteration 2 review - suggestions and feedback  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Finished Implementing AI food non-food classifier system  
+- 🔧 **Today:** Iteration 2 review - suggestions and feedback  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Iteration 2 deadline  
+- 🔧 **Today:** Busy  
+- ⚠️ **Blockers:** Midterm exam  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-21 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Iteration 2 review  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** Other Midterm exam  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Distributed iteration 3 work load to team members  
+- 🔧 **Today:** Refined overall UI/UX  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Iteration 2 review - suggestions and feedback  
+- 🔧 **Today:** Design and discuss advanced recommendation feature  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Iteration 2 review - suggestions and feedback  
+- 🔧 **Today:** Improve accuracy of AI food/non-food classifier  
+- ⚠️ **Blockers:** Can’t improve AI food/non-food classifier because of lack of knowledge about GPU server  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** None (midterm issues)  
+- 🔧 **Today:** Busy  
+- ⚠️ **Blockers:** Midterm exam  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-22 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** Reviewed CLIP embedding  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Refined overall UI/UX  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Designed advanced recommendation feature  
+- 🔧 **Today:** Too busy, preparing for competition  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Connect to GPU server and test AI model  
+- 🔧 **Today:** Too busy, preparing for test  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** None (midterm issues)  
+- 🔧 **Today:** Postgresql implementation (db schema)  
+- ⚠️ **Blockers:** None  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-23 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Reviewed recommendation algorithm  
+- 🔧 **Today:** Prepared midterm presentation materials  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Too busy, preparing for competition  
+- 🔧 **Today:** Design recommendation algorithm with team members  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Too busy, preparing for test  
+- 🔧 **Today:** Add album sync feature to onboarding logic  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** DB schema design  
+- 🔧 **Today:** Postgresql implementation (docker settings, data preprocess)  
+- ⚠️ **Blockers:** None  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-24 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Started preparing midterm presentation with updated features  
+- 🔧 **Today:** Discussed and finalized presentation flow with team  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Design recommendation algorithm with team members  
+- 🔧 **Today:** Implement recommendation algorithm  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Add album sync feature to onboarding logic  
+- 🔧 **Today:** Improve food vs non-food classifier  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Docker settings, data preprocess  
+- 🔧 **Today:** Postgresql implementation (db settings, vector embedding)  
+- ⚠️ **Blockers:** None  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-25 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Finalized feature updates for presentation  
+- 🔧 **Today:** Created midterm presentation slides (including album sync and recommendation updates)  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Started implementing recommendation algorithm  
+- 🔧 **Today:** Continue implementing recommendation algorithm  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Started food vs non-food classifier (fine tune efficientnet)  
+- 🔧 **Today:** Deploy food classifier on mobile app  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** DB settings, vector embedding  
+- 🔧 **Today:** Vector embedding improvement  
+- ⚠️ **Blockers:** None  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-26 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Updated features and created presentation  
+- 🔧 **Today:** Finished preparing midterm presentation slide  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Continued implementing recommendation algorithm  
+- 🔧 **Today:** Review midterm presentation materials  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Finished food vs non-food classifier  
+- 🔧 **Today:** Write tests for food classifier and refactor  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Vector embedding improvement  
+- 🔧 **Today:** Vector embedding improvement (continued)  
+- ⚠️ **Blockers:** None  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-27 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Completed midterm presentation slides  
+- 🔧 **Today:** Busy with other course exams, unable to make progress  
+- ⚠️ **Blockers:** Midterm exam  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Reviewed midterm presentation materials  
+- 🔧 **Today:** Too busy, preparing for competition  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Finished writing tests for food classifier  
+- 🔧 **Today:** Provide information for midterm presentation on implemented features (food classifier, album sync)  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Vector embedding improvement  
+- 🔧 **Today:** Busy  
+- ⚠️ **Blockers:** Midterm issues  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-28 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Busy with midterm exams  
+- 🔧 **Today:** Improved recommendation algorithm by integrating onboarding data  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Too busy, preparing for competition  
+- 🔧 **Today:** Busy  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Provided information for midterm presentation (food classifier, album sync)  
+- 🔧 **Today:** Too busy, preparing for test  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** None (midterm issues)  
+- 🔧 **Today:** Busy  
+- ⚠️ **Blockers:** Midterm issues  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-29 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Integrated onboarding data into recommendation system  
+- 🔧 **Today:** Conducted midterm presentation and team meeting; continued app component testing (frontend)  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** Discuss about midterm presentation  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** None (was busy)  
+- 🔧 **Today:** Busy  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Too busy, preparing for test  
+- 🔧 **Today:** Implement food image labeling using CLIP  
+- ⚠️ **Blockers:** Little knowledge about CLIP embedding → will study today  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** None (midterm issues)  
+- 🔧 **Today:** Recommendation logic implementation  
+- ⚠️ **Blockers:** None  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-30 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Midterm presentation and team meeting completed; frontend testing done  
+- 🔧 **Today:** Enhanced onboarding-based recommendation preferences  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Discuss about midterm presentation  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** None (was busy)  
+- 🔧 **Today:** Write unit tests for legacy code  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Studied CLIP embedding  
+- 🔧 **Today:** Write unit test for legacy code  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Recommendation logic implementation  
+- 🔧 **Today:** Recommendation logic implementation (continued)  
+- ⚠️ **Blockers:** None  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-10-31 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Improved onboarding recommendation preference logic  
+- 🔧 **Today:** Tested frontend app components  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** None  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Wrote unit tests for legacy code  
+- 🔧 **Today:** Continue writing unit tests  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Wrote unit test for legacy code  
+- 🔧 **Today:** Begin implementing image category tagging using CLIP embedding  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Recommendation logic implementation  
+- 🔧 **Today:** Fixing preprocess & menu extraction  
+- ⚠️ **Blockers:** None  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-11-01 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Conducted frontend component testing and improved onboarding-based preferences  
+- 🔧 **Today:** Continued frontend component testing and refined recommendation flow based on test results  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None  
+- 🔧 **Today:** Write unit test for frontend screens  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Continued writing unit tests  
+- 🔧 **Today:** Continue writing unit tests  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Begin implementing image category tagging using CLIP embedding  
+- 🔧 **Today:** Continue implementing image category tagging  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Preprocessing fix and menu extraction  
+- 🔧 **Today:** Connecting django server to postgresql  
+- ⚠️ **Blockers:** None  
+</details>
+</details>
+
+<details>
+<summary><strong>2025-11-02 (21:00 - 21:10)</strong></summary>
+
+<details><summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Frontend component testing  
+- 🔧 **Today:** Tested onboarding screens and finished Iteration 3  
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Write unit test for frontend screens  
+- 🔧 **Today:** Update GitHub wiki iteration
+- ⚠️ **Blockers:** None  
+</details>
+
+<details><summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Continued writing unit tests
+- 🔧 **Today:** Write backend testing code
+- ⚠️ **Blockers:** None
+</details>
+
+<details><summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday: FInished image category tagging.**
+- 🔧 **Today: Write plan for iteration 4.**
+- ⚠️ **Blockers: None**
+</details>
+
+<details><summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Connecting django server to postgresql db
+- 🔧 **Today:** Visualizing postgresql recommendation result using django server
+- ⚠️ **Blockers:** None
+</details>
+
