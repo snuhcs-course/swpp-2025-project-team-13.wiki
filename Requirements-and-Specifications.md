@@ -107,7 +107,7 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 
 #### 3.2.1 Core Entities
 
-- **User Management**: User, Profile, UserPreference, UserGalleryImage, UserScrap, Follow
+- **User Management**: User, Profile, UserPreference, UserGalleryImage, UserScrap
 - **Restaurant & Menu**: Restaurant, Menu, MenuCandidate, RestaurantMenu
 - **Recommendation**: RecommendationResult, RecommendationRanking, EmbeddingCache
 
@@ -136,10 +136,7 @@ Our database architecture is designed to support a personalized food recommendat
 - **UserPreference**: Captures taste preferences (spicy/sweet/salty levels), allergies, disliked ingredients, and favorite cuisines for personalized recommendations
 - **UserGalleryImage**: Stores AI-analyzed food images from user's gallery with embeddings for similarity search. Stores food photos with 768-dimensional embeddings (ko-sbert-sts) for semantic similarity search
 - **UserScrap**: Manages user bookmarks/saves for restaurants
-- **Follow**: Manages follower/following relationships with two-step acceptance flow
-  - Tracks follow requests with status ('requested' or 'accepted')
-  - Prevents self-following with database-level constraints
-  - Indexed on (follower, following, status) for efficient queries
+
 
 **2. Restaurant & Menu Domain**
 
@@ -261,7 +258,7 @@ This combination provides a recommendation experience that feels personal, adapt
 | Filter restaurants by category | Registered user | On recommendation page | 1. User selects preferred cuisine filter<br>2. System updates list | 2a. No results match filter | — |
 | Filter restaurants by allergen | Registered user | On recommendation page | 1. User selects allergen<br>2. System updates list | 2a. No results match filter | — |
 | Import gallery photos | Registered user | Gallery permission granted | 1. User taps "Import from Gallery"<br>2. ML Kit scans and classifies images on-device<br>3. Food images uploaded to S3<br>4. Server generates embeddings<br>5. Gallery enriched | 2a. Classification fails → skip photo<br>3a. Upload fails → retry<br>4a. Embedding generation fails → log error | 1a. User can import from specific albums<br>1b. User views import progress in real-time |
-| Follow another user | Registered user | Logged in | 1. User views another user's profile<br>2. User clicks "Follow"<br>3. System creates follow request<br>4. Target user accepts | 3a. Target user rejects request | 1a. Users can view followers/following lists |
+
 
 ---
 
@@ -622,7 +619,6 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 | Functionality | Involved Classes | Description |
 |----------------|------------------|--------------|
 | **Recommendation System** | `RecommendationResult`, `UserPreference`, `UserGalleryImage`, `EmbeddingCache`, `Menu`, `Restaurant` | Generates personalized suggestions using vector embeddings, user preferences, and gallery analysis. |
-| **Friend Feed** | `Follow`, `Record`, `UserScrap` | Displays friends' activities and favorites. |
 | **Profile View** | `Profile`, `UserPreference`, `UserScrap`, `Record` | Combines user info, preferences, and activity history. |
 | **Record Management** | `Record`, `Photo`, `UserGalleryImage` | Manages uploaded meal history and visual data. |
 | **Gallery Analysis** | `UserGalleryImage`, `EmbeddingCache` | AI-powered food photo analysis and embedding generation. |
