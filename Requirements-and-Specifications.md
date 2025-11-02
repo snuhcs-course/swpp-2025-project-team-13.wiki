@@ -40,7 +40,7 @@
 | 1.1 | 2025-10-04 | Added Project Abstract and Functional Requirements |
 | 1.2 | 2025-10-05 | Completed Use Cases, UI, and Class Diagram |
 | 1.3 | 2025-10-19 | Added System Design, updated data model and technical specifications |
-| 1.4 | 2025-11-02 | Added Social Features, Gallery Import Flow, Recommendation Engine details, and Testing section |
+| 1.4 | 2025-11-02 | Gallery Import Flow, Recommendation Engine details, and Testing section |
 
 ---
 
@@ -117,7 +117,6 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 - Flexible JSON-based schema for user preferences and recommendation contexts
 - Multi-layer caching (embedding cache + query result cache)
 - Strategic indexing on frequently queried fields
-- Social graph management with two-step follow acceptance flow
 - Photo upload and storage integration with AWS S3
 
 #### 3.2.3 DB Model
@@ -128,7 +127,7 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 
 **Database Schema Overview**
 
-Our database architecture is designed to support a personalized food recommendation system with social features. The schema consists of four main domains:
+Our database architecture is designed to support a personalized food recommendation system. The schema consists of four main domains:
 
 **1. User Management Domain**
 
@@ -184,7 +183,6 @@ Our database architecture is designed to support a personalized food recommendat
 - Permission classes (IsOwnerOrReadOnly, IsFollowerOrReadOnly)
 - User service layer (profile management, follow/unfollow, photo upload)
 - ViewSet operations (Me, User, Follow, Suggestion, Scrap, Onboarding, Photo)
-- Social features (follow requests, acceptance, suggestions)
 
 **Image Classification Tests** (frontend):
 - ML Kit classifier initialization and readiness
@@ -484,7 +482,7 @@ Foodigram uses a **2-tab bottom navigation** after login:
 
 ### 9.1 Overview
 
-The Foodigram data model connects users, restaurants, social relations, and recommendation logic through modular and relational entities.
+The Foodigram data model connects users, restaurants, and recommendation logic through modular and relational entities.
 
 ---
 
@@ -510,19 +508,6 @@ The Foodigram data model connects users, restaurants, social relations, and reco
 
 - **Relations:** One-to-one with User
 
-#### **Follow**
-
-- Manages social connections between users with two-step acceptance flow
-  - `follower`: User who initiates the follow request
-  - `following`: User being followed
-  - `status`: CharField with choices ('requested', 'accepted')
-  - `created_at`: Timestamp of follow request
-
-- **Relations:** Many-to-one with User (both follower and following)
-- **Constraints:** 
-  - Unique constraint on (follower, following) to prevent duplicate follows
-  - Check constraint preventing self-follows
-- **Indexes:** Composite index on (follower, following, status)
 
 #### **UserGalleryImage**
 
