@@ -392,7 +392,7 @@ Where:
 - ✓ Refresh functionality
 - ✓ Filter application
 
-** Testing Result **
+**Testing Result**
 <img width="833" height="601" alt="image" src="https://github.com/user-attachments/assets/72d64c4e-289d-46de-8945-5906bbcbc881" />
 
 ---
@@ -442,7 +442,7 @@ Where:
 - ✓ Menu normalization
 - ✓ Embedding generation
 
-** Testing Result **
+**Testing Result**
 <img width="838" height="762" alt="KakaoTalk_Photo_2025-11-02-23-03-57" src="https://github.com/user-attachments/assets/f9703cef-f0e5-4c08-b604-33005f142b66" />
 
 ---
