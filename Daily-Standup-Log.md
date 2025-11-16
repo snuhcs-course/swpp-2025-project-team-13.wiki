@@ -1910,9 +1910,9 @@
 - 🔧 **Today:** Visualizing postgresql recommendation result using django server
 - ⚠️ **Blockers:** None
 </details>
-
-
+</details>
 <details>
+
 <summary><strong>Iteration 4</strong></summary>
 
 
@@ -2613,7 +2613,6 @@
 - ✅ **Yesterday:** Backend scalability
 - 🔧 **Today:** DB schema modification for utilizing broader data sources
 - ⚠️ **Blockers:** None
-</details>
 </details>
 </details>
 
