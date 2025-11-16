@@ -41,6 +41,7 @@
 | 1.2 | 2025-10-05 | Completed Use Cases, UI, and Class Diagram |
 | 1.3 | 2025-10-19 | Added System Design, updated data model and technical specifications |
 | 1.4 | 2025-11-02 | Gallery Import Flow, Recommendation Engine details, and Testing section |
+| 1.5 | 2025-11-16 | Updated to reflect current implementation: PostgreSQL database, ML Kit Image Labeling, enhanced UserGalleryImage model, current API endpoints |
 
 ---
 
@@ -71,13 +72,14 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 
 **Backend:**
 
-- Framework: Django 5.2 + Django REST Framework
-- Database: SQLite (development)
+- Framework: Django 5.2.6+ + Django REST Framework
+- Database: PostgreSQL (with Docker setup for local development)
 - AI/ML: 
   - Vector Search: ChromaDB + SentenceTransformers (jhgan/ko-sbert-sts)
   - On-device Classification: ML Kit Image Labeling (@infinitered/react-native-mlkit-image-labeling)
-  - Model: TensorFlow Lite (best_model_with_metadata.tflite for food/non-food classification)
+  - Model: Custom TensorFlow Lite model (foodNonFood) for food/non-food classification
 - API: RESTful endpoints with session-based authentication (Django sessions)
+- Package Management: UV for Python dependency management
 
 **External Services:**
 
@@ -95,13 +97,14 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 
 **Gallery Import & Analysis Flow:**
 
-1. **Permission Request**: Request photo library access via Expo MediaLibrary
+1. **Permission Request**: Request photo library access via Expo MediaLibrary with granular permissions
 2. **Album Scanning**: Scan all device albums including smart albums
-3. **On-device Classification**: ML Kit classifies each image as food/non-food using TensorFlow Lite model
-4. **Selective Upload**: Only food images are uploaded to AWS S3 (protected/identityId/album/ path)
-5. **Server Registration**: Image URLs sent to backend via `/api/v1/photos/` endpoint
-6. **Embedding Generation**: Server generates 768-dim embeddings for semantic search
-7. **Profile Update**: User's food history automatically enriched for better recommendations
+3. **On-device Classification**: ML Kit Image Labeling classifies each image as food/non-food using custom TensorFlow Lite model (foodNonFood)
+4. **Selective Upload**: Only food images are uploaded to AWS S3 (protected/{identityId}/album/{albumTitle}/{filename} path)
+5. **Server Registration**: Image URLs sent to backend via `POST /api/v1/photos/` endpoint with image bytes
+6. **Server-side Analysis**: Server uses CLIP + foodlist.json matching to generate primary label, alternatives, and confidence scores
+7. **Embedding Generation**: Server generates 768-dim embeddings for semantic search using ko-sbert-sts
+8. **Profile Update**: User's food history automatically enriched with AI labels and embeddings for better recommendations
 
 ### 3.2 Data Model
 
@@ -134,7 +137,12 @@ Our database architecture is designed to support a personalized food recommendat
 - **User**: Extends Django's AbstractUser with additional fields (nickname, email uniqueness)
 - **Profile**: Stores user bio and general preferences as JSON
 - **UserPreference**: Captures taste preferences (spicy/sweet/salty levels), allergies, disliked ingredients, and favorite cuisines for personalized recommendations
-- **UserGalleryImage**: Stores AI-analyzed food images from user's gallery with embeddings for similarity search. Stores food photos with 768-dimensional embeddings (ko-sbert-sts) for semantic similarity search
+- **UserGalleryImage**: Stores AI-analyzed food images from user's gallery with embeddings for similarity search. Includes:
+  - Primary AI label (from CLIP + foodlist.json matching)
+  - Alternative labels (top 5 suggestions with confidence scores)
+  - Label confidence score (0.0-1.0)
+  - Manual edit tracking (label_manually_edited, original_ai_label)
+  - 768-dimensional embeddings (ko-sbert-sts) for semantic similarity search
 - **UserScrap**: Manages user bookmarks/saves for restaurants
 
 
@@ -157,12 +165,14 @@ Our database architecture is designed to support a personalized food recommendat
 - **Flexible Schema**: JSON fields for preferences, embeddings, and recommendation contexts allow for easy iteration without schema migrations
 - **Performance Optimization**: Strategic indexes on frequently queried fields (user_id, created_at, name) and unique constraints to prevent data duplication
 - **External Integration**: `source` field in Restaurant table tracks external data sources (e.g., Naver Place IDs) for data synchronization
+- **PostgreSQL Setup**: Docker-based PostgreSQL with PostGIS extension for spatial queries (optional, currently using standard PostgreSQL)
 
 ### 3.3 Testing
 
 **Test Coverage:**
-- Overall backend coverage: 84%
+- Overall backend coverage: 84% (maintained above 80% target)
 - Comprehensive test suites for all major modules
+- Frontend testing with Jest and React Native Testing Library
 
 **Test Structure:**
 
@@ -354,13 +364,18 @@ This combination provides a recommendation experience that feels personal, adapt
 
 **Acceptance Criteria:**
 
-- When the user selects "Import from Gallery," the app requests photo library permission using Expo MediaLibrary.
-- The app scans all albums (including smart albums) and processes images in batches of up to 100 at a time.
-- ML Kit's on-device classifier (using TensorFlow Lite model) determines if each image contains food with confidence scoring.
+- When the user selects "Import from Gallery," the app requests photo library permission using Expo MediaLibrary with granular permissions.
+- The app scans all albums (including smart albums) and processes images in batches.
+- ML Kit Image Labeling's on-device classifier (using custom TensorFlow Lite model "foodNonFood") determines if each image contains food.
 - Only images classified as food are uploaded to AWS S3 under path: `protected/{identityId}/album/{albumTitle}/{filename}`
-- Successfully uploaded image URLs are sent to backend API endpoint `/api/v1/photos/` with user authentication.
+- Successfully uploaded image URLs are sent to backend API endpoint `POST /api/v1/photos/` with image bytes, user authentication, and local URI.
+- The server uses CLIP + foodlist.json matching to generate:
+  - Primary AI label (`ai_label`)
+  - Top 5 alternative labels with confidence scores (`label_alternatives`)
+  - Confidence score (`label_confidence`)
 - The server generates 768-dimensional embeddings using the Korean sentence transformer model (jhgan/ko-sbert-sts).
-- Embeddings are stored in the `UserGalleryImage` model with fields: `image_url`, `ai_label`, `category_tag`, `embedding`, `created_at`.
+- Embeddings are stored in the `UserGalleryImage` model with fields: `image_url`, `ai_label`, `category_tag`, `label_alternatives`, `label_confidence`, `embedding`, `created_at`, `local_uri`.
+- Users can manually edit labels, which is tracked via `label_manually_edited` and `original_ai_label` fields.
 - All processing must occur asynchronously without blocking the UI, with progress feedback shown to the user.
 - Classification errors are logged but do not halt the batch process; failed images are skipped.
 - The imported food history is immediately available to the recommendation engine for personalized suggestions.
@@ -436,7 +451,7 @@ Foodigram uses a **2-tab bottom navigation** after login:
 - Progress bar showing 4 steps
 - Skip option available
 
-#### Recommendation Tab  
+#### Recommendation Tab (Foodigram Screen)
 
 - Top: weather/context summary  
 - Main: 3 recommended restaurants (image + reason)  
@@ -446,7 +461,8 @@ Foodigram uses a **2-tab bottom navigation** after login:
 #### Profile Tab  
 
 - Profile picture, username, short bio  
-- Sections: **History**, **Bookmarks**, **Preferences**  
+- Sections: **Gallery History** (food photos with AI labels), **Bookmarks (Scraps)**, **Preferences**  
+- Gallery images display with AI labels; users can edit labels
 - Buttons: Edit Profile / Edit Preferences / Logout / Delete Account  
 
 #### Gallery Import View
@@ -510,20 +526,31 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 
 - Stores imported gallery photos with AI analysis and embeddings
   - `image_url`: AWS S3 URL (path: `protected/{identityId}/album/{albumTitle}/{filename}`)
-  - `ai_label`: Classification result from ML Kit (e.g., "food", "non-food")
+  - `local_uri`: Local file path/URI for reference
+  - `ai_label`: Primary classification result from CLIP + foodlist.json matching (e.g., "치킨", "단팥빵")
+  - `original_ai_label`: Original AI-inferred label before user edits
   - `category_tag`: Broader category for grouping (e.g., "noodles", "dessert")
+  - `label_alternatives`: JSON array of top 5 alternative labels with confidence scores
+    - Format: `[{"name": "치킨", "confidence": 0.95}, ...]`
+  - `label_confidence`: Confidence score (0.0-1.0) of the primary label
+  - `label_manually_edited`: Boolean flag indicating if user manually edited the label
+  - `label_edited_at`: Timestamp when label was manually edited
   - `embedding`: JSON array of 768-dimensional vector from ko-sbert-sts model
   - `created_at`: Timestamp for chronological ordering
 
 - **Processing Flow:**
-  1. ML Kit classifies image on-device using TensorFlow Lite model
+  1. ML Kit Image Labeling classifies image on-device using custom TensorFlow Lite model (foodNonFood)
   2. If classified as food, upload to AWS S3
-  3. Server receives image URL via API and generates embedding
-  4. Embedding stored for semantic search in recommendation engine
+  3. Server receives image URL, local URI, and image bytes via API
+  4. Server uses CLIP + foodlist.json to generate primary label, alternatives, and confidence
+  5. Server generates 768-dim embedding using ko-sbert-sts
+  6. All data stored in UserGalleryImage model for semantic search
 
 - **Relations:** Many-to-one with User
-- **Indexes:** Composite index on (user_id, created_at) for efficient chronological queries
-- **Usage:** Recommendation engine queries user's gallery embeddings to understand food preferences and eating patterns
+- **Indexes:** 
+  - Composite index on (user_id, created_at) for efficient chronological queries
+  - Composite index on (user_id, category_tag) for category-based filtering
+- **Usage:** Recommendation engine queries user's gallery embeddings to understand food preferences and eating patterns. Users can view and edit labels in Profile tab.
 
 #### **UserScrap**
 
