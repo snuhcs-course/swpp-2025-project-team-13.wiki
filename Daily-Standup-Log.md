@@ -2099,7 +2099,7 @@
 
 </details>
 <details>
-<summary>👤 WooHyuk Jang (v)Add integration test</summary>
+<summary>👤 WooHyuk Jang (v)</summary>
 
 
 - ✅ **Yesterday:** Prepare for HE
