@@ -1911,3 +1911,709 @@
 - ⚠️ **Blockers:** None
 </details>
 
+
+<details>
+<summary><strong>Iteration 4</strong></summary>
+
+
+<details>
+<summary><strong>2025-11-03 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Iteration 3 review
+- 🔧 **Today:** Iteration 3 review and discussion
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Do tasks for heuristic evaluation
+- 🔧 **Today:** Do tasks for heuristic evaluation
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Wrap up iteration 3
+- 🔧 **Today:** Iteration 3 feedback
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Write plans for iteration 4
+- 🔧 **Today:** Bug fix for album sync feature (fix duplicate album upload)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Iteration 3 wrapup
+- 🔧 **Today:** Recommendation logic review
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-04 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Iteration 3 review
+- 🔧 **Today:** Shared feedback and notes from Iteration 3 review
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Do tasks for heuristic evaluation
+- 🔧 **Today:** List up tasks came out from heuristic evaluations
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Iteration 3 feedback
+- 🔧 **Today:**  Connect recommendation algorithm to frontend
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Bug fix for album sync feature (fix duplicate album upload)
+- 🔧 **Today:**  Write tests for album sync feature bug fix
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Recommendation logic review
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** Military drill
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-05 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Reviewed Iteration 3 feedback
+- 🔧 **Today:** Modified gallery image upload feature
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** List up tasks came out from heuristic evaluations
+- 🔧 **Today:** Do tasks from heuristic evaluation
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Connect recommendation algorithm to frontend
+- 🔧 **Today:** Build algorithm to ensure diversity in recommended menus
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Write tests for album sync feature bug fix
+- 🔧 **Today:** Prepare for HE (integrate new PRs into HE demo)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Recommendation logic review (continued)
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-06 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Updated gallery image upload logic
+- 🔧 **Today:** Implemented category tag saving logic
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Build algorithm to ensure diversity in recommended menus
+- 🔧 **Today:** HE feedback
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)Add integration test</summary>
+
+
+- ✅ **Yesterday:** Prepare for HE
+- 🔧 **Today:** HE feedback
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Recommendation logic review
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** Personal affairs
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-07 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Category tag saving logic completed
+- 🔧 **Today:** Conducted heuristic evaluation review
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** HE feedback
+- 🔧 **Today:** Apply improvements from HE feedback
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** HE feedback & meetig
+- 🔧 **Today:** Add fixes from HE feedback to schedule
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Clustering performance analysis
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-08 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Heuristic evaluation review
+- 🔧 **Today:** Shared heuristic feedback and improvement plans with team
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:**  Apply improvements from HE feedback
+- 🔧 **Today:** Continue HE feedback improvements
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:**  Add fixes from HE feedback to schedule
+- 🔧 **Today:** Remove unncessary files
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Clustering analysis
+- 🔧 **Today:** Dependency bug fix
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-09 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Heuristic feedback shared
+- 🔧 **Today:** Took a break for coursework
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Continue HE feedback improvements
+- 🔧 **Today:** Continue HE feedback improvements
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:**  Remove unncessary files
+- 🔧 **Today:** Add gallery sync to onboarding
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Dependency error fix
+- 🔧 **Today:** Ensuring dependency robustness
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-10 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Coursework break
+- 🔧 **Today:** Coursework break (no progress)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Continue HE feedback improvements
+- 🔧 **Today:** Prepare for competition
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Add gallery sync to onboarding
+- 🔧 **Today:** Update schedule sheet & design documents
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Dependency robustness
+- 🔧 **Today:** Env. migration
+- ⚠️ **Blockers:** Laptop change
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-11 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Coursework break
+- 🔧 **Today:** Updated image category tag table structure for database storage
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Prepare for competition
+- 🔧 **Today:** Continue preparing for competition
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:**  update schedule sheet & design documents
+- 🔧 **Today:** Too busy
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Env. migration
+- 🔧 **Today:** Album sync usability
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-12 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Updated tag table schema
+- 🔧 **Today:** Integrated category tags into recommendation algorithm
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Continue preparing for competition
+- 🔧 **Today:** Prepare for TA presentation
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Too busy
+- 🔧 **Today:** Add delete faeture for images
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Album sync usability fix
+- 🔧 **Today:** Mypage tab redesign
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-13 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Category tags integrated into recommendation
+- 🔧 **Today:** Adjusted image upload logic for updated schema
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Prepare for TA presentation
+- 🔧 **Today:** TA meeting presentation
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Add delete faeture for images
+- 🔧 **Today:** Write tests for delete image feature
+- ⚠️ **Blockers:** none
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Mypage tab redesign
+- 🔧 **Today:** CLIP embedding activation
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-14 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Image upload logic modified
+- 🔧 **Today:** Final review and testing of tag–recommendation integration
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** TA meeting presentation
+- 🔧 **Today:** Prepare for competition
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Write tests for delete image feature
+- 🔧 **Today:** Add deployment version (no errors displayed)
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** CLIP embedding
+- 🔧 **Today:** Implemented food image manual reclassification feature
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details>
+<summary><strong>2025-11-15 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Tested tag and recommendation integration
+- 🔧 **Today:** Checked and verified modified features
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Prepare for competition
+- 🔧 **Today:** Prepare for competition
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Add deployment version
+- 🔧 **Today:** Start writing design documents for iteration 4 submission
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Food image reclassification feature
+- 🔧 **Today:** Backend scalability - embracing onboarding & food image info
+- ⚠️ **Blockers:** None
+
+</details>
+</details>
+<details open>
+<summary><strong>2025-11-16 (21:00 - 21:10)</strong></summary>
+
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+
+- ✅ **Yesterday:** Feature verification completed
+- 🔧 **Today:** Review Iteration4
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+
+- ✅ **Yesterday:** Prepare for competition
+- 🔧 **Today:** Wrap up iteration 4
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+
+- ✅ **Yesterday:** Start writing design documents for iteration 4 submission
+- 🔧 **Today:** Finish documents & demo for iteration 4 submission
+- ⚠️ **Blockers:** None
+
+</details>
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+
+- ✅ **Yesterday:** Backend scalability
+- 🔧 **Today:** DB schema modification for utilizing broader data sources
+- ⚠️ **Blockers:** None
+</details>
+</details>
+</details>
+
