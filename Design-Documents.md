@@ -30,6 +30,7 @@
 | --- | --- | --- |
 | Rev 1.0 | 2025-10-05 | Initial version |
 | Rev 1.1 | 2025-10-19 | Updated DB model |
+| Rev 1.2 | 2025-11-16 | Updated to reflect current implementation: PostgreSQL database, ML Kit Image Labeling, enhanced models, current API structure |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -40,9 +41,9 @@ Our system architecture is divided into three main layers: Frontend, Backend, an
 
 The Frontend is built with React Native, supporting both Android and iOS platforms. It manages the user interface and state using MobX, and communicates with the backend via RESTful API requests.
 
-The Backend is implemented in Django, which handles all business logic and data processing. It interacts with a PostgreSQL database through ORM queries for secure and efficient data storage and retrieval.
+The Backend is implemented in Django 5.2.6+, which handles all business logic and data processing. It interacts with a PostgreSQL database (with Docker setup for local development) through ORM queries for secure and efficient data storage and retrieval.
 
-The External Services layer integrates several third-party APIs to enhance system functionality. OpenAI’s API is used for AI-based suggestions and text generation, while AWS S3 is responsible for image and media storage. Additionally, external location and distance APIs (such as Google Maps and Naver Maps) are utilized to provide real-time geographical and distance data.
+The External Services layer integrates several third-party APIs to enhance system functionality. AWS S3 is responsible for image and media storage. AWS Cognito handles user authentication. Additionally, external location and distance APIs (such as Naver Place API) are utilized to provide real-time geographical and distance data. The system uses ChromaDB for vector search and CLIP models for image analysis on the server side.
 
 Overall, this architecture ensures a seamless flow of data between the mobile client, backend server, and AI/location services — providing users with intelligent, responsive, and location-aware experiences.
 
@@ -97,7 +98,12 @@ Our database architecture is designed to support a personalized food recommendat
 - **User**: Extends Django's AbstractUser with additional fields (nickname, email uniqueness)
 - **Profile**: Stores user bio and general preferences as JSON
 - **UserPreference**: Captures taste preferences (spicy/sweet/salty levels), allergies, disliked ingredients, and favorite cuisines for personalized recommendations
-- **UserGalleryImage**: Stores AI-analyzed food images from the user's gallery with embeddings for similarity search
+- **UserGalleryImage**: Stores AI-analyzed food images from the user's gallery with embeddings for similarity search. Includes:
+  - Primary AI label (from CLIP + foodlist.json)
+  - Alternative labels (top 5 with confidence)
+  - Label confidence score
+  - Manual edit tracking
+  - 768-dim embeddings for semantic search
 - **UserScrap**: Manages user bookmarks/saves for restaurants
 
 #### 2. Restaurant & Menu Domain
@@ -129,7 +135,9 @@ Our database architecture is designed to support a personalized food recommendat
 - **Navigation**: React Navigation v6
 - **UI Components**: Custom component library with theme system
 - **HTTP Client**: Apisauce (3.0.1) — wrapper around Axios
-- **Image Processing**: TensorFlow.js (4.22.0) + TensorFlow Lite for on-device AI
+- **Image Processing**: ML Kit Image Labeling (@infinitered/react-native-mlkit-image-labeling) for on-device food/non-food classification
+- **Storage**: AWS Amplify Storage for S3 integration
+- **Media Library**: Expo MediaLibrary for gallery access
 
 #### Key Features Implementation
 
@@ -140,11 +148,12 @@ Our database architecture is designed to support a personalized food recommendat
 - Automatic profile creation upon completion
 
 **Gallery Integration**
-- Permission handling using `expo-media-library`
-- On-device food image classification using TensorFlow Lite MobileNet model
+- Permission handling using `expo-media-library` with granular permissions
+- On-device food image classification using ML Kit Image Labeling with custom TensorFlow Lite model (foodNonFood)
 - Batch processing with progress feedback
-- AWS S3 integration for image storage
+- AWS S3 integration via AWS Amplify Storage for image storage
 - Background processing to avoid UI blocking
+- Server-side CLIP + foodlist.json matching for detailed food labeling
 
 **Restaurant Scrap System**
 - Toggle-based scrap functionality
@@ -163,12 +172,13 @@ Our database architecture is designed to support a personalized food recommendat
 ### 2.3.2 Backend Implementation
 
 #### Technology Stack
-- **Framework**: Django 5.2+ with Django REST Framework
-- **Database**: SQLite (development)
+- **Framework**: Django 5.2.6+ with Django REST Framework
+- **Database**: PostgreSQL (with Docker setup for local development)
 - **Vector Database**: ChromaDB for semantic search
 - **Embeddings**: SentenceTransformers (`jhgan/ko-sbert-sts`) for Korean text
+- **Image Analysis**: CLIP models + foodlist.json matching for food labeling
 - **Package Management**: UV for dependency management
-- **API**: RESTful with session-based authentication
+- **API**: RESTful with session-based authentication (Django sessions)
 
 #### Key Modules
 
@@ -181,8 +191,11 @@ Our database architecture is designed to support a personalized food recommendat
 
 **User Management** (`users/`)
 - Custom User model extending `AbstractUser`
-- `UserPreference` for onboarding data
-- `UserGalleryImage` for food photo analysis
+- `UserPreference` for onboarding data (spicy/sweet/salty levels, allergies, dislikes, favorite cuisines)
+- `UserGalleryImage` for food photo analysis with:
+  - CLIP-based labeling with alternatives and confidence scores
+  - Manual label editing support
+  - 768-dim embeddings for semantic search
 - `UserScrap` for bookmarked restaurants
 - Service layer pattern for business logic
 
@@ -195,44 +208,73 @@ Our database architecture is designed to support a personalized food recommendat
 #### API Endpoints
 
 **Authentication**
-- `POST /api/v1/auth/login/` — User login
+- `POST /api/v1/auth/login/` — User login (session-based)
 - `POST /api/v1/auth/logout/` — User logout
 - `POST /api/v1/auth/register/` — User registration
+- `GET /api/v1/auth/csrf/` — Get CSRF token
+
+**User Management**
+- `GET /api/v1/me/` — Get current user profile
+- `GET /api/v1/users/` — List users
+- `GET /api/v1/users/{id}/` — Get user details
+- `GET /api/v1/suggestions/` — Get user suggestions (for follow)
+- `POST /api/v1/follows/` — Follow/unfollow users
 
 **Onboarding**
 - `GET /api/v1/onboarding/` — Retrieve user preferences
 - `POST /api/v1/onboarding/` — Save/update preferences
 
-**Gallery**
+**Gallery (Photos)**
 - `GET /api/v1/photos/` — List user's food photos
-- `POST /api/v1/photos/` — Upload food photo
+- `POST /api/v1/photos/` — Upload food photo (with image bytes, S3 URL, local URI)
+  - Server performs CLIP + foodlist.json matching
+  - Returns AI label, alternatives, confidence score, and embedding
 
 **Scrap**
 - `GET /api/v1/scraps/` — List user's scraps
 - `POST /api/v1/scraps/` — Add scrap
-- `POST /api/v1/scraps/toggle/` — Toggle scrap status
+- `POST /api/v1/scraps/toggle/` — Toggle scrap status (recommended)
 - `DELETE /api/v1/scraps/{id}/` — Remove scrap
+
+**Restaurant**
+- `GET /api/v1/restaurants/` — List restaurants
+- `GET /api/v1/restaurants/{id}/` — Get restaurant details
 
 **Recommendation**
 - `POST /api/v1/recommendation/recommend/menu/` — Get menu recommendations
 - `POST /api/v1/recommendation/recommend/place/` — Get restaurant recommendations
 - `GET /api/v1/recommendation/health/` — Health check
 
+**Health**
+- `GET /api/v1/health/` — General health check endpoint
+
 ---
 
 ### 2.3.3 AI Implementation
 
 #### On-Device Image Classification (Frontend)
-- **Model**: MobileNetV2 via TensorFlow.js
-- **Purpose**: Filter food images from gallery
-- **Processing**: Client-side to preserve privacy
+- **Model**: Custom TensorFlow Lite model (foodNonFood) via ML Kit Image Labeling
+- **Library**: @infinitered/react-native-mlkit-image-labeling
+- **Purpose**: Filter food images from gallery before upload
+- **Processing**: Client-side to preserve privacy and save bandwidth
 - **Performance**: ~2 seconds per image
+- **Output**: Binary classification (food/non-food)
 
 #### Semantic Search (Backend)
 - **Model**: `jhgan/ko-sbert-sts` (Korean Sentence-BERT)
 - **Vector Dimension**: 768
 - **Database**: ChromaDB with HNSW indexing
 - **Query Speed**: < 500ms for similarity search
+- **Usage**: Menu/restaurant embeddings and user gallery image embeddings
+
+#### Server-Side Image Analysis (Backend)
+- **Model**: CLIP models + foodlist.json matching
+- **Purpose**: Detailed food labeling for uploaded images
+- **Output**: 
+  - Primary label (best match)
+  - Top 5 alternative labels with confidence scores
+  - Overall confidence score (0.0-1.0)
+- **Integration**: Used in `upload_user_photo` service function
 
 #### Recommendation Algorithm
 
@@ -374,11 +416,12 @@ Where:
 - ✓ Error handling and retry
 
 **Gallery Integration**
-- ✓ Permission request flow
-- ✓ Image filtering (food vs non-food)
+- ✓ Permission request flow (granular permissions)
+- ✓ Image filtering (food vs non-food) using ML Kit
 - ✓ Batch upload progress
 - ✓ Upload failure recovery
-- ✓ Image display in profile
+- ✓ Image display in profile with AI labels
+- ✓ Label editing functionality
 
 **Scrap Functionality**
 - ✓ Toggle scrap on/off
@@ -425,11 +468,12 @@ Where:
 - ✓ Missing fields handling
 
 **Recommendation System**
-- ✓ Vector embedding generation
-- ✓ Similarity search accuracy
-- ✓ Hybrid scoring calculation
-- ✓ MMR reranking diversity
-- ✓ Cache hit/miss behavior
+- ✓ Vector embedding generation (user profiles, menus, gallery images)
+- ✓ Similarity search accuracy (ChromaDB)
+- ✓ Hybrid scoring calculation (text similarity, popularity, distance, price, penalties)
+- ✓ MMR reranking diversity (λ=0.7)
+- ✓ Cache hit/miss behavior (EmbeddingCache model)
+- ✓ User profile generation from preferences and gallery
 
 **Scrap API**
 - ✓ Create scrap
@@ -501,13 +545,12 @@ Where:
 ## 4. Deployment Strategy
 
 ### Development Environment
-- Local SQLite database
+- PostgreSQL database (Docker-based setup)
 - Django development server
 - Expo development client
-- AWS S3 (dev bucket)
+- AWS S3 (dev bucket via AWS Amplify)
 
 ### Production Environment (Future)
-- PostgreSQL database
 - Gunicorn + Nginx
 - Expo Application Services (EAS)
 - AWS S3 (production bucket)
@@ -530,8 +573,9 @@ Where:
 - HttpOnly cookies to prevent XSS
 
 ### Data Protection
-- Gallery images processed locally first
-- Only embeddings sent to server
+- Gallery images processed locally first (ML Kit on-device)
+- Only food images uploaded to S3 (non-food filtered out)
+- Image bytes sent to server for CLIP analysis (optional, graceful degradation if unavailable)
 - User data encrypted at rest (production)
 - HTTPS for all API communication
 
@@ -554,12 +598,9 @@ Where:
 - Collaborative filtering recommendations
 
 ### Technical Improvements
-- PostgreSQL migration for production
-- Redis caching layer
-- Elasticsearch for full-text search
-- Kubernetes deployment
+- Redis caching layer for improved performance
+- Elasticsearch for full-text search (optional)
+- Kubernetes deployment for scalability
 - CI/CD pipeline automation
-- A/B testing framework
-
-
-
+- A/B testing framework for recommendation algorithm tuning
+- Real-time recommendation updates based on user behavior
