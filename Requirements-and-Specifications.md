@@ -464,15 +464,13 @@ This combination provides a recommendation experience that feels personal, adapt
 
 ### 6.3 User Acceptance Test
 
-#### User Stories Summary
+We will use 5 following user stories for the user acceptance test:
 
-| Requirement | User Story |
-|-------------|------------|
-| Register & Authenticate | As a user, I can register, log in or out, and delete my account so that I can control my access to Foodigram and manage my personal data. |
-| Onboarding | As a user, I can set and update my taste preferences, allergens, and disliked ingredients so that Foodigram can personalize my food recommendations. |
-| Integrating Album Image | As a food-photo owner, I can import food images from my device album with automatically generated labels, so that I don't have to manually tag or organize each food photo. |
-| Food Recommending | As a user, I can receive food menu recommendations based on my location, taste profile, my food photo history, and my past activity patterns, so that I can discover food options that match what I like right now. |
-| Menu Scraping | As a user, I can save recommended menus and later view or delete them so that I can conveniently manage the items I want to revisit. |
+- Register & Authenticate
+- Onboarding (Taste Profile Setup)
+- Integrating Album Image
+- Food Recommending
+- Menu Scraping  
 
 
 ---
