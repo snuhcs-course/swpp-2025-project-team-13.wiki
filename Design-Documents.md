@@ -395,7 +395,7 @@ Where:
 
 ### 3.1 Unit and Integration Testing
 
-#### 3.1.1 Frontend Testing Plan
+### 3.1.1 Frontend Testing Plan
 
 **Testing Framework**
 - Jest for unit testing
@@ -442,7 +442,7 @@ Where:
 
 ---
 
-#### 3.1.2 Backend Testing Plan
+### 3.1.2 Backend Testing Plan
 
 **Testing Framework**
 - Django `TestCase` for unit tests
@@ -494,7 +494,7 @@ Where:
 
 ---
 
-#### 3.1.3 Integration Testing
+### 3.1.3 Integration Testing Plan
 
 Integration tests verify whether different parts of the application work together correctly. They test the app as a whole, including user flows and feature interactions. As they require real devices or emulators (for E2E tests), they are excluded from the CI process, and will be run locally.
 
