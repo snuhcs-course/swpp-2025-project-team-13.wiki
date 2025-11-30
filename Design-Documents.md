@@ -98,7 +98,17 @@ Our database architecture is designed to support a personalized food recommendat
 #### 1. User Management Domain
 - **User**: Extends Django's AbstractUser with additional fields (nickname, email uniqueness)
 - **Profile**: Stores user bio and general preferences as JSON
-- **UserPreference**: Captures taste preferences (spicy/sweet/salty levels), allergies, disliked ingredients, and favorite cuisines for personalized recommendations
+- **UserPreference**: Captures taste preferences (spicy/sweet/salty levels), allergies, disliked ingredients, and favorite cuisines for personalized recommendations. Also stores:
+  - `rl_weight_vector`: Reinforcement Learning weights for personalized scoring (7 dimensions)
+  - `exploration_preference`: User's preference for new vs familiar foods (0-5)
+
+- **UserInteraction**: Logs user interactions for RL-based recommendation tuning:
+  - Interaction types: view, click, scrap, hide
+  - Reward values for each interaction
+  - Context query for search-based interactions
+
+- **RLWeightHistory**: Tracks changes to user's RL weight vectors over time for analysis
+
 - **UserGalleryImage**: Stores AI-analyzed food images from the user's gallery with embeddings for similarity search. Includes:
   - Primary AI label (from CLIP + foodlist.json)
   - Alternative labels (top 5 with confidence)
@@ -117,6 +127,14 @@ Our database architecture is designed to support a personalized food recommendat
 - **RecommendationResult**: Logs recommendation queries and results for analytics and caching
 - **RecommendationRanking**: Detailed ranking information for each recommendation
 - **EmbeddingCache**: Optimizes performance by caching computed vector embeddings for users, menus, images, and restaurants
+- **MenuReasonFeatures**: Stores computed reason features for each menu recommendation:
+  - Semantic similarity, image similarity, category match score
+  - Taste alignment, query alignment, temporal fit score
+  - Distance score, popularity score
+  - Allergy/dislike penalties
+  - Generated explanation text and reason keys
+
+- **MenuExternalMapping** / **RestaurantExternalMapping**: Junction tables linking internal Menu/Restaurant IDs to external UUIDs from PostgreSQL data source
 
 #### 4. Key Design Decisions
 - **Vector Embeddings**: JSON fields store high-dimensional vectors for semantic similarity search using ChromaDB and Korean sentence transformers
@@ -189,6 +207,13 @@ Our database architecture is designed to support a personalized food recommendat
 - **Hybrid Scoring**: Combines text similarity, popularity, distance, price, and penalties
 - **MMR Reranking**: Ensures diversity in recommendations using Maximal Marginal Relevance
 - **Caching Layer**: `EmbeddingCache` table for performance optimization
+- **NLP Intent Extractor** (`nlp_intent_extractor.py`): Extracts structured intents from natural language queries (categories, tastes, textures, avoid items)
+- **Explanation Generator** (`explanation_generator.py`): Generates human-readable recommendation reasons using GPT
+- **RL Scoring** (`rl_scoring.py`): Reinforcement Learning-based scoring with per-user weight vectors
+- **Scoring Strategy** (`scoring_strategy.py`): Strategy pattern for flexible scoring algorithm selection
+- **Unified Embeddings** (`unified_embeddings.py`): Unified pipeline for menu/user embedding generation
+- **Scrap-based Preference Derivation**: Analyzes user's scrapped restaurants to derive preferred categories
+- **Gallery Exploration Analysis**: Computes exploration preference from gallery image category diversity
 
 **User Management** (`users/`)
 - Custom User model extending `AbstractUser`
@@ -246,6 +271,11 @@ Our database architecture is designed to support a personalized food recommendat
 - `POST /api/v1/recommendation/recommend/place/` — Get restaurant recommendations
 - `GET /api/v1/recommendation/health/` — Health check
 
+**Interactions (RL Logging)**
+- `POST /api/v1/interactions/log_click/` — Log menu click interaction
+- `POST /api/v1/interactions/log_scrap/` — Log scrap interaction
+- `POST /api/v1/interactions/log_hide/` — Log hide interaction
+
 **Health**
 - `GET /api/v1/health/` — General health check endpoint
 
@@ -277,7 +307,44 @@ Our database architecture is designed to support a personalized food recommendat
   - Overall confidence score (0.0-1.0)
 - **Integration**: Used in `upload_user_photo` service function
 
+#### NLP Intent Extraction (Backend)
+
+- **Module**: `recommendation_system/nlp_intent_extractor.py`
+- **Purpose**: Extract structured intent from natural language food queries
+- **Output**:
+  - Categories (e.g., ['한식', '국밥'])
+  - Preferred tastes (e.g., ['매운맛', '얼큰한'])
+  - Avoid tastes (e.g., ['느끼한'])
+  - Texture preferences (e.g., ['국물'])
+- **Integration**: Enhanced preferences merged with user's onboarding data
+
+#### Explanation Generation (Backend)
+
+- **Module**: `recommendation_system/explanation_generator.py`
+- **Model**: GPT-based generation
+- **Purpose**: Generate human-readable recommendation reasons in Korean
+- **Output**: Natural language explanation (e.g., "매운맛을 좋아하시는 분께 딱 맞는 얼큰한 순대국밥이에요!")
+- **Features**:
+  - Reason feature calculation (semantic similarity, category match, taste alignment)
+  - Stored in `MenuReasonFeatures` for analytics
+
+#### Reinforcement Learning Scoring (Backend)
+
+- **Module**: `recommendation_system/rl_scoring.py`
+- **Purpose**: Personalize scoring weights based on user interactions
+- **Weight Dimensions** (7 total):
+  - Text similarity weight
+  - Popularity weight
+  - Distance weight
+  - Price weight
+  - Category match weight
+  - Freshness weight
+  - Diversity weight
+- **Learning**: Weights updated based on user interactions (click, scrap, hide)
+- **Storage**: `UserPreference.rl_weight_vector` (JSON array)
+
 #### Recommendation Algorithm
+
 
 **Final Score calculation**
 ```text
@@ -288,6 +355,29 @@ Final Score = w1 * TextSimilarity
             + w5 * PenaltyScore 
             + w6 * FreshnessScore
 ```
+#### Personalization Enhancements
+
+**Scrap-based Category Derivation**
+- Analyzes user's scrapped restaurants to extract preferred categories
+- Maps Restaurant → DbRestaurant (via source/external_id) → category_normalized
+- Top-k categories (default k=3) merged with onboarding preferences
+
+**Gallery-based Exploration Preference**
+- Calculates category diversity entropy from user's gallery images
+- Formula: `exploration_score = 5.0 * (entropy / max_entropy)`
+- Requires minimum 10 images for reliable calculation
+- Overrides onboarding exploration_preference when available
+
+**RL Weight Integration**
+- Per-user weight vector from `UserPreference.rl_weight_vector`
+- Weights applied via `ScoringWeights.from_list()` in Strategy pattern
+- Default weights used if RL weights not yet learned
+
+**Query Intent Enhancement**
+- Natural language queries processed by NLP Intent Extractor
+- Extracted intents merged with user preferences
+- Context embedding created for semantic matching
+
 
 Where:
 - **TextSimilarity**: Cosine similarity from ChromaDB (0–1)
