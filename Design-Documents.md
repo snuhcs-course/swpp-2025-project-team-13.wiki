@@ -32,6 +32,7 @@
 | Rev 1.0 | 2025-10-05 | Initial version |
 | Rev 1.1 | 2025-10-19 | Updated DB model |
 | Rev 1.2 | 2025-11-16 | Add server side AI image processing |
+| Rev 1.3 | 2025-11-30 | Add scrap-based recommendation, RL scoring, NLP intent extraction |
 
 # 2. System Design
 ## 2.1 System Architecture
