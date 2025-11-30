@@ -43,6 +43,7 @@
 | 1.4 | 2025-11-02 | Gallery Import Flow, Recommendation Engine details, and Testing section |
 | 1.5 | 2025-11-16 | Updated to reflect current implementation: PostgreSQL database, ML Kit Image Labeling, enhanced UserGalleryImage model, current API endpoints |
 | 1.6 | 2025-11-30 | Added scrap-based recommendation, RL scoring, NLP intent extraction, explanation generation |
+| 1.7 | 2025-11-30 | Updated to reflect actual implementation: Django session authentication, streaming NDJSON APIs, enhanced gallery features, logout confirmation system, persistent scrap storage |
 
 ---
 
@@ -79,12 +80,12 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
   - Model: Custom TensorFlow Lite model (foodNonFood) for food/non-food classification
   - NLP: Intent extraction from natural language queries
   - Explanation: GPT-based recommendation reason generation
-- API: RESTful endpoints with session-based authentication (Django sessions)
+- API: RESTful endpoints + Streaming NDJSON with session-based authentication (Django sessions)
 - Package Management: UV for Python dependency management
 
 **External Services:**
 - AWS S3: Image storage for food photos
-- AWS Cognito: User authentication
+- Django Sessions: User authentication (AWS Cognito integration planned)
 - Location API: Distance calculation and mapping
 - Naver Place API: Restaurant data scraping
 
@@ -326,7 +327,10 @@ This combination provides a recommendation experience that feels personal, adapt
 - When the user revisits the app after logging in once, the system automatically authenticates them unless they have explicitly logged out.  
 - Upon selecting "Log Out," the user is redirected to the login screen, and local session data is securely cleared.  
 - When "Delete Account" is confirmed, all personal data, credentials, and stored records are permanently erased from the database, with a confirmation prompt shown before deletion.  
-- Authentication errors (invalid credentials, duplicate email, network failure) are handled gracefully with clear feedback messages.  
+- Authentication errors (invalid credentials, duplicate email, network failure) are handled gracefully with clear feedback messages.
+- Logout confirmation modal provides Korean localized interface with scrap preservation notification.
+- Session persistence maintains scraped menu data across logout/login cycles.
+- Authentication supports both username and email-based login.  
 
 #### 6.2.2 Personalization
 
@@ -363,14 +367,17 @@ This combination provides a recommendation experience that feels personal, adapt
 
 **Acceptance Criteria:**
 - The recommendation engine references the user's profile (preferences, allergies, and past meal history) when generating results.
-- When the user toggles refresh button, a new list of recommendation is provided.
+- The recommendation engine uses streaming NDJSON delivery for real-time results.
+- First recommendations appear within 1 second via streaming response.
+- When the user toggles refresh button, a new streaming list of recommendations is provided.
 - When category filters (e.g., "Japanese") are applied, only matching restaurants remain visible.  
 - When allergen filters are selected, all menus containing or likely containing those allergens are excluded.  
 - When location access is granted, nearby restaurant recommendations update dynamically.  
 - For travelers, each recommendation includes summarized reviews, distance, and average rating.
 - **Natural language queries are processed by NLP intent extractor to extract categories, tastes, and textures.**
+- **Natural language queries return enhanced results with GPT-generated explanations.**
 - **Each recommendation includes a GPT-generated explanation in Korean.**
-- **Scrapped restaurants influence future recommendations via category preference derivation.**
+- **Scrapped restaurants influence future recommendations and are preserved across sessions.**
 
 **Technical Implementation:**
 - The recommendation engine uses a multi-stage pipeline:
@@ -432,6 +439,26 @@ This combination provides a recommendation experience that feels personal, adapt
 - Classification errors are logged but do not halt the batch process; failed images are skipped.
 - The imported food history is immediately available to the recommendation engine for personalized suggestions.
 - **Gallery category diversity is calculated using entropy formula to derive exploration_preference (0-5 scale).**
+- Gallery import includes real-time progress tracking with photo count updates.
+- Permission management provides graceful UX for denied access scenarios.
+- Batch processing handles up to 100+ images concurrently with progress feedback.
+- Image classification errors are handled gracefully without stopping the import process.
+- Users receive visual feedback for each step: scanning → classifying → uploading → processing.
+
+#### 6.2.5 User Experience Enhancements
+
+- _As a user,_
+  - When I log out, I receive clear confirmation with information about data preservation, ensuring I understand what happens to my scraped restaurants.
+  - I can see streaming recommendations load progressively, providing immediate feedback while the full results load.
+  - I receive toast notifications for successful actions (scraping, account changes) for clear interaction feedback.
+  - My scraped restaurants display rich metadata including category badges, ratings, and scrapped dates for easy identification.
+
+**Acceptance Criteria:**
+- Logout confirmation modal displays in Korean with explanation of scrap preservation
+- Streaming recommendations show loading states and progressive result population  
+- Toast notifications appear for all major user actions with appropriate messaging
+- Scraped menu cards display category badges, ratings, prices, and temporal information
+- All modal interfaces follow consistent design patterns with proper Korean localization
 
 ---
 
@@ -445,7 +472,9 @@ _(To be conducted after implementation)_
 
 | Category | Description |
 |-----------|--------------|
-| **Performance** | Recommendations generated within 3 seconds on average. Streaming responses deliver first results within 1 second. |
+| **Performance** | Streaming recommendations deliver first results within 1 second, complete results within 3 seconds on average. |
+| **Mobile Experience** | Full-screen card interface optimized for mobile interaction patterns. Progressive loading with smooth animations. |
+| **Session Management** | Scraped menu persistence across logout/login cycles. Smart data clearing preserves user scraps while clearing sensitive data. |
 | **AI Performance** | Food photo classification completed within 2 seconds per image using on-device ML Kit with TensorFlow Lite model. Vector similarity search (768-dim embeddings) returns results within 500ms using ChromaDB with HNSW indexing. Gallery import processes up to 100 images concurrently. NLP intent extraction completes within 200ms. |
 | **Recommendation Quality** | Hybrid scoring combines 7 factors with RL-optimized weights. MMR reranking ensures diversity (λ=0.7). Explanations generated for each recommendation. |
 | **Scalability** | Backend supports 1000+ concurrent users via AWS EC2 and load balancing. |
@@ -501,12 +530,13 @@ Foodigram uses a **2-tab bottom navigation** after login:
 - Skip option available
 
 #### Recommendation Tab (Foodigram Screen)
-- Top: weather/context summary  
-- **Search bar: Natural language query input (e.g., "얼큰한 순대국밥")**
-- Main: Recommended menus with **AI-generated explanations**
+- Top: context summary with location status
+- **Search bar: Natural language query input with modal interface (e.g., "얼큰한 순대국밥")**
+- **Main: Full-screen card interface with streaming recommendations**
+- **Loading: Progressive result display as data streams in**
 - Buttons: "Filter," "Regenerate"  
 - Gesture: swipe to skip (logged as "hide"), tap for details (logged as "click")
-- **Scrap button on each card (logged as "scrap")**
+- **Scrap button with toast notification feedback**
 
 #### Profile Tab  
 - Profile picture, username, short bio  
@@ -536,9 +566,11 @@ Foodigram uses a **2-tab bottom navigation** after login:
 - Actions: Add Bookmark (Scrap) / View on Map  
 
 #### Scrap List View
-- List of saved restaurants
-- Each card shows: restaurant name, category, distance
-- **Quick actions: Remove from scraps, View details**
+- **Grid layout of saved restaurants with enhanced metadata**
+- Each card shows: restaurant name, category badge, price, rating, scraped date
+- **Category badges sized appropriately for mobile interface**
+- Quick actions: Remove from scraps, View details
+- **Persistent storage across app sessions and logout cycles**
 - Empty state with prompt to explore recommendations
 
 ---
@@ -773,4 +805,3 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 <img style="max-width: 100%; height: auto;" alt="class_diagram" src="https://github.com/user-attachments/assets/a38d0892-b6bc-4282-acd7-0dbcc2407aa6" />
 
 ---
-
