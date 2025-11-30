@@ -19,6 +19,7 @@
   - [3.1 Unit and Integration Testing](#31-unit-and-integration-testing)
     - [3.1.1 Frontend Testing Plan](#311-frontend-testing-plan)
     - [3.1.2 Backend Testing Plan](#312-backend-testing-plan)
+    - [3.1.3 Integration Testing Plan](#313-integration-testing-plan)
   - [3.2 Acceptance Testing](#32-acceptance-testing)
 - [4. Deployment Strategy](#4-deployment-strategy)
 - [5. Security Considerations](#5-security-considerations)
@@ -490,6 +491,504 @@ Where:
 **Testing Result**
 
 <img width="617" height="737" alt="KakaoTalk_Photo_2025-11-02-23-09-11" src="https://github.com/user-attachments/assets/29c9c626-008a-4d24-8f7d-0a1512417cba" />
+
+---
+
+#### 3.1.3 Integration Testing
+
+Integration tests verify whether different parts of the application work together correctly. They test the app as a whole, including user flows and feature interactions. As they require real devices or emulators (for E2E tests), they are excluded from the CI process, and will be run locally.
+
+---
+
+## Architecture
+
+### Test Framework Stack
+
+| Layer | Framework | Description |
+|-------|-----------|-------------|
+| **App E2E Tests** | Maestro | YAML-based mobile UI testing framework |
+| **Backend API Tests** | Django Test Framework | Python-based API integration testing |
+| **Test Orchestration** | PowerShell / Shell scripts | Local execution automation |
+
+### Modular Design
+
+- **Separation of Concerns**: Each test scenario is in its own file
+- **Shared Utilities**: Common functions in `helpers/common.yaml` (Maestro) and shared fixtures (Django)
+- **Test Orchestration**: `run_integration_tests.ps1` / `.sh` coordinates all tests
+- **Maintainability**: Easy to add, modify, or remove individual tests
+
+---
+
+## File Structure
+
+```
+app/
+├── .maestro/
+│   ├── config.yaml                           # Maestro configuration
+│   ├── README.md                             # E2E test documentation
+│   └── flows/
+│       ├── helpers/
+│       │   └── common.yaml                   # Shared utilities (login helper)
+│       ├── 01_onboarding/
+│       │   ├── signup_flow.yaml              # ON-01: Sign Up Success
+│       │   ├── location_permission.yaml      # ON-02, ON-03: Location Permission
+│       │   ├── gallery_permission.yaml       # ON-04: Gallery Sync Permission
+│       │   └── taste_profile.yaml            # ON-05~09: Taste Profile Setup
+│       ├── 02_album/
+│       │   ├── sync_gallery.yaml             # AL-01: Sync Gallery
+│       │   ├── label_toggle.yaml             # AL-02: Toggle Food Labels
+│       │   ├── category_edit.yaml            # AL-03, AL-04: Edit/Search Category
+│       │   └── delete_photos.yaml            # AL-05: Multi-select Delete
+│       ├── 03_recommendation/
+│       │   ├── load_recommendations.yaml     # REC-01: Load Initial Recommendations
+│       │   ├── pull_refresh.yaml             # REC-02: Pull to Refresh
+│       │   ├── infinite_scroll.yaml          # REC-03: Infinite Scroll
+│       │   └── taste_search.yaml             # REC-04~06: Taste Search
+│       └── 04_scrap/
+│           ├── scrap_toggle.yaml             # SC-01, SC-03: Scrap/Unscrap Toggle
+│           ├── view_scraps.yaml              # SC-02, SC-04: View Scrap List
+│           └── delete_scrap.yaml             # SC-05: Delete from Scraps
+server/
+├── integration_tests/
+│   ├── __init__.py
+│   ├── README.md                             # Backend test documentation
+│   ├── test_onboarding_flow.py               # Onboarding API tests (4 test classes)
+│   ├── test_recommendation_flow.py           # Recommendation API tests (4 test classes)
+│   └── test_scrap_flow.py                    # Scrap API tests (5 test classes)
+```
+
+---
+
+## Backend API Integration Test Scenarios
+
+### Test File: `test_onboarding_flow.py`
+
+#### Integration 1: Complete Registration to Onboarding Flow
+
+**Class**: `OnboardingFlowIntegrationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_complete_registration_to_onboarding_flow` | Register → Login → Set Preferences → Verify |
+| `test_onboarding_update_preferences` | Create prefs → Update prefs → Verify changes |
+| `test_onboarding_validation` | Invalid data type handling |
+| `test_get_onboarding_status` | 404 when no prefs, 200 with data |
+
+**Test Flow (Registration to Onboarding):**
+1. POST `/api/v1/auth/register/` - Create new user
+2. POST `/api/v1/auth/login/` - Authenticate user
+3. POST `/api/v1/onboarding/` - Set taste preferences (spicy, sweet, salty levels, allergies, cuisines)
+4. GET `/api/v1/onboarding/` - Verify preferences saved
+5. GET `/api/v1/me/` - Verify user profile
+
+#### Integration 2: Registration Validation
+
+**Class**: `RegistrationValidationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_registration_duplicate_username` | Duplicate username → 400 |
+| `test_registration_short_password` | Short password → 400 |
+| `test_registration_missing_fields` | Missing email → 400 |
+
+---
+
+### Test File: `test_recommendation_flow.py`
+
+#### Integration 3: Recommendation with User Preferences
+
+**Class**: `RecommendationFlowIntegrationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_recommendation_with_user_preferences` | Auth user with prefs → Get personalized recommendations |
+| `test_recommendation_requires_authentication` | No auth → 401 |
+| `test_recommendation_requires_location` | No location → 400 |
+| `test_recommendation_with_query_text` | Text search query ("가성비 순대국밥") |
+
+**Test Flow:**
+1. Create user with preferences (spicy_level=8, allergies=['땅콩', '새우'])
+2. POST `/api/v1/recommendation/recommend/menu/` with `user_location`
+3. Verify personalized results based on preferences
+
+#### Integration 4: Photo Upload and Labeling
+
+**Class**: `PhotoUploadIntegrationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_photo_upload_creates_gallery_image` | Upload → Verify `UserGalleryImage` created |
+| `test_photo_list_returns_user_photos_only` | User isolation check |
+| `test_photo_upload_with_label` | Upload → Update label via `update_label` action |
+
+**Test Flow:**
+1. POST `/api/v1/photos/` with `photo_url`, `local_uri`
+2. PATCH `/api/v1/photos/{id}/update_label/` with label
+3. Verify `ai_label` field updated
+
+#### Integration 5: User Profile Label Aggregation
+
+**Class**: `UserProfileAggregationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_multiple_photos_aggregate_labels` | Upload 5 photos → Label → Verify aggregation |
+
+#### Integration 6: Recommendation Health Check
+
+**Class**: `RecommendationHealthCheckTest`
+
+| Test | Description |
+|------|-------------|
+| `test_health_check_returns_healthy` | GET `/api/v1/recommendation/health/` → status='healthy' |
+
+---
+
+### Test File: `test_scrap_flow.py`
+
+#### Integration 7: Scrap Toggle
+
+**Class**: `ScrapToggleIntegrationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_scrap_toggle_add` | Toggle on → 201, `scrapped=True` |
+| `test_scrap_toggle_remove` | Toggle off existing → 200, `scrapped=False` |
+| `test_scrap_toggle_invalid_restaurant` | Invalid ID → 404 |
+| `test_scrap_toggle_missing_id` | Missing ID → 400 |
+
+**Test Flow (SC-01, SC-03):**
+1. POST `/api/v1/scraps/toggle/` with `restaurant_id`
+2. Verify `UserScrap` created/deleted in database
+3. Verify response `scrapped` boolean
+
+#### Integration 8: Scrap List
+
+**Class**: `ScrapListIntegrationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_scrap_list_empty` | No scraps → empty list |
+| `test_scrap_list_with_items` | 3 scraps → list length 3 |
+| `test_scrap_list_user_isolation` | Only current user's scraps returned |
+
+#### Integration 9: Scrap Delete
+
+**Class**: `ScrapDeleteIntegrationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_delete_scrap` | DELETE `/api/v1/scraps/{id}/` → 204 |
+| `test_delete_nonexistent_scrap` | Invalid ID → 404 |
+| `test_delete_other_user_scrap` | Other user's scrap → 404/403 |
+
+#### Integration 10: Scrap Interaction Logging (RL)
+
+**Class**: `ScrapInteractionIntegrationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_scrap_creates_interaction_log` | Scrap → POST `log_scrap` |
+| `test_click_interaction_log` | Click → POST `log_click` |
+| `test_hide_interaction_log` | Hide → POST `log_hide` |
+
+#### Integration 11: Direct Scrap Creation
+
+**Class**: `ScrapCreateIntegrationTest`
+
+| Test | Description |
+|------|-------------|
+| `test_create_scrap` | POST `/api/v1/scraps/` → 201 |
+| `test_create_duplicate_scrap` | Duplicate → 400 |
+
+---
+
+## Maestro E2E Test Scenarios
+
+### 01_onboarding/
+
+#### ON-01: Sign Up Success (`signup_flow.yaml`)
+
+**Test Flow:**
+1. Assert "회원가입" button visible
+2. Tap "회원가입" to navigate to Sign Up page
+3. Assert "계정 생성" title visible
+4. Enter username: `Test251204-UAT`
+5. Enter email: `Test251204-UAT@test.com`
+6. Enter password: `TestPassword123!`
+7. Enter password confirmation
+8. Tap "가입하기" button
+9. Wait for API response
+10. Assert success modal: "회원가입 완료", "맛집 여정을 시작해보세요!"
+11. Tap "확인" to dismiss
+12. Assert navigation to Location Permission page
+
+#### ON-02 & ON-03: Location Permission (`location_permission.yaml`)
+
+**Test Flow:**
+1. Assert "위치 서비스 활성화" visible
+2. Tap "위치 접근 허용"
+3. Handle system location accuracy dialog (if appears)
+4. Assert navigation to Gallery Sync page
+
+#### ON-04: Gallery Sync Permission (`gallery_permission.yaml`)
+
+**Test Flow:**
+1. Assert "갤러리 동기화" visible
+2. Tap sync button
+3. Handle system permission dialog
+4. Assert navigation to Taste Profile page
+
+#### ON-05~09: Taste Profile Setup (`taste_profile.yaml`)
+
+**Test Flow:**
+1. Sweet level selection: "단맛을 좋아하시나요?" → Select option
+2. Spicy level selection: "매운맛을 좋아하시나요?" → Select option
+3. Salty level selection: "짠맛을 좋아하시나요?" → Select option
+4. Exploration preference: "익숙한 음식 vs 새로운 음식" → Select option
+5. Allergy selection: Toggle allergy items
+6. Tap "완료" button
+7. Assert onboarding completion
+
+---
+
+### 02_album/
+
+#### AL-01: Sync Gallery (`sync_gallery.yaml`)
+
+**Test Flow:**
+1. Navigate to Album tab (center navigation button)
+2. Assert loading indicator or gallery grid
+3. Verify images loaded from device gallery
+
+#### AL-02: Toggle Food Labels (`label_toggle.yaml`)
+
+**Test Flow:**
+1. Tap on food image
+2. Assert label visibility toggle
+3. Verify AI-generated label displayed/hidden
+
+#### AL-03 & AL-04: Edit/Search Category (`category_edit.yaml`)
+
+**Test Flow:**
+1. Long press on image
+2. Assert bottom sheet appears
+3. Search category via text input
+4. Select new category
+5. Verify category updated
+
+#### AL-05: Multi-select Delete (`delete_photos.yaml`)
+
+**Test Flow:**
+1. Enter selection mode (long press)
+2. Select multiple images
+3. Tap delete button
+4. Confirm deletion dialog
+5. Verify images removed from list
+
+---
+
+### 03_recommendation/
+
+#### REC-01: Load Initial Recommendations (`load_recommendations.yaml`)
+
+**Test Flow:**
+1. Navigate to Recommendation tab
+2. Assert loading indicator
+3. Verify recommendation list loaded
+4. Assert restaurant/menu cards visible
+
+#### REC-02: Pull to Refresh (`pull_refresh.yaml`)
+
+**Test Flow:**
+1. Pull down gesture on list
+2. Assert refresh indicator
+3. Verify list reloaded
+
+#### REC-03: Infinite Scroll (`infinite_scroll.yaml`)
+
+**Test Flow:**
+1. Scroll to bottom of list
+2. Assert loading more indicator
+3. Verify additional items loaded
+
+#### REC-04~06: Taste Search (`taste_search.yaml`)
+
+**Test Flow:**
+1. Tap search bar
+2. Assert search modal opens
+3. Enter query: "얼큰한 순대국밥"
+4. Tap search button
+5. Verify filtered results
+6. Tap X to close modal
+
+---
+
+### 04_scrap/
+
+#### SC-01 & SC-03: Scrap Toggle (`scrap_toggle.yaml`)
+
+**Test Flow:**
+1. Find menu card with scrap button
+2. Tap scrap button (unfilled → filled)
+3. Assert snackbar: "스크랩에 추가되었습니다"
+4. Tap "보러가기" to navigate
+5. Toggle again (filled → unfilled)
+
+#### SC-02 & SC-04: View Scrap List (`view_scraps.yaml`)
+
+**Test Flow:**
+1. Navigate to Scrap tab (via navigation bar)
+2. Assert "스크랩한 메뉴" title
+3. Verify scrapped items displayed
+
+#### SC-05: Delete from Scraps (`delete_scrap.yaml`)
+
+**Test Flow:**
+1. Find scrap card with X button
+2. Tap delete button
+3. Confirm deletion
+4. Verify card removed from list
+
+---
+
+## Running the Tests
+
+### Requirements
+
+#### Backend Tests
+- **Python**: 3.10 or higher
+- **Django**: 4.2+
+- **PostgreSQL**: Running via Docker (`foodigram_db` container)
+
+#### E2E Tests (Maestro)
+- **Maestro CLI**: v1.39.x or higher
+- **Android Emulator**: API Level 33+ (Android 13)
+- **Java**: JDK 11 or higher (required by Maestro)
+
+### Prerequisites
+
+1. PostgreSQL Docker container running:
+   ```powershell
+   docker start foodigram_db
+   ```
+
+2. Django server running:
+   ```powershell
+   cd server
+   ..\venv\Scripts\Activate.ps1
+   python manage.py runserver
+   ```
+
+3. Android Emulator running with app installed:
+   ```powershell
+   # ADB port forwarding (for emulator to access localhost)
+   adb reverse tcp:8000 tcp:8000
+   ```
+
+4. Maestro CLI installed (Windows):
+   ```powershell
+   # Download from GitHub releases and extract to tools/maestro/
+   # Or use: curl -Ls "https://get.maestro.mobile.dev" | bash (Linux/Mac)
+   ```
+
+---
+
+### Running Backend Integration Tests
+
+#### All Tests
+```powershell
+cd server
+..\venv\Scripts\Activate.ps1
+python manage.py test integration_tests
+```
+
+#### Individual Test File
+```powershell
+python manage.py test integration_tests.test_onboarding_flow
+python manage.py test integration_tests.test_recommendation_flow
+python manage.py test integration_tests.test_scrap_flow
+```
+
+#### Individual Test Class
+```powershell
+python manage.py test integration_tests.test_onboarding_flow.OnboardingFlowIntegrationTest
+python manage.py test integration_tests.test_scrap_flow.ScrapToggleIntegrationTest
+```
+
+#### Individual Test Method
+```powershell
+python manage.py test integration_tests.test_onboarding_flow.OnboardingFlowIntegrationTest.test_complete_registration_to_onboarding_flow
+```
+
+---
+
+### Running Maestro E2E Tests
+
+#### All Tests
+```powershell
+cd app
+..\tools\maestro\bin\maestro.bat test .maestro\flows\
+```
+
+#### Individual Flow
+```powershell
+..\tools\maestro\bin\maestro.bat test .maestro\flows\01_onboarding\signup_flow.yaml
+..\tools\maestro\bin\maestro.bat test .maestro\flows\03_recommendation\load_recommendations.yaml
+..\tools\maestro\bin\maestro.bat test .maestro\flows\04_scrap\scrap_toggle.yaml
+```
+
+#### Test by Tag
+```powershell
+# Smoke tests only
+..\tools\maestro\bin\maestro.bat test .maestro\flows\ --include-tags smoke
+
+# Regression tests
+..\tools\maestro\bin\maestro.bat test .maestro\flows\ --include-tags regression
+```
+
+#### Maestro Studio (Interactive Debugging)
+```powershell
+..\tools\maestro\bin\maestro.bat studio
+```
+
+---
+
+### Running Full Test Suite
+
+#### Windows (PowerShell)
+```powershell
+.\run_integration_tests.ps1
+```
+
+#### Linux/Mac (Bash)
+```bash
+./run_integration_tests.sh
+```
+
+---
+
+## Test Results Summary
+
+### Backend Tests: 31 Total
+
+| Test File | Test Classes | Test Methods |
+|-----------|--------------|--------------|
+| `test_onboarding_flow.py` | 2 | 8 |
+| `test_recommendation_flow.py` | 4 | 10 |
+| `test_scrap_flow.py` | 5 | 13 |
+
+### Maestro E2E Tests: 15 Flows
+
+| Flow Category | Test Files |
+|---------------|------------|
+| `01_onboarding/` | 4 |
+| `02_album/` | 4 |
+| `03_recommendation/` | 4 |
+| `04_scrap/` | 3 |
+
+
+
 
 ---
 
