@@ -2614,5 +2614,717 @@
 - ✅ **Yesterday:** Backend scalability
 - 🔧 **Today:** DB schema modification for utilizing broader data sources
 - ⚠️ **Blockers:** None
+
+---
+
 </details>
+</details>
+</details>
+
+<details>
+<summary><strong>Iteration 5</strong></summary>
+
+<details>
+<summary><strong>2025-11-17 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Iteration 4 review and summary
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Iteration 4 review and summary
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Finished documents & demo for iteration 4 submission
+- 🔧 **Today:** Iteration 4 review
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** DB Schema modification
+- 🔧 **Today:** Frontend complecency (login process)
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-18 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Iteration 4 review and summary
+- 🔧 **Today:** Organized Iteration 4 feedback and documentation
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Iteration 4 review and summary
+- 🔧 **Today:** Competition preparation
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Iteration 4 review
+- 🔧 **Today:** Too busy
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Frontend complecency (login)
+- 🔧 **Today:** Frontend login and signup (continued)
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-19 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Iteration 4 documentation
+- 🔧 **Today:** Took a short break
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Competition preparation
+- 🔧 **Today:** Competition preparation
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** add PR for previous changes
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Frontend login and signup
+- 🔧 **Today:** Frontend modals for failures (in login, signup, onboarding)
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-20 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Rest day
+- 🔧 **Today:** Rest (no major progress)
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** X
+- 🔧 **Today:** Prepare for TA meeting and presentation
+- ⚠️ **Blockers:** X
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Competition preparation
+- 🔧 **Today:** Prepare for TA meeting and presentation
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** wrote PR message for previous changes; didn't upload PR
+- 🔧 **Today:** upload PR, apply Facade design pattern to user authentication
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Frontend modals for failures
+- 🔧 **Today:** Frontend cornercase checks
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-21 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Rest
+- 🔧 **Today:** Planned design patterns for recommendation structure
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** Prepare for TA meeting and presentation
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Prepare for TA meeting and presentation
+- 🔧 **Today:** Competition preparation
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Applied Facade design pattern to user authentication
+- 🔧 **Today:** Fix merge conflicts and merge PR
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi</summary>
+
+- ✅ **Yesterday:** Frontend cornercase checks
+- 🔧 **Today:** Frontend PW finding logic applied
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-22 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Designed pattern structure for recommendation logic
+- 🔧 **Today:** Updated and removed ChromaDB connections for album image recommendation
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Competition preparation
+- 🔧 **Today:** Participated in competition
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Fixed merge conflicts and merged PR
+- 🔧 **Today:** Write design pattern document for facade pattern
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Frontend PW finding logic
+- 🔧 **Today:** None (busy)
+- ⚠️ **Blockers:** Personal affairs
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-23 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Modified ChromaDB connection for album recommendations
+- 🔧 **Today:** Completed album image recommendation integration
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Participated in competition
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Write design pattern document for facade pattern
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Frontend icons (from ionicons to lucide icons)
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-24 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Finished album image recommendation integration
+- 🔧 **Today:** Debugged scrap feature logic
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Apply strategy pattern to recommendation model selection
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Frontend icon updates
+- 🔧 **Today:** Location usage (privilage and actual access)
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-25 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Debugged scrap feature
+- 🔧 **Today:** Started linking scrapped restaurants to recommendation system
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Wrote unit test code
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Apply strategy pattern to recommendation model selection
+- 🔧 **Today:** Write design pattern document for strategy pattern
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Location usage
+- 🔧 **Today:** Album access privilage updated
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-26 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Began linking scrap data to recommendations
+- 🔧 **Today:** Continued implementation of scrap-based recommendation linkage
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Wrote unit test code
+- 🔧 **Today:** Wrote unit test code (continued)
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang</summary>
+
+- ✅ **Yesterday:** Write design pattern document for strategy pattern
+- 🔧 **Today:** Write UAT sheet for food recommendation and menu scraping
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Album access usage
+- 🔧 **Today:** Album access usage (corner cases)
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-27 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Implemented scrap-based recommendation linkage
+- 🔧 **Today:** Completed and reviewed scrap-linked recommendation logic
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Unit test code
+- 🔧 **Today:** Wrote integration testing code
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Write UAT sheet for food recommendation and menu scraping
+- 🔧 **Today:** Merge PRs and Fix broken tests
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Album access usage
+- 🔧 **Today:** None (busy)
+- ⚠️ **Blockers:** Graduate school interview prep.
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-28 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** Finished scrap-linked recommendation feature
+- 🔧 **Today:** Conducted UAT preparation and organized feedback
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Integration testing code
+- 🔧 **Today:** Wrote integration testing code (continued)
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Merge PRs and Fix broken tests
+- 🔧 **Today:** Improve UAT from yesterday's TA meeting
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None (busy)
+- ⚠️ **Blockers:** Graduate school interview prep
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>2025-11-29 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** UAT preparation and feedback collection
+- 🔧 **Today:** Organized UAT results and implemented feedback adjustments
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Integration testing code
+- 🔧 **Today:** Updated Design Document wiki
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** Improve UAT from yesterday's TA meeting
+- 🔧 **Today:** None, preparing for final exam
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** Reqs and Specs, Design Documents review
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+<details open>
+<summary><strong>2025-11-30 (21:00 - 21:10)</strong></summary>
+
+<details>
+<summary>👤 Yejin Wi (v)</summary>
+
+- ✅ **Yesterday:** UAT feedback reflected
+- 🔧 **Today:** Conducted Iteration 5 review and debugging
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 JaeJoon Lee (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Chanhoe Lee (v)</summary>
+
+- ✅ **Yesterday:** Design Document wiki updates
+- 🔧 **Today:** Updated Requirements and Specifications wiki
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 WooHyuk Jang (v)</summary>
+
+- ✅ **Yesterday:** None
+- 🔧 **Today:** None, preparing for final exam
+- ⚠️ **Blockers:** None
+
+</details>
+
+<details>
+<summary>👤 Jeongkeun Choi (v)</summary>
+
+- ✅ **Yesterday:** Documents review
+- 🔧 **Today:** Corner case checks for It. 5 submission
+- ⚠️ **Blockers:** None
+
+</details>
+
+</details>
+
+</details>
+
+
 
