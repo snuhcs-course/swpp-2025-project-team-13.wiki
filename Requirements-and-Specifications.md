@@ -42,6 +42,7 @@
 | 1.3 | 2025-10-19 | Added System Design, updated data model and technical specifications |
 | 1.4 | 2025-11-02 | Gallery Import Flow, Recommendation Engine details, and Testing section |
 | 1.5 | 2025-11-16 | Updated to reflect current implementation: PostgreSQL database, ML Kit Image Labeling, enhanced UserGalleryImage model, current API endpoints |
+| 1.6 | 2025-11-30 | Added scrap-based recommendation, RL scoring, NLP intent extraction, explanation generation |
 
 ---
 
@@ -64,39 +65,42 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 #### 3.1.1 High-Level Architecture
 
 **Frontend:**
-
 - Framework: React Native (Expo)
 - State Management: MobX State Tree
 - UI Components: Custom component library with theme system
 - Platform: Android
 
 **Backend:**
-
 - Framework: Django 5.2.6+ + Django REST Framework
 - Database: PostgreSQL (with Docker setup for local development)
 - AI/ML: 
   - Vector Search: ChromaDB + SentenceTransformers (jhgan/ko-sbert-sts)
   - On-device Classification: ML Kit Image Labeling (@infinitered/react-native-mlkit-image-labeling)
   - Model: Custom TensorFlow Lite model (foodNonFood) for food/non-food classification
+  - NLP: Intent extraction from natural language queries
+  - Explanation: GPT-based recommendation reason generation
 - API: RESTful endpoints with session-based authentication (Django sessions)
 - Package Management: UV for Python dependency management
 
 **External Services:**
-
 - AWS S3: Image storage for food photos
 - AWS Cognito: User authentication
 - Location API: Distance calculation and mapping
 - Naver Place API: Restaurant data scraping
 
 **Recommendation Engine:**
-
 - Vector Database: ChromaDB for semantic search
 - Embedding Model: jhgan/ko-sbert-sts (Korean sentence transformers)
 - Algorithm: Hybrid scoring (text similarity + popularity + distance + price) with MMR reranking
 - On-device Analysis: TensorFlow Lite for food photo classification
+- **Personalization Enhancements:**
+  - Scrap-based Category Derivation: Analyzes user's scrapped restaurants to extract preferred categories
+  - Gallery-based Exploration: Calculates category diversity entropy from user's food photos
+  - RL Scoring: Per-user weight vectors learned from interactions (click, scrap, hide)
+  - NLP Intent Extraction: Extracts structured intents from natural language queries
+  - Explanation Generation: GPT-based human-readable recommendation reasons in Korean
 
 **Gallery Import & Analysis Flow:**
-
 1. **Permission Request**: Request photo library access via Expo MediaLibrary with granular permissions
 2. **Album Scanning**: Scan all device albums including smart albums
 3. **On-device Classification**: ML Kit Image Labeling classifies each image as food/non-food using custom TensorFlow Lite model (foodNonFood)
@@ -110,9 +114,9 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 
 #### 3.2.1 Core Entities
 
-- **User Management**: User, Profile, UserPreference, UserGalleryImage, UserScrap
+- **User Management**: User, Profile, UserPreference, UserGalleryImage, UserScrap, UserInteraction, RLWeightHistory
 - **Restaurant & Menu**: Restaurant, Menu, MenuCandidate, RestaurantMenu
-- **Recommendation**: RecommendationResult, RecommendationRanking, EmbeddingCache
+- **Recommendation**: RecommendationResult, RecommendationRanking, EmbeddingCache, MenuReasonFeatures, MenuExternalMapping, RestaurantExternalMapping
 
 #### 3.2.2 Key Features
 
@@ -121,6 +125,9 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 - Multi-layer caching (embedding cache + query result cache)
 - Strategic indexing on frequently queried fields
 - Photo upload and storage integration with AWS S3
+- **RL weight vectors for personalized scoring per user**
+- **Interaction logging for reward-based learning**
+- **Reason feature storage for explainable recommendations**
 
 #### 3.2.3 DB Model
 
@@ -136,7 +143,14 @@ Our database architecture is designed to support a personalized food recommendat
 
 - **User**: Extends Django's AbstractUser with additional fields (nickname, email uniqueness)
 - **Profile**: Stores user bio and general preferences as JSON
-- **UserPreference**: Captures taste preferences (spicy/sweet/salty levels), allergies, disliked ingredients, and favorite cuisines for personalized recommendations
+- **UserPreference**: Captures taste preferences and personalization data:
+  - `spicy_level`, `sweet_level`, `salty_level`: 0-10 scale
+  - `exploration_preference`: 0-5 scale (0=familiar foods, 5=adventurous)
+  - `allergies`: JSON array (e.g. `["peanut", "shellfish"]`)
+  - `disliked_ingredients`: JSON array (e.g. `["cilantro", "mushroom"]`)
+  - `favorite_cuisines`: JSON array (e.g. `["korean", "italian"]`)
+  - `rl_weight_vector`: JSON array of 7 RL-optimized weights for personalized scoring
+    - Weights for: text_similarity, popularity, distance, price, freshness, query_similarity, taste_alignment
 - **UserGalleryImage**: Stores AI-analyzed food images from user's gallery with embeddings for similarity search. Includes:
   - Primary AI label (from CLIP + foodlist.json matching)
   - Alternative labels (top 5 suggestions with confidence scores)
@@ -144,7 +158,13 @@ Our database architecture is designed to support a personalized food recommendat
   - Manual edit tracking (label_manually_edited, original_ai_label)
   - 768-dimensional embeddings (ko-sbert-sts) for semantic similarity search
 - **UserScrap**: Manages user bookmarks/saves for restaurants
-
+- **UserInteraction**: Logs user interactions for RL-based recommendation tuning:
+  - Interaction types: `scrap`, `click`, `view`, `hide`, `expand`, `allergic_reaction`
+  - Reward values for each interaction (+1.0 scrap, +0.5 click, -1.0 hide, etc.)
+  - Context query for search-based interactions
+- **RLWeightHistory**: Stores RL weight vector history for each user:
+  - Weight vector snapshots for analysis
+  - Update cycle number for tracking
 
 **2. Restaurant & Menu Domain**
 
@@ -158,6 +178,15 @@ Our database architecture is designed to support a personalized food recommendat
 - **RecommendationResult**: Logs recommendation queries and results for analytics and caching
 - **RecommendationRanking**: Detailed ranking information for each recommendation
 - **EmbeddingCache**: Optimizes performance by caching computed vector embeddings for users, menus, images, and restaurants
+- **MenuReasonFeatures**: Stores computed reason features for each menu recommendation:
+  - Semantic similarity, image similarity, category match score
+  - Taste alignment, query alignment, temporal fit score
+  - Distance score, popularity score
+  - Allergy/dislike penalties
+  - GPT-generated explanation text and top 3 reason keys
+  - Final recommendation score
+- **MenuExternalMapping**: Junction table linking Django Menu IDs to external PostgreSQL UUIDs
+- **RestaurantExternalMapping**: Junction table linking Django Restaurant IDs to external PostgreSQL UUIDs
 
 **4. Key Design Decisions**
 
@@ -166,6 +195,7 @@ Our database architecture is designed to support a personalized food recommendat
 - **Performance Optimization**: Strategic indexes on frequently queried fields (user_id, created_at, name) and unique constraints to prevent data duplication
 - **External Integration**: `source` field in Restaurant table tracks external data sources (e.g., Naver Place IDs) for data synchronization
 - **PostgreSQL Setup**: Docker-based PostgreSQL with PostGIS extension for spatial queries (optional, currently using standard PostgreSQL)
+- **RL Learning**: UserInteraction logs enable reward-based weight optimization for personalized scoring
 
 ### 3.3 Testing
 
@@ -184,12 +214,16 @@ Our database architecture is designed to support a personalized food recommendat
 - API endpoint testing (menu/place recommendations)
 - Document builders and embedding generation
 - Integration tests for end-to-end recommendation flow
+- RL scoring and weight vector tests
+- NLP intent extraction tests
+- Explanation generation tests
 
 **Users App Tests** (57 test cases):
 - Authentication (register, login, logout, CSRF)
 - Permission classes (IsOwnerOrReadOnly, IsFollowerOrReadOnly)
 - User service layer (profile management, follow/unfollow, photo upload)
 - ViewSet operations (Me, User, Follow, Suggestion, Scrap, Onboarding, Photo)
+- Interaction logging (click, scrap, hide)
 
 **Image Classification Tests** (frontend):
 - ML Kit classifier initialization and readiness
@@ -222,7 +256,6 @@ coverage report
 Foodigram is designed for anyone who faces the daily challenge of deciding what to eat or where to go.  
 
 Our main customers include:  
-
 - **People who want personalized restaurant and menu recommendations** that reflect their taste and eating habits.  
 - **Users who are aware of allergen information** when searching for new cuisine.  
 - **Individuals who seek to maintain healthier diets** while still enjoying diverse dining experiences.  
@@ -236,21 +269,24 @@ While many restaurant recommendation apps (e.g., MangoPlate, Naver Map, and Kaka
 they generally rely on aggregated reviews by other people rather than the user.  
 
 Foodigram differentiates itself by focusing on **AI-driven personalization** — analyzing the user's own food history, preferences, and context.  
-
 Unlike conventional services that suggest popular places, Foodigram tailors its recommendations for **each individual**.  
 
 Its core strength lies in the integration of:
-
 - **AI-based food photo analysis**
 - **Contextual awareness (time, weather, location)**
+- **Scrap-based preference learning** — recommendations improve based on what users save
+- **Natural language query understanding** — users can describe what they want in plain Korean
+- **Explainable recommendations** — each suggestion comes with a human-readable reason
 
 **Technical Differentiation:**
-
 - Self-hosted recommendation engine using ChromaDB and Korean language models (jhgan/ko-sbert-sts)
 - On-device photo analysis using TensorFlow Lite for privacy and speed
 - Hybrid scoring algorithm combining multiple factors (text similarity, popularity, distance, price) instead of just ratings
 - Gallery import feature for instant personalization without manual uploads (unique to Foodigram)
 - Vector embeddings for semantic search enabling "show me something like this" recommendations
+- **Reinforcement Learning-based weight optimization** — scoring weights adapt to each user's behavior
+- **NLP intent extraction** — understands queries like "얼큰한 순대국밥" or "가성비 좋은 점심"
+- **GPT-powered explanations** — provides reasons like "매운맛을 좋아하시는 분께 딱 맞아요!"
 
 This combination provides a recommendation experience that feels personal, adaptive, and data-driven, rather than generic.
 
@@ -268,7 +304,8 @@ This combination provides a recommendation experience that feels personal, adapt
 | Filter restaurants by category | Registered user | On recommendation page | 1. User selects preferred cuisine filter<br>2. System updates list | 2a. No results match filter | — |
 | Filter restaurants by allergen | Registered user | On recommendation page | 1. User selects allergen<br>2. System updates list | 2a. No results match filter | — |
 | Import gallery photos | Registered user | Gallery permission granted | 1. User taps "Import from Gallery"<br>2. ML Kit scans and classifies images on-device<br>3. Food images uploaded to S3<br>4. Server generates embeddings<br>5. Gallery enriched | 2a. Classification fails → skip photo<br>3a. Upload fails → retry<br>4a. Embedding generation fails → log error | 1a. User can import from specific albums<br>1b. User views import progress in real-time |
-
+| Search with natural language | Registered user | Logged in, location enabled | 1. User enters query like "얼큰한 국밥"<br>2. System extracts intent (categories, tastes)<br>3. Enhanced recommendations returned<br>4. Each result shows explanation | 2a. Intent extraction fails → use raw query | 3a. User can view why each was recommended |
+| Save restaurant to scraps | Registered user | Viewing recommendation | 1. User taps scrap button<br>2. Restaurant saved to scraps<br>3. Interaction logged for RL | 3a. Save fails → retry | 1a. User can unsave (toggle) |
 
 ---
 
@@ -284,7 +321,6 @@ This combination provides a recommendation experience that feels personal, adapt
   - If I decide to leave the service, I can delete my account, which permanently removes all my data from the system.  
 
 **Acceptance Criteria:**
-
 - When a new user provides valid email and password, the system creates a new account and grants access to the main interface.  
 - When a registered user enters valid credentials, the system authenticates them and loads their personalized environment.  
 - When the user revisits the app after logging in once, the system automatically authenticates them unless they have explicitly logged out.  
@@ -299,9 +335,9 @@ This combination provides a recommendation experience that feels personal, adapt
 
 - _As a returning user,_  
   - I can update my profile photo, taste preferences, and allergy settings anytime to ensure my recommendations remain aligned with my latest habits and health needs.  
+  - My recommendations automatically improve over time as the system learns from my scraps, clicks, and hides.
 
 **Acceptance Criteria:**
-
 - After successful registration, the user is guided to an onboarding screen where they can select or skip:  
   - taste intensity levels (spicy/sweet/salty),  
   - allergens (e.g., soy, nuts, sesame),  
@@ -310,45 +346,61 @@ This combination provides a recommendation experience that feels personal, adapt
 - Users can revisit and edit these preferences in their Profile Settings at any time.  
 - Updating profile details (photo, preferences, allergies) reflects instantly in their data model and recommendation results.  
 - If the user skips onboarding, default neutral preferences are applied until the user manually updates them later.  
-- All changes are saved persistently to the cloud database and retrieved on next login.  
-
+- All changes are saved persistently to the cloud database and retrieved on next login.
+- **User interactions (scrap, click, hide) are logged and used to optimize personal scoring weights via RL.**
+- **Exploration preference can be auto-calculated from gallery image category diversity.**
 
 #### 6.2.3 Restaurant Discovery and Recommendation
 
 - _As a user,_
-
   - I can receive personalized restaurant and menu recommendations based on my taste profile, location, time, and weather, helping me find suitable meals with minimal effort.  
   - I can apply filters such as "Korean," "Japanese," or "Healthy" to refine my search results, and also exclude restaurants or menus containing allergens like "Soy" or "Sesame."  
   - When I turn on the application, the system presents various meal options according to the context, and the provided options can be renewed by refresh button.  
   - If I'm traveling or visiting a new area, the app automatically adjusts recommendations based on my current location, showing nearby restaurants with summarized reviews for quick decision-making.
+  - **I can describe what I want in natural language (e.g., "얼큰한 순대국밥", "가성비 좋은 점심") and receive relevant recommendations.**
+  - **I can see why each menu was recommended with a human-readable explanation.**
+  - **My recommendations improve over time as I scrap, click, or hide items.**
 
 **Acceptance Criteria:**
-
 - The recommendation engine references the user's profile (preferences, allergies, and past meal history) when generating results.
 - When the user toggles refresh button, a new list of recommendation is provided.
 - When category filters (e.g., "Japanese") are applied, only matching restaurants remain visible.  
 - When allergen filters are selected, all menus containing or likely containing those allergens are excluded.  
 - When location access is granted, nearby restaurant recommendations update dynamically.  
 - For travelers, each recommendation includes summarized reviews, distance, and average rating.
+- **Natural language queries are processed by NLP intent extractor to extract categories, tastes, and textures.**
+- **Each recommendation includes a GPT-generated explanation in Korean.**
+- **Scrapped restaurants influence future recommendations via category preference derivation.**
 
 **Technical Implementation:**
-
-- The recommendation engine uses a three-stage pipeline:
+- The recommendation engine uses a multi-stage pipeline:
   1. **User Profile Generation**: Combines UserPreference data (taste levels, allergies, dislikes, favorite cuisines), UserGalleryImage embeddings (food history), and optional behavior data into a personalized text profile.
-  2. **Vector Search**: ChromaDB searches menu/place embeddings using cosine similarity against the user profile, retrieving top k*2 candidates.
-  3. **Hybrid Scoring & Reranking**: HybridScorer combines multiple factors with weighted scores:
-     - Text similarity: 65% (semantic match with user profile)
-     - Popularity: 20% (log(1+review_count) * rating, normalized)
-     - Distance: 10% (decay function: 1.0 within 0.5km → 0.2 beyond 5km)
-     - Price: 5% (budget range matching)
+  2. **Scrap-based Category Derivation**: Analyzes user's scrapped restaurants to extract top-k preferred categories from `category_normalized` field.
+  3. **Gallery-based Exploration**: Calculates category diversity entropy from user's gallery images to determine exploration preference (0-5 scale).
+  4. **Query Intent Extraction**: NLP module extracts structured intents from natural language queries:
+     - Categories (e.g., ['한식', '국밥'])
+     - Preferred tastes (e.g., ['매운맛', '얼큰한'])
+     - Avoid tastes (e.g., ['느끼한'])
+     - Texture preferences (e.g., ['국물'])
+  5. **Vector Search**: ChromaDB searches menu/place embeddings using cosine similarity against the user profile, retrieving top k*2 candidates.
+  6. **Hybrid Scoring & RL Weights**: Strategy pattern applies scoring with per-user RL weight vectors:
+     - Text similarity (default 65%)
+     - Popularity (default 20%)
+     - Distance (default 10%)
+     - Price (default 5%)
+     - Freshness, query similarity, taste alignment (learned weights)
      - Penalties: Allergen/dislike detection in menu items
-     - Freshness: Image availability bonus
-  4. **MMR Reranking**: Maximal Marginal Relevance algorithm ensures diversity by balancing relevance (λ=0.7) and dissimilarity to already selected items.
+  7. **MMR Reranking**: Maximal Marginal Relevance algorithm ensures diversity by balancing relevance (λ=0.7) and dissimilarity to already selected items.
+  8. **Explanation Generation**: GPT generates human-readable Korean explanations based on MenuReasonFeatures (semantic similarity, category match, taste alignment, etc.)
+  9. **Interaction Logging**: User interactions (click, scrap, hide) are logged to UserInteraction model for RL weight updates.
 
 - API Endpoints:
-  - `POST /api/v1/recommendation/recommend/menu/`: Returns personalized menu recommendations
+  - `POST /api/v1/recommendation/recommend/menu/`: Returns personalized menu recommendations (streaming NDJSON)
   - `POST /api/v1/recommendation/recommend/place/`: Returns personalized restaurant recommendations
   - `GET /api/v1/recommendation/health/`: Health check endpoint
+  - `POST /api/v1/interactions/log_click/`: Log menu click interaction
+  - `POST /api/v1/interactions/log_scrap/`: Log scrap interaction
+  - `POST /api/v1/interactions/log_hide/`: Log hide interaction
 
 - Request requires: `user_location` (lat/lon), optional `query_text`, `max_results` (default 20)
 - Response includes: menu/place details, score (0-1), and human-readable reason for recommendation
@@ -361,9 +413,9 @@ This combination provides a recommendation experience that feels personal, adapt
   - The system generates semantic embeddings (768-dimensional vectors using ko-sbert-sts) for each food photo to enable similarity-based search and personalized recommendations.
   - All of my meal records are stored chronologically with their embeddings, allowing the recommendation engine to understand my eating patterns and preferences.
   - I can view my food gallery in the Profile tab, organized by date with AI-generated tags.
+  - **My gallery's category diversity automatically influences my exploration preference for recommendations.**
 
 **Acceptance Criteria:**
-
 - When the user selects "Import from Gallery," the app requests photo library permission using Expo MediaLibrary with granular permissions.
 - The app scans all albums (including smart albums) and processes images in batches.
 - ML Kit Image Labeling's on-device classifier (using custom TensorFlow Lite model "foodNonFood") determines if each image contains food.
@@ -379,6 +431,7 @@ This combination provides a recommendation experience that feels personal, adapt
 - All processing must occur asynchronously without blocking the UI, with progress feedback shown to the user.
 - Classification errors are logged but do not halt the batch process; failed images are skipped.
 - The imported food history is immediately available to the recommendation engine for personalized suggestions.
+- **Gallery category diversity is calculated using entropy formula to derive exploration_preference (0-5 scale).**
 
 ---
 
@@ -392,18 +445,19 @@ _(To be conducted after implementation)_
 
 | Category | Description |
 |-----------|--------------|
-| **Performance** | Recommendations generated within 3 seconds on average. |
-| **AI Performance** | Food photo classification completed within 2 seconds per image using on-device ML Kit with TensorFlow Lite model. Vector similarity search (768-dim embeddings) returns results within 500ms using ChromaDB with HNSW indexing. Gallery import processes up to 100 images concurrently. |
-| **Recommendation Quality** | Hybrid scoring combines 5 factors (text similarity 65%, popularity 20%, distance 10%, price 5%, penalties). MMR reranking ensures diversity (λ=0.7). |
+| **Performance** | Recommendations generated within 3 seconds on average. Streaming responses deliver first results within 1 second. |
+| **AI Performance** | Food photo classification completed within 2 seconds per image using on-device ML Kit with TensorFlow Lite model. Vector similarity search (768-dim embeddings) returns results within 500ms using ChromaDB with HNSW indexing. Gallery import processes up to 100 images concurrently. NLP intent extraction completes within 200ms. |
+| **Recommendation Quality** | Hybrid scoring combines 7 factors with RL-optimized weights. MMR reranking ensures diversity (λ=0.7). Explanations generated for each recommendation. |
 | **Scalability** | Backend supports 1000+ concurrent users via AWS EC2 and load balancing. |
 | **Reliability** | Service uptime maintained above 99%. |
-| **Usability** | Main functions accessible within 2 taps. |
+| **Usability** | Main functions accessible within 2 taps. Natural language search available. |
 | **Security** | HTTPS communication, JWT authentication, encrypted DB storage. |
 | **Data Privacy** | Gallery photos processed locally on device. Only embeddings and metadata sent to server. |
-| **Maintainability** | Modular code architecture by domain (auth, feed, recommendation). |
+| **Maintainability** | Modular code architecture by domain (auth, feed, recommendation). Strategy pattern for scoring algorithms. |
 | **Portability** | Compatible with Android. |
 | **Offline Support** | Core browsing and profile features work without internet connection. |
 | **Testing** | Backend test coverage maintained above 80%. Comprehensive unit and integration tests for all critical paths. |
+| **Personalization** | RL weight vectors adapt to user behavior over time. Recommendations improve with usage. |
 
 ---
 
@@ -414,12 +468,10 @@ _(To be conducted after implementation)_
 ### 8.1 Workflow
 
 Foodigram uses a **2-tab bottom navigation** after login:  
-
 1. **Recommendation Tab** – personalized restaurant suggestions  
 2. **Profile Tab** – user's preferences, bookmarks, and history  
 
 #### Workflow Steps
-
 1. Launch app → Login or Register  
 2. Onboarding: Set taste preferences and allergens (new users only)
 3. Main screen with bottom toolbar appears  
@@ -432,18 +484,15 @@ Foodigram uses a **2-tab bottom navigation** after login:
 ### 8.2 Views
 
 #### Initialize  
-
 - Splash screen checks login token  
 - Redirects to Main or Login page  
 
 #### Login / Register  
-
 - Email and password fields  
 - "Sign up" option for new users  
 - Auto-login toggle  
 
 #### Onboarding (New Users)
-
 - Step 1: Taste preferences (spicy/sweet/salty levels 0-10)
 - Step 2: Select allergens from predefined list
 - Step 3: Select disliked ingredients
@@ -452,21 +501,21 @@ Foodigram uses a **2-tab bottom navigation** after login:
 - Skip option available
 
 #### Recommendation Tab (Foodigram Screen)
-
 - Top: weather/context summary  
-- Main: 3 recommended restaurants (image + reason)  
+- **Search bar: Natural language query input (e.g., "얼큰한 순대국밥")**
+- Main: Recommended menus with **AI-generated explanations**
 - Buttons: "Filter," "Regenerate"  
-- Gesture: swipe to skip, tap for details  
+- Gesture: swipe to skip (logged as "hide"), tap for details (logged as "click")
+- **Scrap button on each card (logged as "scrap")**
 
 #### Profile Tab  
-
 - Profile picture, username, short bio  
 - Sections: **Gallery History** (food photos with AI labels), **Bookmarks (Scraps)**, **Preferences**  
 - Gallery images display with AI labels; users can edit labels
+- **Scraps section shows saved restaurants with quick access**
 - Buttons: Edit Profile / Edit Preferences / Logout / Delete Account  
 
 #### Gallery Import View
-
 - Header: "Import Food Photos from Gallery"
 - Permission status indicator
 - Album list with photo counts
@@ -478,14 +527,19 @@ Foodigram uses a **2-tab bottom navigation** after login:
 - Success/error notifications
 
 #### Record Detail View  
-
 - Photos, tags, captions, timestamps  
 - Options to edit or delete  
 
 #### Restaurant Detail View  
-
 - Info: menu, category, distance  
-- Actions: Add Bookmark / View on Map  
+- **AI-generated recommendation reason displayed**
+- Actions: Add Bookmark (Scrap) / View on Map  
+
+#### Scrap List View
+- List of saved restaurants
+- Each card shows: restaurant name, category, distance
+- **Quick actions: Remove from scraps, View details**
+- Empty state with prompt to explore recommendations
 
 ---
 
@@ -502,28 +556,25 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 ### 9.2 Class Specifications
 
 #### **User / Profile**
-
 - `User`: Basic account information (extends Django AbstractUser).  
   - Additional fields: `email` (unique), `nickname`, `created_at`
-
 - `Profile`: Stores user bio and general preferences.  
   - `preferences`: JSON (e.g. `{ "bio": "Food lover", "theme": "dark" }`)  
-
-- **Relations:** One-to-one (User ↔ Profile), One-to-many (User ↔ Record, Bookmark, GalleryImage)
+- **Relations:** One-to-one (User ↔ Profile), One-to-many (User ↔ Record, Bookmark, GalleryImage, Interaction)
 
 #### **UserPreference**
-
 - Separate from Profile, stores structured onboarding data:
   - `spicy_level`, `sweet_level`, `salty_level`: 0-10 scale (PositiveSmallIntegerField)
+  - `exploration_preference`: 0-5 scale (FloatField, 0=familiar, 5=adventurous)
   - `allergies`: JSON array (e.g. `["peanut", "shellfish"]`)
   - `disliked_ingredients`: JSON array (e.g. `["cilantro", "mushroom"]`)
   - `favorite_cuisines`: JSON array (e.g. `["korean", "italian"]`)
-
+  - **`rl_weight_vector`**: JSON array of 7 RL-optimized weights for personalized scoring
+    - Format: `[text_sim, popularity, distance, price, freshness, query_sim, taste_align]`
+    - Default: `[0.65, 0.20, 0.10, 0.05, 0.10, 0.0, 0.0]`
 - **Relations:** One-to-one with User
 
-
 #### **UserGalleryImage**
-
 - Stores imported gallery photos with AI analysis and embeddings
   - `image_url`: AWS S3 URL (path: `protected/{identityId}/album/{albumTitle}/{filename}`)
   - `local_uri`: Local file path/URI for reference
@@ -537,7 +588,6 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
   - `label_edited_at`: Timestamp when label was manually edited
   - `embedding`: JSON array of 768-dimensional vector from ko-sbert-sts model
   - `created_at`: Timestamp for chronological ordering
-
 - **Processing Flow:**
   1. ML Kit Image Labeling classifies image on-device using custom TensorFlow Lite model (foodNonFood)
   2. If classified as food, upload to AWS S3
@@ -545,66 +595,88 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
   4. Server uses CLIP + foodlist.json to generate primary label, alternatives, and confidence
   5. Server generates 768-dim embedding using ko-sbert-sts
   6. All data stored in UserGalleryImage model for semantic search
-
 - **Relations:** Many-to-one with User
 - **Indexes:** 
   - Composite index on (user_id, created_at) for efficient chronological queries
   - Composite index on (user_id, category_tag) for category-based filtering
-- **Usage:** Recommendation engine queries user's gallery embeddings to understand food preferences and eating patterns. Users can view and edit labels in Profile tab.
+- **Usage:** 
+  - Recommendation engine queries user's gallery embeddings to understand food preferences
+  - Category diversity entropy calculation for exploration_preference
+  - Users can view and edit labels in Profile tab
 
 #### **UserScrap**
-
 - User-saved/bookmarked restaurants
   - Unique constraint: one user can only scrap same restaurant once
-
 - **Relations:** Many-to-one with User and Restaurant
 - **Indexes:** Composite index on (user_id, restaurant_id)
+- **Usage:** Scraps are analyzed to derive preferred categories for recommendations
+
+#### **UserInteraction**
+- **NEW:** Logs user interactions for RL-based recommendation tuning
+  - `user`: ForeignKey to User
+  - `menu_id`: Integer ID of menu from recommendation system
+  - `restaurant_id`: Integer ID of restaurant
+  - `interaction_type`: TextChoices enum
+    - `scrap`: User saved/scrapped (+1.0 reward)
+    - `click`: User clicked/opened (+0.5 reward)
+    - `view`: User viewed (+0.1 reward)
+    - `hide`: User swiped to hide (-1.0 reward)
+    - `expand`: User expanded detail page (+0.3 reward)
+    - `allergic_reaction`: User reported negative reaction (-2.0 reward)
+  - `reward_value`: Float reward signal for RL
+  - `context_query`: Text of natural language query that led to interaction
+  - `timestamp`: Auto-generated timestamp
+- **Relations:** Many-to-one with User
+- **Indexes:** 
+  - Composite index on (user_id, timestamp)
+  - Composite index on (user_id, interaction_type)
+  - Index on timestamp
+
+#### **RLWeightHistory**
+- **NEW:** Stores RL weight vector history for analysis
+  - `user`: ForeignKey to User
+  - `weights`: JSON array of 7 weights
+  - `update_cycle`: Integer cycle number (0, 1, 2, ...)
+  - `created_at`: Auto-generated timestamp
+- **Relations:** Many-to-one with User
+- **Usage:** Track weight evolution for debugging and analysis
 
 #### **Restaurant**
-
 - Core restaurant DB with attributes like `name`, `address`, `latitude`, `longitude`
   - `phone`: Contact information
   - `image_url`: Restaurant photo
   - `source`: Unique external ID (e.g. Naver Place ID "12345678")
-
 - **Relations:** One-to-many with `MenuCandidate`, `UserScrap`, Many-to-many with `Menu` through `RestaurantMenu`
 - **Indexes:** Index on `name`, unique constraint on `source`
 
 #### **Menu**
-
 - Normalized menu items
   - `category`: Menu category (e.g. "main", "dessert", "beverage")
   - `description`: Menu description
   - `image_url`: URL to menu item photo
   - `embedding`: Vector embedding for semantic search (JSON array)
   - `tag_name`: Classification tags
-
 - **Relations:** Many-to-many with `Restaurant` through `RestaurantMenu`
 - **Indexes:** Composite index on (name, category)
 
 #### **MenuCandidate**
-
 - Staging table for scraped menu data before normalization
   - `price`: Decimal field for pricing
   - `embedding`: Vector for recommendation engine
   - `created_at`: Import timestamp
-
 - **Relations:** Many-to-one with Restaurant
 - **Indexes:** Composite index on (restaurant_id, name)
 
 #### **RestaurantMenu**
-
 - Junction table for Restaurant-Menu many-to-many relationship
 - **Constraints:** Unique constraint on (restaurant_id, menu_id) pairs
 - **Indexes:** Composite index on (restaurant_id, menu_id)
 
 #### **Record & Photo**
-
 - `Record`: User's meal logs (restaurant, time, category).  
 - `Photo`: Multiple per record, AI auto-tags with food type.  
 
 #### **RecommendationResult**
-
 - Stores generated recommendations with contextual data
   - `user`: ForeignKey to User
   - `query_text`: User's search query (optional)
@@ -613,31 +685,71 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
   - `recommended_menu_ids`: JSON array of Menu IDs
   - `scores`: JSON array of corresponding scores
   - `created_at`: Timestamp for caching
-
 - **Relations:** Many-to-one with User, One-to-many with RecommendationRanking
 - **Indexes:** Composite index on (user_id, created_at)
 
 #### **RecommendationRanking**
-
 - Detailed ranking information for each recommendation
   - `recommendation`: ForeignKey to RecommendationResult
   - `menu`: ForeignKey to Menu
   - `rank`: Position in recommendation list (1, 2, 3...)
-
 - **Constraints:** Unique constraint on (recommendation_id, menu_id)
 - **Indexes:** Composite index on (recommendation_id, rank)
 
 #### **EmbeddingCache**
-
 - Performance optimization layer
   - Caches computed embeddings for users, menus, images, restaurants
   - `entity_type`: TextChoices enum (user/menu/image/restaurant)
   - `entity_id`: BigInteger ID of the entity
   - `embedding`: JSON array of vector
-
 - **Constraints:** Unique constraint on (entity_type, entity_id)
 - **Indexes:** Composite index on (entity_type, entity_id)
 - **Relations:** None (independent cache layer)
+
+#### **MenuReasonFeatures**
+- **NEW:** Stores computed reason features for explainable recommendations
+  - `menu`: ForeignKey to Menu
+  - `restaurant`: ForeignKey to Restaurant
+  - `user`: ForeignKey to User
+  - Feature scores (0.0-1.0):
+    - `semantic_similarity`: Text similarity score
+    - `image_similarity`: Visual similarity score
+    - `category_match_score`: Category preference match
+    - `taste_alignment`: User taste preference alignment
+    - `query_alignment`: Alignment with natural language query
+    - `temporal_fit_score`: Time-based fit (breakfast/lunch/dinner)
+    - `distance_score`: Distance appropriateness
+    - `popularity_score`: Restaurant popularity/rating
+  - Penalties:
+    - `allergy_penalty`: Allergy conflict penalty
+    - `dislike_penalty`: Disliked ingredient penalty
+  - Generated content:
+    - `explanation`: GPT-generated Korean explanation
+    - `explanation_reason_keys`: JSON array of top 3 contributing reason keys
+  - `final_score`: Final recommendation score
+  - `query_context`: User's natural language query
+  - `created_at`: Timestamp
+- **Relations:** Many-to-one with Menu, Restaurant, User
+- **Indexes:** 
+  - Composite index on (user_id, created_at)
+  - Composite index on (menu_id, user_id)
+  - Composite index on (restaurant_id, user_id)
+
+#### **MenuExternalMapping**
+- **NEW:** Links Django Menu to external PostgreSQL UUID
+  - `menu`: OneToOne with Menu
+  - `external_uuid`: Unique 36-char UUID string
+  - `created_at`: Timestamp
+- **Constraints:** Unique on external_uuid
+- **Indexes:** Index on external_uuid
+
+#### **RestaurantExternalMapping**
+- **NEW:** Links Django Restaurant to external PostgreSQL UUID
+  - `restaurant`: OneToOne with Restaurant
+  - `external_uuid`: Unique 36-char UUID string
+  - `created_at`: Timestamp
+- **Constraints:** Unique on external_uuid
+- **Indexes:** Index on external_uuid
 
 ---
 
@@ -645,11 +757,14 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 
 | Functionality | Involved Classes | Description |
 |----------------|------------------|--------------|
-| **Recommendation System** | `RecommendationResult`, `UserPreference`, `UserGalleryImage`, `EmbeddingCache`, `Menu`, `Restaurant` | Generates personalized suggestions using vector embeddings, user preferences, and gallery analysis. |
+| **Recommendation System** | `RecommendationResult`, `UserPreference`, `UserGalleryImage`, `EmbeddingCache`, `Menu`, `Restaurant`, `MenuReasonFeatures`, `UserInteraction` | Generates personalized suggestions using vector embeddings, user preferences, gallery analysis, RL weights, and interaction history. |
 | **Profile View** | `Profile`, `UserPreference`, `UserScrap`, `Record` | Combines user info, preferences, and activity history. |
 | **Record Management** | `Record`, `Photo`, `UserGalleryImage` | Manages uploaded meal history and visual data. |
 | **Gallery Analysis** | `UserGalleryImage`, `EmbeddingCache` | AI-powered food photo analysis and embedding generation. |
 | **Restaurant Discovery** | `Restaurant`, `Menu`, `MenuCandidate`, `RestaurantMenu` | Structured data for restaurant and menu information. |
+| **Explainable Recommendations** | `MenuReasonFeatures`, `UserPreference` | Stores reason features and generates GPT explanations. |
+| **RL-based Personalization** | `UserInteraction`, `RLWeightHistory`, `UserPreference` | Logs interactions, tracks weight history, stores learned weights. |
+| **External Data Sync** | `MenuExternalMapping`, `RestaurantExternalMapping` | Links internal IDs to external PostgreSQL UUIDs. |
 
 ---
 
@@ -658,3 +773,4 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 <img style="max-width: 100%; height: auto;" alt="class_diagram" src="https://github.com/user-attachments/assets/a38d0892-b6bc-4282-acd7-0dbcc2407aa6" />
 
 ---
+
