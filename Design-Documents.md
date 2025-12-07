@@ -34,7 +34,7 @@
 | Rev 1.1 | 2025-10-19 | Updated DB model |
 | Rev 1.2 | 2025-11-16 | Add server side AI image processing |
 | Rev 1.3 | 2025-11-30 | Add scrap-based recommendation, RL scoring, NLP intent extraction |
-| Rev 1.4 | 2025-12-07 | Add unit and integration test documentation |
+| Rev 1.4 | 2025-12-07 | Add Naver Map integration, unit and integration test documentation |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -47,7 +47,7 @@ The Frontend is built with React Native, supporting both Android and iOS platfor
 
 The Backend is implemented in Django 5.2.6+, which handles all business logic and data processing. It interacts with a PostgreSQL database (with Docker setup for local development) through ORM queries for secure and efficient data storage and retrieval.
 
-The External Services layer integrates several third-party APIs to enhance system functionality. AWS S3 is responsible for image and media storage. AWS Cognito handles user authentication. Additionally, external location and distance APIs (such as Naver Place API) are utilized to provide real-time geographical and distance data. The system uses ChromaDB for vector search and CLIP models for image analysis on the server side.
+The External Services layer integrates several third-party APIs to enhance system functionality. AWS S3 is responsible for image and media storage. AWS Cognito handles user authentication. Additionally, external location and distance APIs (such as Naver Place API) are utilized to provide real-time geographical and distance data. Naver Map integration enables direct navigation to restaurants from menu recommendations. The system also uses CLIP models for image analysis on the server side.
 
 Overall, this architecture ensures a seamless flow of data between the mobile client, backend server, and AI/location services — providing users with intelligent, responsive, and location-aware experiences.
 
@@ -160,6 +160,8 @@ Our database architecture is designed to support a personalized food recommendat
 - **Image Processing**: ML Kit Image Labeling (@infinitered/react-native-mlkit-image-labeling) for on-device food/non-food classification
 - **Storage**: AWS Amplify Storage for S3 integration
 - **Media Library**: Expo MediaLibrary for gallery access
+- **Build System**: EAS (Expo Application Services) for production builds
+- **Map Integration**: Naver Map deep linking for restaurant navigation
 
 #### Key Features Implementation
 
@@ -182,12 +184,16 @@ Our database architecture is designed to support a personalized food recommendat
 - Optimistic UI updates with rollback on error
 - Local cache for quick access
 - Sync with backend on network availability
+- Naver Map integration: Click scrap items to navigate to restaurant location
+- Scrap category preferences automatically sync with recommendation system
 
 **Recommendation UI**
 - Swipeable card interface
 - Real-time preference filtering
 - Lazy loading for performance
 - Pull-to-refresh for new recommendations
+- Streaming recommendations with progressive loading
+- Naver Map integration: Click menu items to open restaurant location in Naver Map app
 
 ---
 
@@ -214,9 +220,12 @@ Our database architecture is designed to support a personalized food recommendat
 - **Explanation Generator** (`explanation_generator.py`): Generates human-readable recommendation reasons using GPT
 - **RL Scoring** (`rl_scoring.py`): Reinforcement Learning-based scoring with per-user weight vectors
 - **Scoring Strategy** (`scoring_strategy.py`): Strategy pattern for flexible scoring algorithm selection
-- **Unified Embeddings** (`unified_embeddings.py`): Unified pipeline for menu/user embedding generation
-- **Scrap-based Preference Derivation**: Analyzes user's scrapped restaurants to derive preferred categories
-- **Gallery Exploration Analysis**: Computes exploration preference from gallery image category diversity
+- **Unified Embeddings** (`unified_embeddings.py`): Unified pipeline for menu/user embedding generation with batch processing support
+- **Parallel Scoring**: ThreadPoolExecutor-based concurrent menu scoring for improved performance
+- **Batch Embedding Processing**: Batch processing of menu embeddings (batch_size=32) for optimization
+- **Scrap-based Preference Derivation**: Analyzes user's scrapped restaurants to derive preferred categories via `scrap_category_service.py`
+- **Gallery Category Analysis**: Computes category preferences and exploration preference from gallery images via `gallery_category_service.py`
+- **Enhanced Streaming**: Phase 1/Phase 2 split architecture for progressive recommendation delivery
 
 **User Management** (`users/`)
 - Custom User model extending `AbstractUser`
@@ -227,6 +236,8 @@ Our database architecture is designed to support a personalized food recommendat
   - 768-dim embeddings for semantic search
 - `UserScrap` for bookmarked restaurants
 - Service layer pattern for business logic
+- **Gallery Category Service** (`gallery_category_service.py`): Analyzes gallery images to compute category preferences and exploration preference
+- **Scrap Category Service** (`scrap_category_service.py`): Analyzes scraped restaurants to derive category preferences for recommendations
 
 **Restaurant & Menu** (`restaurant/`, `menu/`)
 - `MenuCandidate` staging table for scraped data
@@ -268,7 +279,7 @@ Our database architecture is designed to support a personalized food recommendat
 - `GET /api/v1/restaurants/{id}/` — Get restaurant details
 
 **Recommendation**
-- `POST /api/v1/recommendation/recommend/menu/` — Get menu recommendations
+- `POST /api/v1/recommendation/recommend/menu/` — Get menu recommendations (streaming NDJSON with Phase 1/Phase 2 architecture)
 - `POST /api/v1/recommendation/recommend/place/` — Get restaurant recommendations
 - `GET /api/v1/recommendation/health/` — Health check
 
@@ -358,16 +369,21 @@ Final Score = w1 * TextSimilarity
 ```
 #### Personalization Enhancements
 
-**Scrap-based Category Derivation**
+**Scrap-based Category Derivation** (`scrap_category_service.py`)
 - Analyzes user's scrapped restaurants to extract preferred categories
 - Maps Restaurant → DbRestaurant (via source/external_id) → category_normalized
 - Top-k categories (default k=3) merged with onboarding preferences
+- Category preferences automatically sync with recommendation scoring
+- Service calculates category preference scores based on scrap frequency and recency
 
-**Gallery-based Exploration Preference**
+**Gallery-based Category Preferences** (`gallery_category_service.py`)
+- Analyzes gallery images to compute category preference scores
 - Calculates category diversity entropy from user's gallery images
 - Formula: `exploration_score = 5.0 * (entropy / max_entropy)`
 - Requires minimum 10 images for reliable calculation
 - Overrides onboarding exploration_preference when available
+- Recency-weighted scoring: Recent images (within 90 days) have higher weight
+- Category preferences integrated into recommendation scoring algorithm
 
 **RL Weight Integration**
 - Per-user weight vector from `UserPreference.rl_weight_vector`
@@ -783,17 +799,20 @@ addopts = -v --tb=short
 - Expo development client
 - AWS S3 (dev bucket via AWS Amplify)
 
-### Production Environment (Future)
-- Gunicorn + Nginx
-- Expo Application Services (EAS)
-- AWS S3 (production bucket)
-- CloudFront CDN
+### Production Environment
+The following were deployed in the classroom GPU server:
+- PostgreSQL database
+- Django server
+
+Also, AWS S3 was used for image storage.
 
 ### Monitoring
 - Backend: Django logging + error tracking
 - Frontend: Error boundary + crash reporting
 - Performance: Response time monitoring
 - Usage: Analytics for user behavior
+- Streaming: Real-time recommendation delivery tracking
+- Performance metrics: Parallel scoring execution time, batch embedding processing time
 
 ---
 
