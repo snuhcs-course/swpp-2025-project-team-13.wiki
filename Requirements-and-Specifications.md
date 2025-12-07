@@ -44,6 +44,7 @@
 | 1.5 | 2025-11-16 | Updated to reflect current implementation: PostgreSQL database, ML Kit Image Labeling, enhanced UserGalleryImage model, current API endpoints |
 | 1.6 | 2025-11-30 | Added scrap-based recommendation, RL scoring, NLP intent extraction, explanation generation |
 | 1.7 | 2025-11-30 | Updated to reflect actual implementation: Django session authentication, streaming NDJSON APIs, enhanced gallery features, logout confirmation system, persistent scrap storage |
+| 1.8 | 2025-12-07 | Fixes after iteration 5 added: parallel scoring, batch embeddings, Naver Map integration, EAS production build |
 
 ---
 
@@ -88,18 +89,26 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 - Django Sessions: User authentication (AWS Cognito integration planned)
 - Location API: Distance calculation and mapping
 - Naver Place API: Restaurant data scraping
+- Naver Map: Deep linking for restaurant navigation (nmap:// scheme)
 
 **Recommendation Engine:**
 - Vector Database: ChromaDB for semantic search
 - Embedding Model: jhgan/ko-sbert-sts (Korean sentence transformers)
 - Algorithm: Hybrid scoring (text similarity + popularity + distance + price) with MMR reranking
 - On-device Analysis: TensorFlow Lite for food photo classification
+- Performance: Parallel scoring with ThreadPoolExecutor, batch embedding processing
+- Streaming: Phase 1/Phase 2 architecture for progressive recommendation delivery
 - **Personalization Enhancements:**
-  - Scrap-based Category Derivation: Analyzes user's scrapped restaurants to extract preferred categories
+  - Scrap-based Category Derivation: Analyzes user's scrapped restaurants to extract preferred categories via `scrap_category_service.py`
+  - Gallery Category Preferences: Computes category preference scores from gallery images via `gallery_category_service.py`
   - Gallery-based Exploration: Calculates category diversity entropy from user's food photos
   - RL Scoring: Per-user weight vectors learned from interactions (click, scrap, hide)
   - NLP Intent Extraction: Extracts structured intents from natural language queries
   - Explanation Generation: GPT-based human-readable recommendation reasons in Korean
+- **Performance Optimizations:**
+  - Parallel Menu Scoring: ThreadPoolExecutor-based concurrent scoring for improved response times
+  - Batch Embedding Processing: Batch processing of menu embeddings (batch_size=32) for optimization
+  - Enhanced Streaming: Phase 1/Phase 2 split architecture for progressive recommendation delivery
 
 **Gallery Import & Analysis Flow:**
 1. **Permission Request**: Request photo library access via Expo MediaLibrary with granular permissions
@@ -110,6 +119,8 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 6. **Server-side Analysis**: Server uses CLIP + foodlist.json matching to generate primary label, alternatives, and confidence scores
 7. **Embedding Generation**: Server generates 768-dim embeddings for semantic search using ko-sbert-sts
 8. **Profile Update**: User's food history automatically enriched with AI labels and embeddings for better recommendations
+9. **Category Preference Calculation**: Gallery category service analyzes images to compute category preferences and exploration preference
+10. **Recommendation Integration**: Category preferences automatically integrated into recommendation scoring algorithm
 
 ### 3.2 Data Model
 
@@ -158,7 +169,10 @@ Our database architecture is designed to support a personalized food recommendat
   - Label confidence score (0.0-1.0)
   - Manual edit tracking (label_manually_edited, original_ai_label)
   - 768-dimensional embeddings (ko-sbert-sts) for semantic similarity search
+  - Category preferences automatically computed via `gallery_category_service.py`
 - **UserScrap**: Manages user bookmarks/saves for restaurants
+  - Category preferences automatically computed via `scrap_category_service.py`
+  - Preferences sync with recommendation system
 - **UserInteraction**: Logs user interactions for RL-based recommendation tuning:
   - Interaction types: `scrap`, `click`, `view`, `hide`, `expand`, `allergic_reaction`
   - Reward values for each interaction (+1.0 scrap, +0.5 click, -1.0 hide, etc.)
@@ -382,27 +396,31 @@ This combination provides a recommendation experience that feels personal, adapt
 **Technical Implementation:**
 - The recommendation engine uses a multi-stage pipeline:
   1. **User Profile Generation**: Combines UserPreference data (taste levels, allergies, dislikes, favorite cuisines), UserGalleryImage embeddings (food history), and optional behavior data into a personalized text profile.
-  2. **Scrap-based Category Derivation**: Analyzes user's scrapped restaurants to extract top-k preferred categories from `category_normalized` field.
-  3. **Gallery-based Exploration**: Calculates category diversity entropy from user's gallery images to determine exploration preference (0-5 scale).
-  4. **Query Intent Extraction**: NLP module extracts structured intents from natural language queries:
+  2. **Scrap-based Category Derivation** (`scrap_category_service.py`): Analyzes user's scrapped restaurants to extract top-k preferred categories from `category_normalized` field. Category preferences automatically sync with recommendation scoring.
+  3. **Gallery Category Preferences** (`gallery_category_service.py`): Computes category preference scores from gallery images with recency weighting (90-day decay). Category preferences integrated into recommendation algorithm.
+  4. **Gallery-based Exploration**: Calculates category diversity entropy from user's gallery images to determine exploration preference (0-5 scale).
+  5. **Query Intent Extraction**: NLP module extracts structured intents from natural language queries:
      - Categories (e.g., ['한식', '국밥'])
      - Preferred tastes (e.g., ['매운맛', '얼큰한'])
      - Avoid tastes (e.g., ['느끼한'])
      - Texture preferences (e.g., ['국물'])
-  5. **Vector Search**: ChromaDB searches menu/place embeddings using cosine similarity against the user profile, retrieving top k*2 candidates.
-  6. **Hybrid Scoring & RL Weights**: Strategy pattern applies scoring with per-user RL weight vectors:
+  6. **Vector Search**: ChromaDB searches menu/place embeddings using cosine similarity against the user profile, retrieving top k*2 candidates.
+  7. **Batch Embedding Processing**: Menu embeddings processed in batches (batch_size=32) for optimization.
+  8. **Parallel Scoring**: ThreadPoolExecutor-based concurrent menu scoring for improved performance.
+  9. **Hybrid Scoring & RL Weights**: Strategy pattern applies scoring with per-user RL weight vectors:
      - Text similarity (default 65%)
      - Popularity (default 20%)
      - Distance (default 10%)
      - Price (default 5%)
      - Freshness, query similarity, taste alignment (learned weights)
      - Penalties: Allergen/dislike detection in menu items
-  7. **MMR Reranking**: Maximal Marginal Relevance algorithm ensures diversity by balancing relevance (λ=0.7) and dissimilarity to already selected items.
-  8. **Explanation Generation**: GPT generates human-readable Korean explanations based on MenuReasonFeatures (semantic similarity, category match, taste alignment, etc.)
-  9. **Interaction Logging**: User interactions (click, scrap, hide) are logged to UserInteraction model for RL weight updates.
+  10. **MMR Reranking**: Maximal Marginal Relevance algorithm ensures diversity by balancing relevance (λ=0.7) and dissimilarity to already selected items.
+  11. **Explanation Generation**: GPT generates human-readable Korean explanations based on MenuReasonFeatures (semantic similarity, category match, taste alignment, etc.)
+  12. **Interaction Logging**: User interactions (click, scrap, hide) are logged to UserInteraction model for RL weight updates.
+  13. **Streaming Delivery**: Phase 1 delivers menu recommendations immediately, Phase 2 generates explanations progressively via NDJSON streaming.
 
 - API Endpoints:
-  - `POST /api/v1/recommendation/recommend/menu/`: Returns personalized menu recommendations (streaming NDJSON)
+  - `POST /api/v1/recommendation/recommend/menu/`: Returns personalized menu recommendations (streaming NDJSON with Phase 1/Phase 2 architecture)
   - `POST /api/v1/recommendation/recommend/place/`: Returns personalized restaurant recommendations
   - `GET /api/v1/recommendation/health/`: Health check endpoint
   - `POST /api/v1/interactions/log_click/`: Log menu click interaction
@@ -411,6 +429,8 @@ This combination provides a recommendation experience that feels personal, adapt
 
 - Request requires: `user_location` (lat/lon), optional `query_text`, `max_results` (default 20)
 - Response includes: menu/place details, score (0-1), and human-readable reason for recommendation
+- Streaming: Phase 1 delivers menu recommendations immediately, Phase 2 generates explanations progressively
+- Performance: Parallel scoring and batch embedding processing for faster response times
 
 #### 6.2.4 Food Record & AI-Based Analysis
 
@@ -439,6 +459,7 @@ This combination provides a recommendation experience that feels personal, adapt
 - Classification errors are logged but do not halt the batch process; failed images are skipped.
 - The imported food history is immediately available to the recommendation engine for personalized suggestions.
 - **Gallery category diversity is calculated using entropy formula to derive exploration_preference (0-5 scale).**
+- **Gallery category preferences are automatically computed via `gallery_category_service.py` and integrated into recommendation scoring.**
 - Gallery import includes real-time progress tracking with photo count updates.
 - Permission management provides graceful UX for denied access scenarios.
 - Batch processing handles up to 100+ images concurrently with progress feedback.
@@ -479,20 +500,20 @@ We will use 5 following user stories for the user acceptance test:
 
 | Category | Description |
 |-----------|--------------|
-| **Performance** | Streaming recommendations deliver first results within 1 second, complete results within 3 seconds on average. |
-| **Mobile Experience** | Full-screen card interface optimized for mobile interaction patterns. Progressive loading with smooth animations. |
-| **Session Management** | Scraped menu persistence across logout/login cycles. Smart data clearing preserves user scraps while clearing sensitive data. |
-| **AI Performance** | Food photo classification completed within 2 seconds per image using on-device ML Kit with TensorFlow Lite model. Vector similarity search (768-dim embeddings) returns results within 500ms using ChromaDB with HNSW indexing. Gallery import processes up to 100 images concurrently. NLP intent extraction completes within 200ms. |
-| **Recommendation Quality** | Hybrid scoring combines 7 factors with RL-optimized weights. MMR reranking ensures diversity (λ=0.7). Explanations generated for each recommendation. |
-| **Scalability** | Backend supports 1000+ concurrent users via AWS EC2 and load balancing. |
-| **Reliability** | Service uptime maintained above 99%. |
-| **Usability** | Main functions accessible within 2 taps. Natural language search available. |
-| **Security** | HTTPS communication, JWT authentication, encrypted DB storage. |
+| **Performance** | Streaming recommendations deliver first results within 4-5 seconds via Phase 1, complete results within 10-15 seconds on average. Parallel scoring and batch embedding processing improve response times. |
+| **Mobile Experience** | Full-screen card interface optimized for mobile interaction patterns. Progressive loading with smooth animations. Loading indicators provide user feedback. |
+| **Session Management** | Scraped menu persistence across logout/login cycles. Smart data clearing preserves user scraps while clearing sensitive data. Exit confirmation modal for app termination. |
+| **AI Performance** | Food photo classification completed within 3-5 seconds per image using on-device ML Kit with TensorFlow Lite model. Vector similarity search (768-dim embeddings) returns results within 1-2 seconds using ChromaDB. Gallery import processes images in batches. NLP intent extraction completes within 500ms. Batch embedding processing (batch_size=32) optimizes menu embedding generation. |
+| **Recommendation Quality** | Hybrid scoring combines 7 factors with RL-optimized weights. MMR reranking ensures diversity (λ=0.7). Explanations generated for each recommendation. Gallery and scrap category preferences automatically integrated into scoring. |
+| **Scalability** | Backend designed to handle multiple concurrent users. Performance optimizations (parallel scoring, batch processing) support reasonable load. |
+| **Reliability** | System designed for stable operation during development and testing phases. Error handling and graceful degradation implemented. |
+| **Usability** | Main functions accessible within 2-3 taps. Natural language search available. |
+| **Security** | HTTPS communication, Django session-based authentication, secure password hashing. |
 | **Data Privacy** | Gallery photos processed locally on device. Only embeddings and metadata sent to server. |
 | **Maintainability** | Modular code architecture by domain (auth, feed, recommendation). Strategy pattern for scoring algorithms. |
-| **Portability** | Compatible with Android. |
-| **Offline Support** | Core browsing and profile features work without internet connection. |
-| **Testing** | Backend test coverage maintained above 80%. Comprehensive unit and integration tests for all critical paths. |
+| **Portability** | Compatible with Android. EAS production builds configured for Android deployment. |
+| **Offline Support** | Basic profile viewing works with cached data. Full functionality requires internet connection. |
+| **Testing** | Backend test coverage maintained above 80%. Comprehensive unit and integration tests for critical paths. |
 | **Personalization** | RL weight vectors adapt to user behavior over time. Recommendations improve with usage. |
 
 ---
@@ -540,10 +561,11 @@ Foodigram uses a **2-tab bottom navigation** after login:
 - Top: context summary with location status
 - **Search bar: Natural language query input with modal interface (e.g., "얼큰한 순대국밥")**
 - **Main: Full-screen card interface with streaming recommendations**
-- **Loading: Progressive result display as data streams in**
+- **Loading: Progressive result display as data streams in with enhanced loading spinners**
 - Buttons: "Filter," "Regenerate"  
 - Gesture: swipe to skip (logged as "hide"), tap for details (logged as "click")
 - **Scrap button with toast notification feedback**
+- **Menu items clickable to open restaurant location in Naver Map**
 
 #### Profile Tab  
 - Profile picture, username, short bio  
@@ -578,6 +600,7 @@ Foodigram uses a **2-tab bottom navigation** after login:
 - **Category badges sized appropriately for mobile interface**
 - Quick actions: Remove from scraps, View details
 - **Persistent storage across app sessions and logout cycles**
+- **Menu items clickable to open restaurant location in Naver Map**
 - Empty state with prompt to explore recommendations
 
 ---
