@@ -144,7 +144,7 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 #### 3.2.3 DB Model
 
 **E-R Diagram**
-![Untitled](https://github.com/user-attachments/assets/247d90a1-dce4-4270-8f37-1782f549a089)
+<img width="1639" height="1376" alt="a" src="https://github.com/user-attachments/assets/c173a918-bdc0-46b0-9fec-bca721d2dfc4" />
 
 **Database Schema Overview**
 
