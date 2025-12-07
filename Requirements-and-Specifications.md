@@ -144,7 +144,7 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 #### 3.2.3 DB Model
 
 **E-R Diagram**
-![Untitled diagram-2025-12-07-132536](https://github.com/user-attachments/assets/3f406ff8-e519-4684-bfd2-45d3a16d3291)
+![graphviz](https://github.com/user-attachments/assets/8bd86a34-bed2-4eb6-a73c-c131385161b3)
 
 **Database Schema Overview**
 
@@ -944,6 +944,5 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 ---
 
 ### 9.4 Diagram
-![graphviz](https://github.com/user-attachments/assets/8bd86a34-bed2-4eb6-a73c-c131385161b3)
 
 ---
