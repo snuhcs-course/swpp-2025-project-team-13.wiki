@@ -944,5 +944,5 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 ---
 
 ### 9.4 Diagram
-
+![alt](https://github.com/user-attachments/assets/dacefe02-ff49-45d9-ae8f-fbd6d4f79ba5)
 ---
