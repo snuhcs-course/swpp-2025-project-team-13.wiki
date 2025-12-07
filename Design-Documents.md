@@ -554,24 +554,91 @@ Where:
 
 ### 3.1 Unit and Integration Testing
 
+---
+
 ### 3.1.1 Frontend Testing Plan
 
 **Testing Framework**
-- Jest for unit testing
-- React Native Testing Library for component testing
+- **Jest** (v29.2.1) for unit testing
+- **React Native Testing Library** for component testing
+- **MobX State Tree** test utilities for store testing
 
 **Test Coverage Goals**
 - Unit tests: > 70%
 - Integration tests: > 50%
 
-**Test Cases**
+**How to Run**
+```bash
+cd app
+npm run test:coverage
+```
+
+---
+
+#### Test Structure
+
+```
+app/
+├── app/
+│   ├── __tests__/
+│   │   └── integration/                    # Integration tests
+│   │       ├── auth-routing.integration.test.tsx
+│   │       ├── foodigram-recommendations.integration.test.tsx
+│   │       ├── gallery-upload.integration.test.tsx
+│   │       ├── login-flow.integration.test.tsx
+│   │       ├── navigation-tabs.integration.test.tsx
+│   │       ├── onboarding-flow.integration.test.tsx
+│   │       ├── profile-settings.integration.test.tsx
+│   │       ├── scrap-management.integration.test.tsx
+│   │       └── signup-flow.integration.test.tsx
+│   ├── models/
+│   │   ├── FoodHistoryStore.test.ts        # Store unit tests
+│   │   ├── MenuScrapStore.test.ts
+│   │   ├── RootStore.test.ts
+│   │   └── helpers/
+│   │       ├── getRootStore.test.ts
+│   │       ├── setupRootStore.test.ts
+│   │       ├── useStores.test.tsx
+│   │       └── withSetPropAction.test.ts
+│   ├── screens/
+│   │   ├── FoodigramScreen.test.tsx        # Screen unit tests
+│   │   ├── LoginScreen.test.tsx
+│   │   ├── OnboardingScreen.test.tsx
+│   │   ├── ProfileScreen.test.tsx
+│   │   ├── ScrapScreen.test.tsx
+│   │   ├── SignUpScreen.test.tsx
+│   │   └── WelcomeScreen.test.tsx
+│   └── services/
+│       ├── api/
+│       │   ├── api.test.ts
+│       │   └── apiProblem.test.ts
+│       └── registration/
+│           └── UserAuthFacade.test.ts
+└── test/
+    ├── setup.ts                            # Jest setup
+    └── i18n.test.ts
+```
+
+---
+
+#### Frontend Test Cases
+
+**Authentication Flow**
+- ✓ Login screen renders correctly
+- ✓ Login validation (empty fields, invalid credentials)
+- ✓ Login success navigation to Foodigram
+- ✓ SignUp screen renders correctly
+- ✓ SignUp validation (password mismatch, existing user)
+- ✓ Logout clears user data and navigates to Welcome
+- ✓ Auth routing (protected routes redirect to Login)
 
 **Onboarding Flow**
 - ✓ Step navigation (forward/backward)
-- ✓ Data validation (taste levels 0–10)
+- ✓ Data validation (taste levels 0–5)
 - ✓ Skip functionality
 - ✓ API submission success/failure
 - ✓ Error handling and retry
+- ✓ Preference persistence after completion
 
 **Gallery Integration**
 - ✓ Permission request flow (granular permissions)
@@ -580,75 +647,185 @@ Where:
 - ✓ Upload failure recovery
 - ✓ Image display in profile with AI labels
 - ✓ Label editing functionality
+- ✓ Image deletion
 
 **Scrap Functionality**
 - ✓ Toggle scrap on/off
 - ✓ Optimistic UI updates
 - ✓ Sync with backend
-- ✓ Conflict resolution
+- ✓ Scrap list display
+- ✓ Remove scrap from list
+- ✓ Persistence across sessions
 
 **Recommendation UI**
-- ✓ Card rendering
-- ✓ Swipe gestures
+- ✓ Card rendering with menu info
+- ✓ Swipe gestures (scrap/dismiss)
 - ✓ Refresh functionality
-- ✓ Filter application
+- ✓ Natural language search
+- ✓ Loading states
+- ✓ Error handling
 
-**Testing Result**
+**Navigation**
+- ✓ Bottom tab navigation (Foodigram, Scrap, Profile)
+- ✓ Screen transitions
+- ✓ Back button handling
+- ✓ Exit confirmation modal
 
-<img width="1136" height="816" alt="image" src="https://github.com/user-attachments/assets/018171db-0949-4a64-b3d4-2b90bd13619e" />
-<img width="1119" height="904" alt="image" src="https://github.com/user-attachments/assets/c1885b88-a2cc-4b52-8601-0c3505e0fdae" />
+---
+
+#### Frontend Testing Result
+
+<img width="1136" height="816" alt="Frontend Unit Tests" src="https://github.com/user-attachments/assets/018171db-0949-4a64-b3d4-2b90bd13619e" />
+
+<img width="1119" height="904" alt="Frontend Coverage" src="https://github.com/user-attachments/assets/c1885b88-a2cc-4b52-8601-0c3505e0fdae" />
 
 ---
 
 ### 3.1.2 Backend Testing Plan
 
 **Testing Framework**
-- Django `TestCase` for unit tests
-- DRF `APITestCase` for API tests
-- `pytest` for advanced testing
+- **pytest** with `pytest-django` for test execution
+- **Django TestCase** / **TransactionTestCase** for database tests
+- **DRF APIClient** for API endpoint testing
 
 **Test Coverage Goals**
 - Models: > 80%
 - Views/API: > 70%
 - Services: > 80%
 
-**Test Cases**
+**How to Run**
+```bash
+cd server
+python manage.py test tests --settings=config.settings_test
+coverage report
+```
 
-**Authentication**
-- ✓ User registration
-- ✓ Login/logout
-- ✓ Session management
-- ✓ Permission checks
+---
 
-**Onboarding API**
-- ✓ Preference creation
-- ✓ Preference update
-- ✓ Data validation
-- ✓ Missing fields handling
+#### Test Structure
 
-**Recommendation System**
-- ✓ Vector embedding generation (user profiles, menus, gallery images)
-- ✓ Similarity search accuracy (ChromaDB)
-- ✓ Hybrid scoring calculation (text similarity, popularity, distance, price, penalties)
-- ✓ MMR reranking diversity (λ=0.7)
-- ✓ Cache hit/miss behavior (EmbeddingCache model)
-- ✓ User profile generation from preferences and gallery
+```
+server/
+├── tests/
+│   ├── __init__.py
+│   └── integration/
+│       ├── __init__.py
+│       ├── conftest.py                     # Shared fixtures
+│       ├── test_auth_flow.py               # Authentication tests
+│       ├── test_onboarding_flow.py         # Onboarding tests
+│       ├── test_scrap_management.py        # Scrap tests
+│       └── test_gallery_management.py      # Gallery tests
+├── pytest.ini                              # Pytest configuration
+└── config/
+    └── settings_test.py                    # Test-specific settings
+```
 
-**Scrap API**
+---
+
+#### Backend Test Configuration
+
+**pytest.ini**
+```ini
+[pytest]
+DJANGO_SETTINGS_MODULE = config.settings_test
+python_files = test_*.py
+python_classes = *Test *Tests
+python_functions = test_*
+testpaths = tests
+addopts = -v --tb=short
+filterwarnings =
+    ignore::DeprecationWarning
+    ignore::PendingDeprecationWarning
+```
+
+**Test Settings** (`config/settings_test.py`)
+- SQLite database for fast test execution
+- Migration bypass for speed
+- MD5 password hasher for performance
+- Session-based authentication
+- Mock AWS credentials
+
+---
+
+#### Backend Integration Test Suites
+
+| No. | Test Suite File | Description | Test Count |
+|-----|-----------------|-------------|------------|
+| 1 | `test_auth_flow.py` | Authentication lifecycle | 13 |
+| 2 | `test_onboarding_flow.py` | User preference onboarding | 21 |
+| 3 | `test_scrap_management.py` | Menu scrap/bookmark | 15 |
+| 4 | `test_gallery_management.py` | Gallery image management | 13 |
+| **Total** | | | **68** |
+
+---
+
+#### Backend Test Cases
+
+**Authentication (`test_auth_flow.py`)**
+- ✓ User registration with validation
+- ✓ Login/logout flow
+- ✓ Session persistence across requests
+- ✓ Account deletion with password confirmation
+- ✓ Password validation (minimum length)
+- ✓ Duplicate username prevention
+- ✓ User info retrieval (`/api/v1/me/`)
+
+**Onboarding API (`test_onboarding_flow.py`)**
+- ✓ Taste preference creation (spicy/sweet/salty levels)
+- ✓ Exploration preference setting (0-5 scale)
+- ✓ Allergy selection (none/single/multiple)
+- ✓ Disliked ingredients selection
+- ✓ Favorite cuisines selection
+- ✓ Preference update (back button scenario)
+- ✓ Preference retrieval
+- ✓ Authentication requirement
+
+**Scrap API (`test_scrap_management.py`)**
+- ✓ Empty scrap list state
 - ✓ Create scrap
-- ✓ Delete scrap
+- ✓ Delete scrap (X button)
 - ✓ Toggle functionality
 - ✓ Duplicate prevention
+- ✓ Persistence after logout/login
+- ✓ User isolation (can't see others' scraps)
+- ✓ Remote sync for cross-device
 
-**Restaurant Data Import**
-- ✓ JSON parsing
-- ✓ `MenuCandidate` creation
-- ✓ Menu normalization
-- ✓ Embedding generation
+**Gallery API (`test_gallery_management.py`)**
+- ✓ Food image import to gallery
+- ✓ Image list display
+- ✓ Category/label modification
+- ✓ Food name search
+- ✓ Image deletion (single/multiple)
+- ✓ User isolation
+- ✓ Authentication requirement
 
-**Testing Result**
+---
 
-<img width="642" height="878" alt="image" src="https://github.com/user-attachments/assets/a984c2e1-33df-4c4d-91cc-78e6880b209f" />
+#### UAT Coverage Mapping
+
+| UAT Scenario | Backend Test Coverage |
+|--------------|----------------------|
+| Onboarding Steps 5-16 | `test_onboarding_flow.py` - All taste/allergy/cuisine preferences |
+| Integrating Album Image Steps 1-12 | `test_gallery_management.py` - Import, category, search, delete |
+| Menu Scraping Steps 1-5 | `test_scrap_management.py` - Empty state, list, remove, toggle, persistence |
+| Authentication (implicit) | `test_auth_flow.py` - Register, login, logout, delete |
+
+---
+
+#### Backend Testing Result
+
+```
+Found 68 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+....................................................................
+----------------------------------------------------------------------
+Ran 68 tests in 0.808s
+
+OK
+```
+
+<img width="642" height="878" alt="Backend Tests" src="https://github.com/user-attachments/assets/a984c2e1-33df-4c4d-91cc-78e6880b209f" />
 
 ---
 
