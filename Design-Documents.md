@@ -34,6 +34,7 @@
 | Rev 1.1 | 2025-10-19 | Updated DB model |
 | Rev 1.2 | 2025-11-16 | Add server side AI image processing |
 | Rev 1.3 | 2025-11-30 | Add scrap-based recommendation, RL scoring, NLP intent extraction |
+| Rev 1.4 | 2025-12-07 | Add unit and integration test documentation |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -153,7 +154,7 @@ Our database architecture is designed to support a personalized food recommendat
 - **Framework**: React Native with Expo (~51.0.8)
 - **Language**: TypeScript (~5.3.3)
 - **State Management**: MobX State Tree (5.3.0)
-- **Navigation**: React Navigation v6
+- **Navigation**: React Navigation v6 (Native Stack Navigator with custom bottom tabs UI)
 - **UI Components**: Custom component library with theme system
 - **HTTP Client**: Apisauce (3.0.1) — wrapper around Axios
 - **Image Processing**: ML Kit Image Labeling (@infinitered/react-native-mlkit-image-labeling) for on-device food/non-food classification
@@ -245,8 +246,6 @@ Our database architecture is designed to support a personalized food recommendat
 - `GET /api/v1/me/` — Get current user profile
 - `GET /api/v1/users/` — List users
 - `GET /api/v1/users/{id}/` — Get user details
-- `GET /api/v1/suggestions/` — Get user suggestions (for follow)
-- `POST /api/v1/follows/` — Follow/unfollow users
 
 **Onboarding**
 - `GET /api/v1/onboarding/` — Retrieve user preferences
@@ -492,12 +491,10 @@ Where:
 **Testing Framework**
 - Jest for unit testing
 - React Native Testing Library for component testing
-- Maestro for E2E testing
 
 **Test Coverage Goals**
 - Unit tests: > 70%
 - Integration tests: > 50%
-- E2E tests: Critical user flows
 
 **Test Cases**
 
