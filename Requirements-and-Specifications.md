@@ -126,7 +126,7 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 
 #### 3.2.1 Core Entities
 
-- **User Management**: User, Profile, UserPreference, UserGalleryImage, UserScrap, UserInteraction, RLWeightHistory
+- **User Management**: User, Profile, UserPreference, UserGalleryImage, UserScrap, UserRemoteScrap, UserInteraction, RLWeightHistory, Follow
 - **Restaurant & Menu**: Restaurant, Menu, MenuCandidate, RestaurantMenu
 - **Recommendation**: RecommendationResult, RecommendationRanking, EmbeddingCache, MenuReasonFeatures, MenuExternalMapping, RestaurantExternalMapping
 
@@ -172,6 +172,17 @@ Our database architecture is designed to support a personalized food recommendat
 - **UserScrap**: Manages user bookmarks/saves for restaurants
   - Category preferences automatically computed via `scrap_category_service.py`
   - Preferences sync with recommendation system
+  - Unique constraint: one user can only scrap same restaurant once
+- **UserRemoteScrap**: Stores complete scrap data for remote sync (cross-device restoration)
+  - Contains complete menu data (menu_id, menu_name, place_name, price, category, location, rating, review_count, image_url, coordinates)
+  - Tracks original scrap time (`scrapped_at`) and sync time (`synced_at`)
+  - Unique constraint: one user can only have one scrap per menu_id
+  - Used for cross-device scrap synchronization via AWS storage
+- **Follow**: Manages follow relationships between users
+  - Self-referential many-to-many relationship (users can follow other users)
+  - Status field: "requested" or "accepted"
+  - Unique constraint: prevents duplicate follow relationships
+  - Check constraint: prevents users from following themselves
 - **UserInteraction**: Logs user interactions for RL-based recommendation tuning:
   - Interaction types: `scrap`, `click`, `view`, `hide`, `expand`, `allergic_reaction`
   - Reward values for each interaction (+1.0 scrap, +0.5 click, -1.0 hide, etc.)
@@ -202,7 +213,32 @@ Our database architecture is designed to support a personalized food recommendat
 - **MenuExternalMapping**: Junction table linking Django Menu IDs to external PostgreSQL UUIDs
 - **RestaurantExternalMapping**: Junction table linking Django Restaurant IDs to external PostgreSQL UUIDs
 
-**4. Key Design Decisions**
+**4. External Database Domain**
+
+- **DbRestaurant**: Restaurant model from external PostgreSQL database
+  - UUID primary key (not Django auto-increment)
+  - External ID tracking (`external_id`)
+  - Rich location data (address, road_address, group1/2/3 for hierarchical location)
+  - PostGIS geometry field (`geom`) for spatial queries
+  - Category information (`category`, `category_code`, `category_code_list`, `category_normalized`)
+  - Rating and review data (`avg_rating`, `review_count`)
+  - Image arrays (`place_images`)
+  - Embedding vectors for semantic search (`embedding_vector`)
+  - Menu inference (`inferred_menu`)
+  - Timestamps (`created_at`, `updated_at`)
+- **DbMenu**: Menu model from external PostgreSQL database
+  - UUID primary key linked to DbRestaurant
+  - External ID tracking (`external_id`)
+  - Price, description, images array
+  - Taste profile and allergen info as JSON
+  - Embedding vectors for semantic search (`embedding_vector`)
+  - Recommendation flag (`recommend`)
+  - Index within restaurant (`index_in_rest`)
+  - Cleaned name field (`name_clean`)
+  - Timestamps (`created_at`, `updated_at`)
+- **External Mapping**: MenuExternalMapping and RestaurantExternalMapping link Django models to external UUIDs for data synchronization
+
+**5. Key Design Decisions**
 
 - **Vector Embeddings**: JSON fields store high-dimensional vectors for semantic similarity search using ChromaDB and Korean sentence transformers
 - **Flexible Schema**: JSON fields for preferences, embeddings, and recommendation contexts allow for easy iteration without schema migrations
@@ -672,6 +708,40 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 - **Indexes:** Composite index on (user_id, restaurant_id)
 - **Usage:** Scraps are analyzed to derive preferred categories for recommendations
 
+#### **UserRemoteScrap**
+- Stores complete scrap data for remote sync (cross-device restoration)
+  - `menu_id`: External menu ID (string)
+  - `menu_name`: Name of the menu item
+  - `place_name`: Name of the restaurant
+  - `price`: Menu price (nullable)
+  - `category`: Food category
+  - `location`: Location string
+  - `rating`: Restaurant rating (nullable)
+  - `review_count`: Number of reviews (nullable)
+  - `image_url`: Menu image URL
+  - `coordinates`: JSON array of [latitude, longitude]
+  - `scrapped_at`: Original scrap time from client
+  - `synced_at`: When synced to remote server
+- **Relations:** Many-to-one with User
+- **Constraints:** Unique constraint on (user_id, menu_id)
+- **Indexes:** 
+  - Composite index on (user_id, synced_at)
+  - Composite index on (user_id, menu_id)
+- **Usage:** Enables cross-device scrap synchronization via AWS storage
+
+#### **Follow**
+- Manages follow relationships between users (social feature)
+  - `follower`: ForeignKey to User (the user who follows)
+  - `following`: ForeignKey to User (the user being followed)
+  - `status`: TextChoices enum ("requested" or "accepted")
+  - `created_at`: Timestamp when follow relationship was created
+- **Relations:** Many-to-one with User (self-referential, two foreign keys)
+- **Constraints:** 
+  - Unique constraint on (follower_id, following_id) to prevent duplicate follows
+  - Check constraint to prevent users from following themselves
+- **Indexes:** Composite index on (follower_id, following_id, status)
+- **Usage:** Enables social features where users can follow each other
+
 #### **UserInteraction**
 - **NEW:** Logs user interactions for RL-based recommendation tuning
   - `user`: ForeignKey to User
@@ -812,6 +882,49 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 - **Constraints:** Unique on external_uuid
 - **Indexes:** Index on external_uuid
 
+#### **DbRestaurant**
+- External PostgreSQL database restaurant model (separate from Django Restaurant)
+  - `id`: UUID primary key (not Django auto-increment)
+  - `external_id`: Unique external identifier
+  - `name`: Restaurant name (text field)
+  - `category`: Restaurant category
+  - `phone`: Contact phone number
+  - `address`: Full address
+  - `road_address`: Road-based address
+  - `group1`, `group2`, `group3`: Hierarchical location grouping
+  - `category_code`: Category code
+  - `category_code_list`: Array of category codes
+  - `geom`: PostGIS geometry field (stored as text in Django)
+  - `place_images`: Array of image URLs
+  - `avg_rating`: Average rating (decimal)
+  - `review_count`: Number of reviews
+  - `category_normalized`: Normalized category name
+  - `meaningful_name`: Boolean flag
+  - `inferred_menu`: Inferred menu information
+  - `embedding_vector`: Array of floats for semantic search
+  - `created_at`, `updated_at`: Timestamps
+- **Relations:** One-to-many with DbMenu
+- **Usage:** Represents restaurant data from external PostgreSQL database
+
+#### **DbMenu**
+- External PostgreSQL database menu model (separate from Django Menu)
+  - `id`: UUID primary key (not Django auto-increment)
+  - `external_id`: External identifier
+  - `name`: Menu name (text field)
+  - `price`: Menu price (integer)
+  - `description`: Menu description
+  - `images`: Array of image URLs
+  - `recommend`: Boolean recommendation flag
+  - `index_in_rest`: Index within restaurant
+  - `name_clean`: Cleaned menu name
+  - `taste_profile`: JSON taste profile data
+  - `allergen_info`: JSON allergen information
+  - `embedding_vector`: Array of floats for semantic search
+  - `restaurant_id`: ForeignKey to DbRestaurant (UUID)
+  - `created_at`, `updated_at`: Timestamps
+- **Relations:** Many-to-one with DbRestaurant
+- **Usage:** Represents menu data from external PostgreSQL database
+
 ---
 
 ### 9.3 Integration Summary
@@ -819,13 +932,14 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
 | Functionality | Involved Classes | Description |
 |----------------|------------------|--------------|
 | **Recommendation System** | `RecommendationResult`, `UserPreference`, `UserGalleryImage`, `EmbeddingCache`, `Menu`, `Restaurant`, `MenuReasonFeatures`, `UserInteraction` | Generates personalized suggestions using vector embeddings, user preferences, gallery analysis, RL weights, and interaction history. |
-| **Profile View** | `Profile`, `UserPreference`, `UserScrap`, `Record` | Combines user info, preferences, and activity history. |
+| **Profile View** | `Profile`, `UserPreference`, `UserScrap`, `UserRemoteScrap`, `Record` | Combines user info, preferences, and activity history. |
 | **Record Management** | `Record`, `Photo`, `UserGalleryImage` | Manages uploaded meal history and visual data. |
 | **Gallery Analysis** | `UserGalleryImage`, `EmbeddingCache` | AI-powered food photo analysis and embedding generation. |
 | **Restaurant Discovery** | `Restaurant`, `Menu`, `MenuCandidate`, `RestaurantMenu` | Structured data for restaurant and menu information. |
 | **Explainable Recommendations** | `MenuReasonFeatures`, `UserPreference` | Stores reason features and generates GPT explanations. |
 | **RL-based Personalization** | `UserInteraction`, `RLWeightHistory`, `UserPreference` | Logs interactions, tracks weight history, stores learned weights. |
-| **External Data Sync** | `MenuExternalMapping`, `RestaurantExternalMapping` | Links internal IDs to external PostgreSQL UUIDs. |
+| **External Data Sync** | `MenuExternalMapping`, `RestaurantExternalMapping`, `DbRestaurant`, `DbMenu` | Links internal IDs to external PostgreSQL UUIDs and manages external database models. |
+| **Cross-Device Sync** | `UserRemoteScrap` | Enables scrap data synchronization across devices via AWS storage. |
 
 ---
 
