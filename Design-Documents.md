@@ -140,7 +140,7 @@ This layered structure — **View → Service → Model** — promotes clean sep
 ## 2.2.3 DB Model
 
 ### E-R Diagram
-<img width="1639" height="1376" alt="a" src="https://github.com/user-attachments/assets/a02242db-d2eb-4e0b-8a05-68c809f6167b" />
+<img alt="a" src="https://github.com/user-attachments/assets/a02242db-d2eb-4e0b-8a05-68c809f6167b" />
 
 ### Database Schema Overview
 
