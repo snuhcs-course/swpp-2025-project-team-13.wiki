@@ -34,7 +34,7 @@
 | Rev 1.1 | 2025-10-19 | Updated DB model |
 | Rev 1.2 | 2025-11-16 | Add server side AI image processing |
 | Rev 1.3 | 2025-11-30 | Add scrap-based recommendation, RL scoring, NLP intent extraction |
-| Rev 1.4 | 2025-12-07 | Add Naver Map integration, unit and integration test documentation |
+| Rev 1.4 | 2025-12-07 | Add Naver Map integration, image-based recommendation, unit and integration test documentation |
 
 # 2. System Design
 ## 2.1 System Architecture
@@ -102,8 +102,6 @@ At the presentation layer, each ViewSet defines endpoints for RESTful communicat
 The **Service layer** orchestrates data retrieval and processing across various domains:
 
 - **CLIP Image Analysis Service**: Processes uploaded food images using OpenAI CLIP models combined with `foodlist.json` to generate accurate Korean food labels with confidence scores and alternative suggestions.
-
-- **ChromaDB Vector Search**: Semantic search engine storing menu embeddings for natural language query matching (e.g., "오늘 매운 거 먹고 싶어").
 
 - **OpenAI Recommendation Reasoning**: Generates personalized Korean explanations for why each menu item is recommended based on user preferences, query context, and menu characteristics.
 
@@ -218,7 +216,7 @@ Our database architecture is designed to support a personalized food recommendat
 #### Key Features Implementation
 
 **Onboarding System**
-- 4-step preference collection funnel (taste levels, allergies, dislikes, favorite cuisines)
+- 5-step preference collection funnel (taste levels, allergies, dislikes, favorite cuisines, exprloration)
 - Progress indicator with skip option
 - Local validation before API submission
 - Automatic profile creation upon completion
@@ -254,7 +252,6 @@ Our database architecture is designed to support a personalized food recommendat
 #### Technology Stack
 - **Framework**: Django 5.2.6+ with Django REST Framework
 - **Database**: PostgreSQL (with Docker setup for local development)
-- **Vector Database**: ChromaDB for semantic search
 - **Embeddings**: SentenceTransformers (`jhgan/ko-sbert-sts`) for Korean text
 - **Image Analysis**: CLIP models + foodlist.json matching for food labeling
 - **Package Management**: UV for dependency management
