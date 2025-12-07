@@ -530,7 +530,8 @@ Where:
 
 **Testing Result**
 
-<img width="833" height="601" alt="image" src="https://github.com/user-attachments/assets/72d64c4e-289d-46de-8945-5906bbcbc881" />
+<img width="1136" height="816" alt="image" src="https://github.com/user-attachments/assets/018171db-0949-4a64-b3d4-2b90bd13619e" />
+<img width="1119" height="904" alt="image" src="https://github.com/user-attachments/assets/c1885b88-a2cc-4b52-8601-0c3505e0fdae" />
 
 ---
 
@@ -582,7 +583,7 @@ Where:
 
 **Testing Result**
 
-<img width="617" height="737" alt="KakaoTalk_Photo_2025-11-02-23-09-11" src="https://github.com/user-attachments/assets/29c9c626-008a-4d24-8f7d-0a1512417cba" />
+<img width="642" height="878" alt="image" src="https://github.com/user-attachments/assets/a984c2e1-33df-4c4d-91cc-78e6880b209f" />
 
 ---
 
