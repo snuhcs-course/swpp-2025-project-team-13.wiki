@@ -62,7 +62,7 @@ Each screen (such as Home, Feed, and Profile) is connected to corresponding stor
 
 This modular separation between the UI layer, state management, and API layer ensures high maintainability and scalability. Furthermore, the dependency flow — from components to stores and finally to API service modules — enforces unidirectional data flow, improving predictability and debugging efficiency.
 
-![alt](https://github.com/user-attachments/assets/1f4b4f18-8ec0-4f52-9cb5-d7032a7c603d)
+![alt](https://github.com/user-attachments/assets/b29d5b7e-63cd-4930-ba57-bf8179d0a8e2)
 
 ### 2.2.2 Backend Class Diagram
 
@@ -85,7 +85,8 @@ Each model encapsulates relevant fields and behaviors (e.g., User.set_password()
 
 This layered structure — View → Service → Model — promotes clean separation of concerns, making the system easy to extend and maintain. AI integration, location-based features, and personalized recommendation pipelines are all managed cohesively within this architecture.
 
-![alt](https://github.com/user-attachments/assets/7ea026d5-45b2-4abe-8203-71da088e439b)
+
+![alt](https://github.com/user-attachments/assets/a78d37f5-e388-4a23-870a-268d1f5af811)
 
 ## 2.2.3 DB Model
 
