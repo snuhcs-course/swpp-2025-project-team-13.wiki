@@ -615,6 +615,112 @@ Test Suites: 9 passed, 9 total
 Tests:       76 passed, 76 total
 ```
 
+---
+
+## 3.1.4 Backend Integration Tests
+
+The backend has 4 integration test suites located in `server/tests/integration/`.
+
+| No. | Test Suite File | Description | Key Features Tested |
+|-----|-----------------|-------------|---------------------|
+| 1 | `test_auth_flow.py` | Tests complete authentication lifecycle. | • User registration with validation<br>• Login/logout flow<br>• Session persistence<br>• Account deletion<br>• Password validation<br>• Duplicate username prevention |
+| 2 | `test_onboarding_flow.py` | Tests user preference onboarding (UAT Steps 5-16). | • Taste preferences (sweet/spicy/salty levels)<br>• Exploration preference setting<br>• Allergy selection (single/multiple)<br>• Disliked ingredients selection<br>• Favorite cuisines selection<br>• Preference update (back button scenario)<br>• Authentication requirement |
+| 3 | `test_scrap_management.py` | Tests restaurant scrap/bookmark functionality (UAT Menu Scraping). | • Empty scrap list state<br>• Scrap list display<br>• Remove scrap (X button)<br>• Toggle scrap from recommendation<br>• Scrap persistence after logout/login<br>• User isolation (can't see others' scraps)<br>• Remote scrap sync for app reinstall |
+| 4 | `test_gallery_management.py` | Tests gallery image integration (UAT Integrating Album Image). | • Food image import to gallery<br>• Image list display<br>• Category/label modification<br>• Food name search<br>• Image deletion<br>• User isolation<br>• Authentication requirement |
+
+### Test Classes Summary
+
+#### 1. Authentication Flow (`test_auth_flow.py`)
+
+| Test Class | Test Count | Description |
+|------------|------------|-------------|
+| `AuthenticationFlowIntegrationTest` | 1 | Complete auth cycle: register → logout → login → me → logout → delete |
+| `RegisterValidationIntegrationTest` | 3 | Registration validation (missing fields, short password, duplicate username) |
+| `LoginValidationIntegrationTest` | 3 | Login validation (wrong password, nonexistent user, success) |
+| `DeleteAccountIntegrationTest` | 3 | Account deletion (wrong password, not authenticated, success) |
+| `SessionPersistenceIntegrationTest` | 1 | Session maintains across multiple API calls |
+| `UserMeEndpointIntegrationTest` | 2 | User info retrieval (authenticated/not authenticated) |
+
+#### 2. Onboarding Flow (`test_onboarding_flow.py`)
+
+| Test Class | Test Count | Description |
+|------------|------------|-------------|
+| `OnboardingTastePreferenceIntegrationTest` | 5 | Complete taste preference flow, individual taste settings |
+| `OnboardingAllergyIntegrationTest` | 3 | Allergy settings (none, single, multiple) |
+| `OnboardingDislikedIngredientsIntegrationTest` | 3 | Disliked ingredients settings |
+| `OnboardingFavoriteCuisinesIntegrationTest` | 2 | Favorite cuisines settings |
+| `OnboardingPreferenceUpdateIntegrationTest` | 4 | Preference modification (back button scenario) |
+| `OnboardingPreferenceRetrievalIntegrationTest` | 2 | Preference retrieval (set/not set) |
+| `OnboardingAuthenticationIntegrationTest` | 1 | Authentication requirement check |
+| `NewUserOnboardingFlowIntegrationTest` | 1 | New user complete onboarding (register → preferences → verify) |
+
+#### 3. Scrap Management (`test_scrap_management.py`)
+
+| Test Class | Test Count | Description |
+|------------|------------|-------------|
+| `ScrapEmptyStateIntegrationTest` | 1 | Empty scrap list display |
+| `ScrapListDisplayIntegrationTest` | 1 | Scrap list with items |
+| `ScrapRemoveByXButtonIntegrationTest` | 1 | Remove scrap via DELETE |
+| `ScrapToggleFromRecommendationIntegrationTest` | 2 | Toggle scrap on/off from recommendation |
+| `ScrapPersistenceAfterLogoutIntegrationTest` | 1 | Scraps persist after logout/login |
+| `ScrapCreateIntegrationTest` | 3 | Create scrap, validation, duplicate prevention |
+| `ScrapUserIsolationIntegrationTest` | 2 | User can only see/delete own scraps |
+| `ScrapAuthenticationIntegrationTest` | 1 | Authentication requirement check |
+| `RemoteScrapSyncIntegrationTest` | 2 | Remote sync for app reinstall |
+| `ScrapCompleteFlowIntegrationTest` | 1 | Complete scrap flow (UAT full scenario) |
+
+#### 4. Gallery Management (`test_gallery_management.py`)
+
+| Test Class | Test Count | Description |
+|------------|------------|-------------|
+| `GalleryImageImportIntegrationTest` | 1 | Food image import to gallery |
+| `GalleryImageListIntegrationTest` | 2 | Image list display (empty/with items) |
+| `GalleryCategoryModificationIntegrationTest` | 2 | Category update to alternative |
+| `GalleryFoodSearchIntegrationTest` | 2 | Food name search (found/not found) |
+| `GalleryImageDeletionIntegrationTest` | 2 | Single/multiple image deletion |
+| `GalleryUserIsolationIntegrationTest` | 2 | User can only see/delete own images |
+| `GalleryAuthenticationIntegrationTest` | 1 | Authentication requirement check |
+| `GalleryCompleteFlowIntegrationTest` | 1 | Complete gallery flow (UAT full scenario) |
+
+### Running Backend Integration Tests
+
+```bash
+cd server
+python manage.py test tests.integration --settings=config.settings_test
+```
+
+### Test Results
+
+```
+Found 68 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+....................................................................
+----------------------------------------------------------------------
+Ran 68 tests in 0.808s
+
+OK
+```
+
+### Test Configuration
+
+**pytest.ini**
+```ini
+[pytest]
+DJANGO_SETTINGS_MODULE = config.settings_test
+python_files = test_*.py
+testpaths = tests
+addopts = -v --tb=short
+```
+
+**Test Settings** (`config/settings_test.py`)
+- SQLite database for fast test execution
+- Migration bypass for speed
+- MD5 password hasher for performance
+- Session-based authentication
+- Mock AWS credentials
+
+
 
 
 
