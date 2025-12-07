@@ -54,38 +54,89 @@ Overall, this architecture ensures a seamless flow of data between the mobile cl
 * * *
 
 ## 2.2. Class Diagrams and Data Models
+
 ### 2.2.1 Frontend Class Diagram
 
-The following class diagram illustrates the architecture of our React Native frontend, which is structured around views, states, and services. The frontend primarily communicates with the backend through REST API requests, while managing user interactions and application states with MobX.
+The following class diagram illustrates the architecture of our React Native frontend, which is structured around **Screens**, **MobX State Tree Stores**, and **Services**. The frontend communicates with the Django backend through REST API requests while managing user interactions and application states with MobX State Tree.
 
-Each screen (such as Home, Feed, and Profile) is connected to corresponding stores that encapsulate observable states and computed values. These stores interact with service classes responsible for handling asynchronous API calls, including fetching recommendations, user feeds, and restaurant data.
+The application consists of seven main screens:
+- **WelcomeScreen**: Entry point for unauthenticated users
+- **LoginScreen / SignUpScreen**: User authentication flows
+- **OnboardingScreen**: Collects user taste preferences (spicy, sweet, salty levels, allergies, etc.)
+- **FoodigramScreen**: Main recommendation feed with natural language search
+- **ScrapScreen**: Displays saved/bookmarked menu items
+- **ProfileScreen**: User gallery management with AI-powered food image labeling
 
-This modular separation between the UI layer, state management, and API layer ensures high maintainability and scalability. Furthermore, the dependency flow — from components to stores and finally to API service modules — enforces unidirectional data flow, improving predictability and debugging efficiency.
+Each screen connects to corresponding stores that encapsulate observable states and computed values:
+- **RootStore**: Central store managing `FoodHistoryStore` and `MenuScrapStore`
+- **MenuScrapStore**: Manages scrapped menu items with add/remove/toggle actions
+- **FoodHistoryStore**: Legacy store for backward compatibility
+
+The service layer handles external communications:
+- **Api**: REST API client (apisauce) for all backend calls including authentication, scraps, photos, and menu recommendations
+- **UserAuthFacade**: Facade pattern encapsulating Django session + AWS Cognito dual authentication
+- **useImageClassifier**: React hook wrapping ML Kit for on-device food/non-food image classification
+- **useAlbumScanner**: React hook for scanning device photo albums
+
+This modular separation between the UI layer, state management, and API layer ensures high maintainability and scalability. The dependency flow — from Screens to Stores and Services — enforces unidirectional data flow, improving predictability and debugging efficiency.
+
+**Navigation** is handled by React Navigation v6 with Native Stack Navigator, providing smooth screen transitions with custom bottom tab UI implemented within each main screen.
 
 ![alt](https://github.com/user-attachments/assets/b29d5b7e-63cd-4930-ba57-bf8179d0a8e2)
 
+---
+
 ### 2.2.2 Backend Class Diagram
 
-The backend follows a service-oriented Django architecture, composed of Views, Services, Serializers, and Models.
+The backend follows a service-oriented Django architecture, composed of **Views**, **Services**, **Serializers**, and **Models**.
 
-At the presentation layer, each ViewSet (e.g., RestaurantViewSet, RecommendationViewSet, UserViewSet) defines endpoints for RESTful communication with the frontend. These ViewSets delegate the business logic to corresponding Service classes such as RecommendationService, FeedService, and LocationService.
+At the presentation layer, each ViewSet defines endpoints for RESTful communication with the frontend:
+- **MeViewSet**: Current user information
+- **UserViewSet**: User CRUD operations
+- **ScrapViewSet / RemoteScrapViewSet**: Menu scrapping with AWS S3 sync
+- **OnboardingViewSet**: User preference management
+- **PhotoViewSet**: Gallery image management with CLIP-based labeling
+- **InteractionViewSet**: User interaction logging for RL-based personalization
+- **RLWeightViewSet**: Reinforcement learning weight management
 
-The Service layer is the core of the backend, orchestrating data retrieval and processing across various domains:
+The **Service layer** orchestrates data retrieval and processing across various domains:
 
-AIService integrates with external AI APIs (OpenAI) for food image recognition and recommendation reasoning.
+- **CLIP Image Analysis Service**: Processes uploaded food images using OpenAI CLIP models combined with `foodlist.json` to generate accurate Korean food labels with confidence scores and alternative suggestions.
 
-LocationService communicates with map APIs (Google Maps, Naver Maps) to fetch nearby restaurants and compute distances.
+- **ChromaDB Vector Search**: Semantic search engine storing menu embeddings for natural language query matching (e.g., "오늘 매운 거 먹고 싶어").
 
-FeedService aggregates personalized feeds and trending restaurant data.
+- **OpenAI Recommendation Reasoning**: Generates personalized Korean explanations for why each menu item is recommended based on user preferences, query context, and menu characteristics.
 
-RecommendationService generates tailored food and restaurant recommendations by analyzing user preferences, profiles, and contextual data.
+- **AWS S3 Storage Service**: Handles cross-device data synchronization for user scraps and gallery metadata, enabling seamless experience across multiple devices.
 
-The Model layer defines database entities including User, Profile, Bookmark, Record, Photo, Restaurant, and Recommendation.
-Each model encapsulates relevant fields and behaviors (e.g., User.set_password(), Restaurant.calculate_distance(), Photo.analyze_with_ai()), with clear relational mappings to ensure efficient ORM queries via PostgreSQL.
+The **Model layer** defines database entities organized into four domains:
 
-This layered structure — View → Service → Model — promotes clean separation of concerns, making the system easy to extend and maintain. AI integration, location-based features, and personalized recommendation pipelines are all managed cohesively within this architecture.
+**User Domain:**
+- `User` (Django AbstractUser with email, nickname)
+- `Profile` (bio, preferences JSON)
+- `UserPreference` (spicy/sweet/salty levels, allergies, disliked ingredients, favorite cuisines, RL weight vector)
+- `UserGalleryImage` (AI labels, confidence scores, label alternatives, embeddings)
+- `UserScrap` / `UserRemoteScrap` (bookmarked menus with full metadata for restoration)
+- `UserInteraction` (scrap/click/view/hide events with reward values for RL)
+- `RLWeightHistory` (weight vector history per update cycle)
 
+**Restaurant Domain:**
+- `Restaurant` (name, address, coordinates, source)
+- `RestaurantMenu` (many-to-many relationship with Menu)
 
+**Menu Domain:**
+- `Menu` (name, category, description, embedding, tag)
+- `MenuCandidate` (candidate menus with price and embedding)
+
+**Recommendation Domain:**
+- `RecommendationResult` (query, context, recommended menu IDs, scores)
+- `RecommendationRanking` (menu rankings per recommendation)
+- `EmbeddingCache` (cached embeddings for users, menus, images, restaurants)
+- `MenuReasonFeatures` (detailed scoring breakdown: semantic similarity, taste alignment, distance, popularity, etc. + GPT-generated explanations)
+
+Each model encapsulates relevant fields and behaviors with clear relational mappings to ensure efficient ORM queries via SQLite (development) / PostgreSQL (production).
+
+This layered structure — **View → Service → Model** — promotes clean separation of concerns, making the system easy to extend and maintain. AI integration (CLIP + OpenAI), location-based features, and personalized recommendation pipelines powered by Reinforcement Learning are all managed cohesively within this architecture.
 ![alt](https://github.com/user-attachments/assets/a78d37f5-e388-4a23-870a-268d1f5af811)
 
 ## 2.2.3 DB Model
