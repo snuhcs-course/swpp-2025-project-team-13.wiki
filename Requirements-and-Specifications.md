@@ -126,7 +126,7 @@ By combining AI analysis for contextual understanding, Foodigram transforms the 
 
 #### 3.2.1 Core Entities
 
-- **User Management**: User, Profile, UserPreference, UserGalleryImage, UserScrap, UserRemoteScrap, UserInteraction, RLWeightHistory, Follow
+- **User Management**: User, Profile, UserPreference, UserGalleryImage, UserScrap, UserRemoteScrap, UserInteraction, RLWeightHistory
 - **Restaurant & Menu**: Restaurant, Menu, MenuCandidate, RestaurantMenu
 - **Recommendation**: RecommendationResult, RecommendationRanking, EmbeddingCache, MenuReasonFeatures, MenuExternalMapping, RestaurantExternalMapping
 
@@ -178,11 +178,6 @@ Our database architecture is designed to support a personalized food recommendat
   - Tracks original scrap time (`scrapped_at`) and sync time (`synced_at`)
   - Unique constraint: one user can only have one scrap per menu_id
   - Used for cross-device scrap synchronization via AWS storage
-- **Follow**: Manages follow relationships between users
-  - Self-referential many-to-many relationship (users can follow other users)
-  - Status field: "requested" or "accepted"
-  - Unique constraint: prevents duplicate follow relationships
-  - Check constraint: prevents users from following themselves
 - **UserInteraction**: Logs user interactions for RL-based recommendation tuning:
   - Interaction types: `scrap`, `click`, `view`, `hide`, `expand`, `allergic_reaction`
   - Reward values for each interaction (+1.0 scrap, +0.5 click, -1.0 hide, etc.)
@@ -270,9 +265,9 @@ Our database architecture is designed to support a personalized food recommendat
 
 **Users App Tests** (57 test cases):
 - Authentication (register, login, logout, CSRF)
-- Permission classes (IsOwnerOrReadOnly, IsFollowerOrReadOnly)
-- User service layer (profile management, follow/unfollow, photo upload)
-- ViewSet operations (Me, User, Follow, Suggestion, Scrap, Onboarding, Photo)
+- Permission classes (IsOwnerOrReadOnly)
+- User service layer (profile management, photo upload)
+- ViewSet operations (Me, User, Scrap, Onboarding, Photo)
 - Interaction logging (click, scrap, hide)
 
 **Image Classification Tests** (frontend):
@@ -728,19 +723,6 @@ The Foodigram data model connects users, restaurants, and recommendation logic t
   - Composite index on (user_id, synced_at)
   - Composite index on (user_id, menu_id)
 - **Usage:** Enables cross-device scrap synchronization via AWS storage
-
-#### **Follow**
-- Manages follow relationships between users (social feature)
-  - `follower`: ForeignKey to User (the user who follows)
-  - `following`: ForeignKey to User (the user being followed)
-  - `status`: TextChoices enum ("requested" or "accepted")
-  - `created_at`: Timestamp when follow relationship was created
-- **Relations:** Many-to-one with User (self-referential, two foreign keys)
-- **Constraints:** 
-  - Unique constraint on (follower_id, following_id) to prevent duplicate follows
-  - Check constraint to prevent users from following themselves
-- **Indexes:** Composite index on (follower_id, following_id, status)
-- **Usage:** Enables social features where users can follow each other
 
 #### **UserInteraction**
 - **NEW:** Logs user interactions for RL-based recommendation tuning
